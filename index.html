@@ -15,7 +15,7 @@
 :root{--bg:#090b0d;--card:#15181c;--card2:#1b2025;--line:#292f35;--text:#f5f7f8;--muted:#8d969f;--green:#7ee66b;--blue:#69a7ff;--purple:#b48cff;--orange:#ffad3d;--red:#ff6b6b}
 *{box-sizing:border-box}html,body{margin:0;background:#000;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}
 .app{max-width:480px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:140px}   /* so viel Platz, dass der letzte Knopf nicht unter dem runden + liegt */.screen{display:none}.screen.active{display:block}
-header{padding:22px 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.title{font-size:25px;font-weight:850}.sub,.small{color:var(--muted);font-size:12px}.streak{background:#17231a;color:var(--green);padding:8px 11px;border-radius:20px;font-size:13px}
+header{padding:22px 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}.title{font-size:25px;font-weight:850}.sub,.small{color:var(--muted);font-size:12px}.streak{background:#17231a;color:var(--green);padding:8px 11px;border-radius:20px;font-size:13px;white-space:nowrap}.langbtn{width:auto;margin:0;background:#17231a;color:var(--green);border:0;border-radius:20px;padding:8px 10px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;flex:none}
 main{padding:8px 15px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0}.hero{text-align:center;padding:18px}
 .ring{width:170px;height:170px;border-radius:50%;margin:0 auto 12px;background:conic-gradient(var(--green) 0 68%,#2a3035 68%);display:grid;place-items:center}.ring:after{content:"";width:136px;height:136px;border-radius:50%;background:var(--card);position:absolute}.ringin{position:relative;z-index:1}.kcal{font-size:31px;font-weight:900}
 .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.macro{background:var(--card2);border-radius:14px;padding:11px}.macro b{display:block;font-size:16px;margin-top:4px}.bar{height:5px;background:#30363c;border-radius:8px;overflow:hidden;margin-top:8px}.fill{height:100%;border-radius:8px}.g{background:var(--green)}.b{background:var(--blue)}.o{background:var(--orange)}
@@ -43,7 +43,7 @@ input,textarea,select{width:100%;background:#171b20;border:1px solid #2b3137;col
 </head>
 <body>
 <div class="app">
-<section id="home" class="screen active"><header><div><div class="title">Heute⌄</div><div class="sub" id="date"></div></div><div class="streak">🔥 <span id="streak">0</span> <span id="streakUnit">Tage</span></div></header><main>
+<section id="home" class="screen active"><header><div><div class="title">Heute⌄</div><div class="sub" id="date"></div></div><div style="display:flex;align-items:center;gap:6px;flex:none"><button class="langbtn" id="langBtn" onclick="langPicker()" aria-label="Sprache / Language / Jazyk">🌐 <span id="langBtnTxt">DE</span></button><div class="streak">🔥 <span id="streak">0</span> <span id="streakUnit">Tage</span></div></div></header><main>
 <div class="card hero"><div class="ring" id="ring"><div class="ringin"><div class="kcal" id="kcal">0</div><div class="small">von <span id="goal">2400</span> kcal</div></div></div><div class="small"><span id="left">2400</span> kcal übrig</div></div>
 <div class="macros"><div class="macro"><span class="small">Protein</span><b id="p">0 / 160 g</b><div class="bar"><div class="fill g" id="pb"></div></div></div><div class="macro"><span class="small">Kohlenh.</span><b id="c">0 / 300 g</b><div class="bar"><div class="fill b" id="cb"></div></div></div><div class="macro"><span class="small">Fett</span><b id="f">0 / 80 g</b><div class="bar"><div class="fill o" id="fb"></div></div></div></div>
 <div id="remind"></div>
@@ -97,12 +97,16 @@ input,textarea,select{width:100%;background:#171b20;border:1px solid #2b3137;col
 <div class="card" id="bodyCard"></div>
 </main></section>
 
-<section id="profile" class="screen"><header><div class="title">Profil</div></header><main><div class="card"><h2 style="margin-top:0">Ziele</h2><div class="row"><span>Kalorien</span><b id="pg"></b></div><div class="row"><span>Protein</span><b id="pp"></b></div><div class="row"><span>Kohlenhydrate</span><b id="pc"></b></div><div class="row"><span>Fett</span><b id="pf"></b></div><button class="secondary" onclick="editGoals()">Ziele bearbeiten</button></div><div class="card" id="settingsCard"><h2 style="margin-top:0">Einstellungen</h2><div class="row"><span class="setlbl"><b>🔔 Erinnerungs-Hinweis</b><span class="small">Hinweis auf „Heute“, wenn noch nichts eingetragen ist</span></span><label class="sw"><input type="checkbox" id="setRemind" role="switch" aria-label="Erinnerungs-Hinweis" onchange="setRemind(this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b>🕒 Mahlzeiten-Zeiten</b><span class="small" id="setMealSum"></span></span><button class="plus" onclick="editMealTimes()">Ändern</button></div><div class="row" id="setNotifRow" style="display:none"><span class="setlbl"><b>⏰ Tägliche Erinnerung</b><span class="small">Benachrichtigung am Handy, nur wenn du heute noch nichts eingetragen hast</span></span><label class="sw"><input type="checkbox" id="setNotif" role="switch" aria-label="Tägliche Erinnerung" onchange="setNotif(this.checked)"><span class="knob"></span></label></div><div class="row" id="setNotifTimeRow" style="display:none"><span>Uhrzeit der Erinnerung</span><input type="time" id="setNotifTime" onchange="setNotifTime(this.value)" style="width:auto;min-width:110px"></div><div class="row"><span class="setlbl"><b>📊 Wochen-Check</b><span class="small">Einmal pro Woche ein neues Kalorienziel vorschlagen (nur mit gemessenem Bedarf)</span></span><label class="sw"><input type="checkbox" id="setWeekly" role="switch" aria-label="Wochen-Check" onchange="setWeekly(this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b>💾 Sicherungs-Hinweis</b><span class="small">Hinweis auf „Heute“, wenn die letzte Sicherung länger als 14 Tage her ist</span></span><label class="sw"><input type="checkbox" id="setBackup" role="switch" aria-label="Sicherungs-Hinweis" onchange="setBackup(this.checked)"><span class="knob"></span></label></div><div class="row" id="setAutoRow" style="display:none"><span class="setlbl"><b>☁️ Automatische Sicherung</b><span class="small" id="setAutoSum"></span></span><select id="setAuto" aria-label="Automatische Sicherung" style="width:auto;min-width:118px;margin:0" onchange="setAutoMode(this.value)"><option value="off">Aus</option><option value="downloads">Downloads</option><option value="folder">Eigener Ordner</option></select></div><div class="row" id="setAutoFolderRow" style="display:none"><span class="setlbl"><b>📁 Sicherungsordner</b><span class="small" id="setAutoFolder"></span></span><button class="plus" onclick="pickAutoFolder()">Ändern</button></div><div class="row"><span class="setlbl"><b>📅 Wochenstart</b><span class="small">Für die Wochenansicht in der Analyse</span></span><select id="setWeek" aria-label="Wochenstart" style="width:auto;min-width:112px;margin:0" onchange="setWeekStart(this.value)"><option value="1">Montag</option><option value="0">Sonntag</option></select></div><div class="small" style="margin:14px 0 0"><b>👨‍🍳 Kochmodus</b></div><div class="row"><span class="setlbl"><b>Bildschirm anlassen</b><span class="small">Solange der Kochmodus offen ist</span></span><label class="sw"><input type="checkbox" id="setCookAwake" role="switch" aria-label="Bildschirm anlassen" onchange="setCook('awake',this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b>Alarmton</b><span class="small">Piepton, wenn ein Timer abläuft</span></span><label class="sw"><input type="checkbox" id="setCookSound" role="switch" aria-label="Alarmton" onchange="setCook('sound',this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b>Vibration</b><span class="small">Beim Ablauf eines Timers</span></span><label class="sw"><input type="checkbox" id="setCookVib" role="switch" aria-label="Vibration" onchange="setCook('vibrate',this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b style="color:var(--red)">🗑 Alle Daten zurücksetzen</b><span class="small">Löscht alles in der App und beginnt von vorn</span></span><button class="plus" style="color:var(--red)" onclick="openReset()">Zurücksetzen</button></div></div><div class="card"><div class="row"><span>↕️ Daten exportieren</span><button class="plus" onclick="exportData()">Export</button></div><div class="row"><span>↥ Daten importieren</span><button class="plus" onclick="document.getElementById('import').click()">Import</button></div><input id="import" type="file" accept=".json" hidden onchange="importData(event)"></div><div class="card"><a href="privacy.html" target="_blank" class="link" style="font-size:12px">Datenschutzerklärung</a></div></main></section>
+<section id="profile" class="screen"><header><div class="title">Profil</div></header><main><div class="card"><h2 style="margin-top:0">Ziele</h2><div class="row"><span>Kalorien</span><b id="pg"></b></div><div class="row"><span>Protein</span><b id="pp"></b></div><div class="row"><span>Kohlenhydrate</span><b id="pc"></b></div><div class="row"><span>Fett</span><b id="pf"></b></div><button class="secondary" onclick="editGoals()">Ziele bearbeiten</button></div><div class="card" id="settingsCard"><h2 style="margin-top:0">Einstellungen</h2><div class="row"><span class="setlbl"><b>🌐 Sprache</b><span class="small" id="setLangSum"></span></span><button class="plus" onclick="langPicker()">Ändern</button></div><div class="row"><span class="setlbl"><b>🔔 Erinnerungs-Hinweis</b><span class="small">Hinweis auf „Heute“, wenn noch nichts eingetragen ist</span></span><label class="sw"><input type="checkbox" id="setRemind" role="switch" aria-label="Erinnerungs-Hinweis" onchange="setRemind(this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b>🕒 Mahlzeiten-Zeiten</b><span class="small" id="setMealSum"></span></span><button class="plus" onclick="editMealTimes()">Ändern</button></div><div class="row" id="setNotifRow" style="display:none"><span class="setlbl"><b>⏰ Tägliche Erinnerung</b><span class="small">Benachrichtigung am Handy, nur wenn du heute noch nichts eingetragen hast</span></span><label class="sw"><input type="checkbox" id="setNotif" role="switch" aria-label="Tägliche Erinnerung" onchange="setNotif(this.checked)"><span class="knob"></span></label></div><div class="row" id="setNotifTimeRow" style="display:none"><span>Uhrzeit der Erinnerung</span><input type="time" id="setNotifTime" onchange="setNotifTime(this.value)" style="width:auto;min-width:110px"></div><div class="row"><span class="setlbl"><b>📊 Wochen-Check</b><span class="small">Einmal pro Woche ein neues Kalorienziel vorschlagen (nur mit gemessenem Bedarf)</span></span><label class="sw"><input type="checkbox" id="setWeekly" role="switch" aria-label="Wochen-Check" onchange="setWeekly(this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b>💾 Sicherungs-Hinweis</b><span class="small">Hinweis auf „Heute“, wenn die letzte Sicherung länger als 14 Tage her ist</span></span><label class="sw"><input type="checkbox" id="setBackup" role="switch" aria-label="Sicherungs-Hinweis" onchange="setBackup(this.checked)"><span class="knob"></span></label></div><div class="row" id="setAutoRow" style="display:none"><span class="setlbl"><b>☁️ Automatische Sicherung</b><span class="small" id="setAutoSum"></span></span><select id="setAuto" aria-label="Automatische Sicherung" style="width:auto;min-width:118px;margin:0" onchange="setAutoMode(this.value)"><option value="off">Aus</option><option value="downloads">Downloads</option><option value="folder">Eigener Ordner</option></select></div><div class="row" id="setAutoFolderRow" style="display:none"><span class="setlbl"><b>📁 Sicherungsordner</b><span class="small" id="setAutoFolder"></span></span><button class="plus" onclick="pickAutoFolder()">Ändern</button></div><div class="row"><span class="setlbl"><b>📅 Wochenstart</b><span class="small">Für die Wochenansicht in der Analyse</span></span><select id="setWeek" aria-label="Wochenstart" style="width:auto;min-width:112px;margin:0" onchange="setWeekStart(this.value)"><option value="1">Montag</option><option value="0">Sonntag</option></select></div><div class="small" style="margin:14px 0 0"><b>👨‍🍳 Kochmodus</b></div><div class="row"><span class="setlbl"><b>Bildschirm anlassen</b><span class="small">Solange der Kochmodus offen ist</span></span><label class="sw"><input type="checkbox" id="setCookAwake" role="switch" aria-label="Bildschirm anlassen" onchange="setCook('awake',this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b>Alarmton</b><span class="small">Piepton, wenn ein Timer abläuft</span></span><label class="sw"><input type="checkbox" id="setCookSound" role="switch" aria-label="Alarmton" onchange="setCook('sound',this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b>Vibration</b><span class="small">Beim Ablauf eines Timers</span></span><label class="sw"><input type="checkbox" id="setCookVib" role="switch" aria-label="Vibration" onchange="setCook('vibrate',this.checked)"><span class="knob"></span></label></div><div class="row"><span class="setlbl"><b style="color:var(--red)">🗑 Alle Daten zurücksetzen</b><span class="small">Löscht alles in der App und beginnt von vorn</span></span><button class="plus" style="color:var(--red)" onclick="openReset()">Zurücksetzen</button></div></div><div class="card"><div class="row"><span>↕️ Daten exportieren</span><button class="plus" onclick="exportData()">Export</button></div><div class="row"><span>↥ Daten importieren</span><button class="plus" onclick="document.getElementById('import').click()">Import</button></div><input id="import" type="file" accept=".json" hidden onchange="importData(event)"></div><div class="card"><a href="privacy.html" target="_blank" class="link" style="font-size:12px">Datenschutzerklärung</a></div></main></section>
 
 <button class="add" onclick="go('add')">+</button><nav class="nav"><button id="n0" class="active" onclick="go('home')"><span>⌂</span>Heute</button><button id="n1" onclick="go('progress')"><span>📈</span>Fortschritt</button><button id="n2" onclick="analysisOffset=0;go('analysis')"><span>⌁</span>Analyse</button><button id="n3" onclick="go('profile')"><span>♙</span>Profil</button></nav>
 </div>
 <div class="modal" id="modal"><div class="sheet"><button class="close" onclick="modalBack()">×</button><h2 id="mt">Essen</h2><div id="mb"></div></div></div><div class="toast" id="toast"></div>
 <script>
+// ---------- Sprachen (v30): gespeicherte Daten bleiben deutsch, nur die Anzeige wird übersetzt ----------
+const LANGS={de:{n:"Deutsch",s:"DE",f:"🇩🇪",loc:"de-DE"},en:{n:"English",s:"EN",f:"🇬🇧",loc:"en-GB"},sk:{n:"Slovenčina",s:"SK",f:"🇸🇰",loc:"sk-SK"}};
+let LANG="de";try{const v=localStorage.getItem("napp_lang");if(LANGS[v])LANG=v}catch(e){}   // gerätebezogen, nicht im Backup
+const LOC=()=>LANGS[LANG].loc;
 const foods=[
 // Proteine (Fleisch/Fisch/Eier/Soja)
 ["Hähnchenbrust","🍗",165,31,0,3.6],["Hähnchenschenkel","🍗",209,26,0,10.9],["Putenbrust","🦃",135,29,0,1.7],
@@ -2675,7 +2679,7 @@ function restoreUserFoods(){
  })
 }
 restoreUserFoods();
-const $=x=>document.getElementById(x),fmt=x=>Math.round(x).toLocaleString("de-DE");
+const $=x=>document.getElementById(x),fmt=x=>Math.round(x).toLocaleString(LOC());
 function save(){try{localStorage.setItem("napp",JSON.stringify(d))}catch(e){toast("Speichern fehlgeschlagen (Speicher voll?)")}syncNative();scheduleAuto()}
 // Android-App: der Erinnerung sagen, ob heute schon etwas eingetragen ist (dann kommt keine Benachrichtigung), und Uhrzeit/Schalter übergeben
 function syncNative(){try{const b=window.AndroidBridge;if(b&&b.setLoggedDate&&d&&d.meals)b.setLoggedDate(d.meals.some(m=>m.date===todayISO())?todayISO():"")}catch(e){}}
@@ -2706,7 +2710,7 @@ function computeStreak(){let days=new Set(d.meals.map(m=>m.date));let cur=new Da
 
 function render(){
  let tm=todaysMeals(),k=sumMacro(tm,"k"),p=sumMacro(tm,"p"),c=sumMacro(tm,"c"),f=sumMacro(tm,"f"),g=d.goal.k;
- $("date").textContent=new Date().toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"long"});
+ $("date").textContent=new Date().toLocaleDateString(LOC(),{weekday:"long",day:"2-digit",month:"long"});
  $("kcal").textContent=fmt(k);$("goal").textContent=fmt(g);$("left").textContent=fmt(Math.max(0,g-k));
  $("ring").style.background=`conic-gradient(var(--green) 0 ${Math.min(100,k/g*100)}%,#2a3035 ${Math.min(100,k/g*100)}%)`;
  {const sv=computeStreak();$("streak").textContent=sv;if($("streakUnit"))$("streakUnit").textContent=sv===1?"Tag":"Tage"}
@@ -3011,6 +3015,7 @@ function renderRemind(){
 // ---------- Einstellungen (Profil) ----------
 function renderSettings(){
  const st=d.settings||{},ck=st.cook||{};
+ if($("setLangSum"))$("setLangSum").textContent=LANGS[LANG].f+" "+LANGS[LANG].n;
  const r=$("setRemind");if(r)r.checked=!(st.remind===false);
  const m=mealTimes();if($("setMealSum"))$("setMealSum").textContent="Frühstück bis "+m.b+" Uhr · Mittag bis "+m.l+" Uhr · Abend bis "+m.d+" Uhr";
  {const has=!!(window.AndroidBridge&&window.AndroidBridge.setReminder);["setNotifRow","setNotifTimeRow"].forEach(id=>{const e=$(id);if(e)e.style.display=has?"":"none"});const n=$("setNotif");if(n)n.checked=!!st.notif;const nt=$("setNotifTime");if(nt)nt.value=st.notifTime||"19:00"}
@@ -3080,7 +3085,7 @@ function formatDateLabel(iso){
  if(iso===today)return"Heute";
  if(iso===yesterday)return"Gestern";
  const [y,mo,da]=iso.split("-").map(Number);
- return new Date(y,mo-1,da).toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"long"})
+ return new Date(y,mo-1,da).toLocaleDateString(LOC(),{weekday:"short",day:"2-digit",month:"long"})
 }
 function renderMealGroups(meals,date){
  date=date||todayISO();
@@ -3143,7 +3148,7 @@ function copyMealDialog(cat,date){
 }
 function copyMealGroup(cat,date){
  cat=decodeURIComponent(cat);
- const to=$("cpDate").value||todayISO(),toCat=$("cpCat").value||cat,time=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+ const to=$("cpDate").value||todayISO(),toCat=$("cpCat").value||cat,time=new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});
  const items=mealsForDate(date).filter(m=>m.name===cat);if(!items.length)return;
  items.forEach(m=>d.meals.push({...m,id:Date.now()+Math.random(),date:to,name:toCat,time}));
  save();render();closeModal();toast(items.length+" Einträge kopiert nach "+formatDateLabel(to))
@@ -3292,7 +3297,7 @@ function dishQuickAdd(id){
  const g=DISHES.find(x=>x.id===id);if(!g||dishHidden(g.name))return;
  const its=g.items.map(it=>{const f=foodMap().get(it.name);return f?{name:it.name,grams:it.grams,per:[f[2],f[3],f[4],f[5]]}:null}).filter(Boolean);
  if(!its.length)return;
- const cat=currentAddCat(),dateNow=currentAddDate(),time=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+ const cat=currentAddCat(),dateNow=currentAddDate(),time=new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});
  const ids=[],oldRecent=[...(d.recent||[])];let kc=0;
  its.forEach(it=>{const m=it.grams/100,x={id:Date.now()+Math.random(),date:dateNow,name:cat,time,items:`${it.name} · ${it.grams} g`,food_name:it.name,grams:it.grams,k:it.per[0]*m,p:it.per[1]*m,c:it.per[2]*m,f:it.per[3]*m,e:g.emoji};d.meals.push(x);ids.push(x.id);kc+=x.k});
  noteRecent(g.name);save();refreshStartList();
@@ -3367,7 +3372,7 @@ function dishAddToLog(){
   its.forEach(it=>{const x=mk(it);window.newDish.items.push({...x,e:s.emoji,img:null})});
   dishBuilderActive=false;dishSheet=null;closeModal();renderDishBuilder();toast(s.name+" übernommen");return
  }
- const own=s.where==="__own",grp=own?s.name:s.where,time=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),dateNow=currentAddDate();
+ const own=s.where==="__own",grp=own?s.name:s.where,time=new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}),dateNow=currentAddDate();
  its.forEach(it=>{const x=mk(it);d.meals.push({id:Date.now()+Math.random(),date:dateNow,name:grp,time,items:`${x.name} · ${x.grams} g`,food_name:x.name,grams:x.grams,k:x.k,p:x.p,c:x.c,f:x.f,e:s.emoji})});
  noteRecent(s.name);
  dishSheet=null;save();closeModal();go("home");toast(s.name+" hinzugefügt");selectedAddDate=null;selectedAddCat=null
@@ -3419,7 +3424,7 @@ function pickAddDate(){modal("Datum & Mahlzeit",`<p class="small">Datum und Mahl
 function confirmAddDate(){let v=$("addDateInput").value;if(v)selectedAddDate=v;selectedAddCat=$("addCatInput").value;updateAddDateLabel()}
 function resetAddDate(){selectedAddDate=null;selectedAddCat=null;closeModal();updateAddDateLabel()}
 function pushRecipeMeals(r,q,date,cat){
- const time=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+ const time=new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});
  r.items.forEach(it=>{const x={name:it.name,grams:Math.max(1,Math.round(it.grams*q)),k:it.k*q,p:it.p*q,c:it.c*q,f:it.f*q};d.meals.push({id:Date.now()+Math.random(),date,name:cat,time,items:`${x.name} · ${x.grams} g`,food_name:x.name,grams:x.grams,k:x.k,p:x.p,c:x.c,f:x.f,e:r.emoji||"🍽️"})})
 }
 function addRecipeToLog(){
@@ -3436,8 +3441,8 @@ function addRecipeToLog(){
 }
 function deleteRecipe(id){const snap=JSON.stringify(d);d.recipes=(d.recipes||[]).filter(r=>String(r.id)!==String(id));d.mealPlan=(d.mealPlan||[]).filter(e=>String(e.rid)!==String(id));save();closeModal();renderRecipeList();showUndo("Rezept gelöscht",snap)}
 // ---------------------------------------------------------------- Rezepte: Portionen skalieren, Gesamtgewicht, Einkaufsliste, Wochenplan (v27)
-function fmtNum(x,dec){const f=Math.pow(10,dec);return (Math.round(x*f)/f).toLocaleString("de-DE",{maximumFractionDigits:dec})}
-function fmtG(g){g=Number(g);if(!isFinite(g)||g<=0)return"0 g";if(g>=1000)return fmtNum(g/1000,2)+" kg";if(g<10)return fmtNum(g,1)+" g";return Math.round(g).toLocaleString("de-DE")+" g"}
+function fmtNum(x,dec){const f=Math.pow(10,dec);return (Math.round(x*f)/f).toLocaleString(LOC(),{maximumFractionDigits:dec})}
+function fmtG(g){g=Number(g);if(!isFinite(g)||g<=0)return"0 g";if(g>=1000)return fmtNum(g/1000,2)+" kg";if(g<10)return fmtNum(g,1)+" g";return Math.round(g).toLocaleString(LOC())+" g"}
 function fmtPortions(p){return p===1?"1 Portion":fmtNum(p,2)+" Portionen"}
 function recipeWeight(r){return (r.items||[]).reduce((a,it)=>a+(Number(it.grams)||0),0)}
 function recipeCooked(r){const c=Number(r&&r.cookedG);return c>=10&&c<=50000?c:0}
@@ -3449,7 +3454,7 @@ function recipeScaledHtml(r,sp0){
  return r.items.map(it=>`<div class="row"><span>${esc(it.name)}</span><span class="small">${fmtG(it.grams*sc)}</span></div>`).join("")
   +`<div class="row" style="border-top:1px solid #292f35;margin-top:8px;padding-top:8px"><span>Gesamtgewicht der Zutaten</span><b>${fmtG(w*sc)}</b></div>`
   +(ck?`<div class="row"><span>Fertig gewogen</span><b>${fmtG(ck*sc)}</b></div>`:"")
-  +`<div class="row"><span>Ganzes Rezept (${fmtPortions(sp)})</span><b>${Math.round(t.k*sc).toLocaleString("de-DE")} kcal</b></div>`
+  +`<div class="row"><span>Ganzes Rezept (${fmtPortions(sp)})</span><b>${Math.round(t.k*sc).toLocaleString(LOC())} kcal</b></div>`
   +`<p class="small" style="margin:2px 0 0">Eine Portion: ${fmtG(b/n)} · ${Math.round(t.k/n)} kcal · ${b>0?Math.round(t.k/b*100):0} kcal je 100 g${ck?"":" (Zutaten roh gewogen)"}</p>`
 }
 function updateRecipeScale(){const r=window.openingRecipe;if(r&&$("rpScaled"))$("rpScaled").innerHTML=recipeScaledHtml(r)}
@@ -3509,7 +3514,7 @@ function shopClearAll(){const snap=JSON.stringify(d);if(!(d.shop||[]).length)ret
 function shopText(){return shopSorted(false).map(x=>"☐ "+x.name+(x.g>0?" – "+fmtG(x.g):"")).join("\n")}
 function copyFallback(t){try{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");document.body.removeChild(a);toast(ok?"Liste kopiert":"Kopieren nicht möglich")}catch(e){toast("Kopieren nicht möglich")}}
 function shopCopy(){
- const t=shopText();if(!t){toast("Nichts zu kopieren");return}
+ const t=trText(shopText());if(!t){toast("Nichts zu kopieren");return}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast("Liste kopiert"),()=>copyFallback(t));return}}catch(e){}
  copyFallback(t)
 }
@@ -3517,22 +3522,22 @@ function shopCopy(){
 var planWeek=null;   // erster Tag der angezeigten Woche
 function isoAdd(iso,n){const [y,m,da]=iso.split("-").map(Number);return todayISO(new Date(y,m-1,da+n))}
 function weekStartOf(iso){const [y,m,da]=iso.split("-").map(Number),dt=new Date(y,m-1,da),diff=(dt.getDay()-weekStartDay()+7)%7;return todayISO(new Date(y,m-1,da-diff))}
-function planDayLabel(iso){const [y,m,da]=iso.split("-").map(Number),t=new Date(y,m-1,da).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"long"});return iso===todayISO()?t+" · Heute":t}
+function planDayLabel(iso){const [y,m,da]=iso.split("-").map(Number),t=new Date(y,m-1,da).toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"long"});return iso===todayISO()?t+" · Heute":t}
 function planFind(id){return (d.mealPlan||[]).find(e=>e.id===id)}
 function planKcal(e){const r=recipeById(e.rid);if(!r)return 0;return recipeTotals(r).k/recipePortions(r)*e.p}
 function planEntries(date){const o=["Frühstück","Mittagessen","Abendessen","Snack"];return (d.mealPlan||[]).filter(e=>e.date===date).sort((a,b)=>o.indexOf(a.cat)-o.indexOf(b.cat))}
 function planAddEntry(date,rid,p,cat){if(!Array.isArray(d.mealPlan))d.mealPlan=[];if(d.mealPlan.length>=500)return false;d.mealPlan.push({id:shopId(),date,rid,p,cat,done:false});return true}
-function planRowHtml(e){const r=recipeById(e.rid);if(!r)return"";return `<div class="plrow${e.done?" done":""}" onclick="planEntry('${e.id}')"><span class="plemo">${esc(r.emoji||"🍽️")}</span><span class="plmain"><b>${esc(r.name)}</b><span class="small">${esc(e.cat)} · ${fmtPortions(e.p)} · ${Math.round(planKcal(e)).toLocaleString("de-DE")} kcal</span></span><span class="plst">${e.done?"✓":"›"}</span></div>`}
+function planRowHtml(e){const r=recipeById(e.rid);if(!r)return"";return `<div class="plrow${e.done?" done":""}" onclick="planEntry('${e.id}')"><span class="plemo">${esc(r.emoji||"🍽️")}</span><span class="plmain"><b>${esc(r.name)}</b><span class="small">${esc(e.cat)} · ${fmtPortions(e.p)} · ${Math.round(planKcal(e)).toLocaleString(LOC())} kcal</span></span><span class="plst">${e.done?"✓":"›"}</span></div>`}
 function openPlan(){
  if(!planWeek)planWeek=weekStartOf(todayISO());
  const days=[0,1,2,3,4,5,6].map(i=>isoAdd(planWeek,i)),cur=planWeek===weekStartOf(todayISO());
- const [y1,m1,d1]=days[0].split("-").map(Number),[y2,m2,d2]=days[6].split("-").map(Number),fm=(y,m,da)=>new Date(y,m-1,da).toLocaleDateString("de-DE",{day:"numeric",month:"short"});
+ const [y1,m1,d1]=days[0].split("-").map(Number),[y2,m2,d2]=days[6].split("-").map(Number),fm=(y,m,da)=>new Date(y,m-1,da).toLocaleDateString(LOC(),{day:"numeric",month:"short"});
  let planned=0,sumK=0;
  const body=days.map(dt=>{const es=planEntries(dt).filter(e=>recipeById(e.rid)),k=es.reduce((a,e)=>a+planKcal(e),0);if(es.length){planned++;sumK+=k}
-  return `<div class="sectiontitle plh"><h2>${esc(planDayLabel(dt))}</h2><span class="small">${es.length?Math.round(k).toLocaleString("de-DE")+" kcal":""}</span><button class="plus" aria-label="Rezept am ${esc(planDayLabel(dt))} hinzufügen" onclick="planPick('${dt}')">＋</button></div>${es.map(planRowHtml).join("")||`<div class="small plempty">Nichts geplant</div>`}`}).join("");
+  return `<div class="sectiontitle plh"><h2>${esc(planDayLabel(dt))}</h2><span class="small">${es.length?Math.round(k).toLocaleString(LOC())+" kcal":""}</span><button class="plus" aria-label="Rezept am ${esc(planDayLabel(dt))} hinzufügen" onclick="planPick('${dt}')">＋</button></div>${es.map(planRowHtml).join("")||`<div class="small plempty">Nichts geplant</div>`}`}).join("");
  const goal=d.goal&&d.goal.k>0?d.goal.k:0;
  modalNextRefresh=openPlan;
- modal("Wochenplan",`<div class="anav"><button class="navbtn" aria-label="Vorherige Woche" onclick="planNav(-7)">‹</button><div class="navlabel"${cur?"":` onclick="planNav(0)" style="cursor:pointer"`}>${fm(y1,m1,d1)} – ${fm(y2,m2,d2)}<div class="small">${cur?"Diese Woche":"Zur aktuellen Woche"}</div></div><button class="navbtn" aria-label="Nächste Woche" onclick="planNav(7)">›</button></div>${body}<p class="small" style="margin:14px 0 6px">${planned?planned+" Tag"+(planned===1?"":"e")+" geplant · Ø "+Math.round(sumK/planned).toLocaleString("de-DE")+" kcal pro geplantem Tag"+(goal?" (Ziel "+Math.round(goal).toLocaleString("de-DE")+")":""):"Tippe bei einem Tag auf ＋ und wähle ein Rezept."}</p><button class="primary" onclick="planToShop()">🛒 Einkaufsliste für diese Woche</button><button class="secondary" style="margin-top:8px" onclick="planCopyWeek()">⧉ Woche in die nächste kopieren</button>`)
+ modal("Wochenplan",`<div class="anav"><button class="navbtn" aria-label="Vorherige Woche" onclick="planNav(-7)">‹</button><div class="navlabel"${cur?"":` onclick="planNav(0)" style="cursor:pointer"`}>${fm(y1,m1,d1)} – ${fm(y2,m2,d2)}<div class="small">${cur?"Diese Woche":"Zur aktuellen Woche"}</div></div><button class="navbtn" aria-label="Nächste Woche" onclick="planNav(7)">›</button></div>${body}<p class="small" style="margin:14px 0 6px">${planned?planned+" Tag"+(planned===1?"":"e")+" geplant · Ø "+Math.round(sumK/planned).toLocaleString(LOC())+" kcal pro geplantem Tag"+(goal?" (Ziel "+Math.round(goal).toLocaleString(LOC())+")":""):"Tippe bei einem Tag auf ＋ und wähle ein Rezept."}</p><button class="primary" onclick="planToShop()">🛒 Einkaufsliste für diese Woche</button><button class="secondary" style="margin-top:8px" onclick="planCopyWeek()">⧉ Woche in die nächste kopieren</button>`)
 }
 function planNav(n){planWeek=n===0?weekStartOf(todayISO()):isoAdd(planWeek||weekStartOf(todayISO()),n);openPlan()}
 function planPick(date){
@@ -3633,7 +3638,7 @@ function setAutoMode(v){
  if(v==="downloads"){autoSet({mode:"downloads",name:"",ok:true,msg:""});toast("Sichert in Downloads/MacroTrack");renderSettings();runAuto();return}
  pickAutoFolder()
 }
-function autoWhen(iso){const t=new Date(iso);if(isNaN(t))return"";const hm=t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});return todayISO(t)===todayISO()?"heute, "+hm+" Uhr":t.toLocaleDateString("de-DE",{day:"numeric",month:"short"})+", "+hm+" Uhr"}
+function autoWhen(iso){const t=new Date(iso);if(isNaN(t))return"";const hm=t.toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});return todayISO(t)===todayISO()?"heute, "+hm+" Uhr":t.toLocaleDateString(LOC(),{day:"numeric",month:"short"})+", "+hm+" Uhr"}
 function autoSummary(c){
  if(c.mode==="off")return"Sichert deine Daten selbst, ohne Dialog: in Downloads oder in einem Ordner deiner Wahl";
  const where=c.mode==="folder"?"Ordner „"+(c.name||"?")+"“":"Downloads/MacroTrack";
@@ -4138,7 +4143,7 @@ function saveDish(){
  if(!name){toast("Bitte einen Namen für das Gericht eingeben");return}
  if(!window.newDish.items.length){toast("Bitte mindestens ein Lebensmittel hinzufügen");return}
  let alsRezept=$("dishSaveRecipe")?.checked;
- let date=currentAddDate(),time=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+ let date=currentAddDate(),time=new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});
  window.newDish.items.forEach(it=>d.meals.push({id:Date.now()+Math.random(),date,name,time,items:`${it.name} · ${Math.round(it.grams)} g`,food_name:it.name,grams:it.grams,k:it.k,p:it.p,c:it.c,f:it.f,e:it.e,img:it.img||null}));
  if(alsRezept){
   if(!d.recipes)d.recipes=[];
@@ -4182,9 +4187,9 @@ function renderLocalResults(q){
   html+=`<div class="small" style="margin:10px 0 2px">Alle Lebensmittel (Auswahl) – tippe oben, um unter ${foods.length} zu suchen</div>`+foods.slice(0,40).map((f,i)=>foodRow(f,i)).join("")
  }else{
   const qa=applyAliases(ql);
-  const hits=foods.map((f,i)=>({f,i,n:f[0]})).filter(x=>{const n=x.n.toLowerCase();return n.includes(ql)||n.includes(qa)});
-  if(dishOK)dishList().forEach(g=>{const n=g.name.toLowerCase(),nm=n.includes(ql)||n.includes(qa);if(nm||(ql.length>=3&&g.cat.toLowerCase().includes(ql)))hits.push({g,n:g.name,co:!nm})});   // co = nur über die Kategorie gefunden (z. B. „pizza“ → Calzone)
-  const rank=x=>[x.n.toLowerCase().startsWith(ql)?0:x.co?2:1,isFav(x.n)?0:1,x.g?0:1];
+  const hits=foods.map((f,i)=>({f,i,n:f[0]})).filter(x=>{const n=x.n.toLowerCase(),t=altName(x.n);return n.includes(ql)||n.includes(qa)||(t&&(t.includes(ql)||t.includes(qa)))});
+  if(dishOK)dishList().forEach(g=>{const n=g.name.toLowerCase(),t=altName(g.name),nm=n.includes(ql)||n.includes(qa)||(t&&(t.includes(ql)||t.includes(qa)));if(nm||(ql.length>=3&&(g.cat.toLowerCase().includes(ql)||altName(g.cat).includes(ql))))hits.push({g,n:g.name,co:!nm})});   // co = nur über die Kategorie gefunden (z. B. „pizza“ → Calzone)
+  const rank=x=>[(x.n.toLowerCase().startsWith(ql)||altName(x.n).startsWith(ql))?0:x.co?2:1,isFav(x.n)?0:1,x.g?0:1];
   hits.sort((a,b)=>{const ra=rank(a),rb=rank(b);return ra[0]-rb[0]||ra[1]-rb[1]||ra[2]-rb[2]});
   html=hits.slice(0,80).map(x=>x.g?dishRow(x.g):foodRow(x.f,x.i)).join("")+(hits.length>80?`<div class="small" style="padding:8px 0">${hits.length-80} weitere – Suchbegriff genauer eingeben.</div>`:"")
  }
@@ -4234,13 +4239,13 @@ function add(i){
  if(!(amount>0)||amount>20000){toast("Bitte eine gültige Menge eingeben");return}
  const factor=UNIT_G[unit]||1,g=amount*factor,m=g/100;
  const itemsLabel=unit==="g"?`${f[0]} · ${Math.round(g)} g`:`${f[0]} · ${amount} ${UNIT_LABEL[unit]} (${Math.round(g)} g)`;
- let meal={id:Date.now()+Math.random(),date:currentAddDate(),name:currentAddCat(),time:new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),items:itemsLabel,food_name:f[0],grams:g,k:f[2]*m,p:f[3]*m,c:f[4]*m,f:f[5]*m,e:f[1],img:f[6]||null};
+ let meal={id:Date.now()+Math.random(),date:currentAddDate(),name:currentAddCat(),time:new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}),items:itemsLabel,food_name:f[0],grams:g,k:f[2]*m,p:f[3]*m,c:f[4]*m,f:f[5]*m,e:f[1],img:f[6]||null};
  d.meals.push(meal);if(!d.lastAmt)d.lastAmt={};d.lastAmt[f[0]]={a:amount,u:unit};noteRecent(f[0]);rememberFood(i);save();closeModal();go("home");toast(f[0]+" hinzugefügt");selectedAddDate=null;selectedAddCat=null
 }
 function textLog(){modal("Essen beschreiben",`<textarea id="txt" placeholder="z.B. 150 g Hähnchenbrust und 200 g Reis"></textarea><button class="secondary" id="micBtn" style="display:none" onclick="voiceInput()">🎤 Sprechen</button><button class="primary" onclick="parseText()">Analysieren</button>`);if(window.SpeechRecognition||window.webkitSpeechRecognition)$("micBtn").style.display=""}
 function voiceInput(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
- try{const r=new SR();r.lang="de-DE";r.interimResults=false;r.onresult=e=>{const t=Array.from(e.results).map(x=>x[0].transcript).join(" ");$("txt").value=(($("txt").value||"")+" "+t).trim()};r.onerror=()=>toast("Spracheingabe nicht verfügbar");r.start();toast("Sprich jetzt …")}catch(e){toast("Spracheingabe nicht verfügbar")}
+ try{const r=new SR();r.lang=LOC();r.interimResults=false;r.onresult=e=>{const t=Array.from(e.results).map(x=>x[0].transcript).join(" ");$("txt").value=(($("txt").value||"")+" "+t).trim()};r.onerror=()=>toast("Spracheingabe nicht verfügbar");r.start();toast("Sprich jetzt …")}catch(e){toast("Spracheingabe nicht verfügbar")}
 }
 function escapeRegex(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 const PIECE_G={ei:60,banane:120,apfel:180,orange:150,birne:170,kiwi:75,tomate:80,mandarine:80,clementine:70,avocado:150,zwiebel:80,paprika:150,brötchen:55,brezel:80,croissant:60,wiener:50,bratwurst:120,frikadelle:100,pfirsich:150,nektarine:140,zitrone:80,kartoffeln:90,möhre:70,karotten:70,muffin:80,donut:60,riegel:45,keks:10,kekse:10,kuchen:100,rührkuchen:100,toast:25,waffel:30,reiswaffeln:9};
@@ -4300,7 +4305,7 @@ function qtyGrams(n,unit,key){
 }
 // Gibt [{f,grams,est}] in Textreihenfolge zurück; est=true: Menge nicht im Text gefunden/geschätzt
 function parseFoodText(raw){
- const t0=normalizeFoodText(raw);
+ const t0=normalizeFoodText(deText(raw));
  let t=t0;const cands=[],usedKeys=new Set();
  const hit=phrase=>{const m=foodWordRe(phrase).exec(t);return m?{idx:m.index+m[1].length,len:m[2].length}:null};
  // 1) vollständiger Name (z. B. "Pizza Salami", "Reis gekocht"), längste Namen zuerst
@@ -4360,7 +4365,7 @@ function acceptText(){
   (window.found||[]).forEach(item=>{let f=item.f,m=item.grams/100;window.newDish.items.push({name:f[0],grams:Math.round(item.grams),k:f[2]*m,p:f[3]*m,c:f[4]*m,f:f[5]*m,e:f[1],img:f[6]||null})});
   dishBuilderActive=false;modalStack=[];renderDishBuilder();return
  }
- const cat=currentAddCat(),time=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),dateNow=currentAddDate();
+ const cat=currentAddCat(),time=new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}),dateNow=currentAddDate();
  (window.found||[]).forEach(item=>{let f=item.f,m=item.grams/100;noteRecent(f[0]);d.meals.push({id:Date.now()+Math.random(),date:dateNow,name:cat,time,items:`${f[0]} · ${Math.round(item.grams)} g`,food_name:f[0],grams:item.grams,k:f[2]*m,p:f[3]*m,c:f[4]*m,f:f[5]*m,e:f[1]})});
  save();closeModal();go("home");toast("Mahlzeit gespeichert");selectedAddDate=null;selectedAddCat=null
 }
@@ -4877,7 +4882,2160 @@ function appBack(){
  if(active&&active.id!=="home"){go(active.id==="recipes"?"add":active.id==="micros"?"analysis":"home");return true}
  return false
 }
+// ---------- Sprachen (v30): Übersetzung der Anzeige zur Laufzeit ----------
+// Wörterbuch: je Zeile „Deutsch|English|Slovenčina“. {n} = Zahl, {*} = beliebiger Text (wird mitübersetzt), in der Übersetzung {1}, {2} …
+const I18N_UI=/*I18N_UI_BEGIN*/`, dann öffnet sich die normale Kamera-App.|, and the normal camera app opens.|, potom sa otvorí bežná aplikácia fotoaparátu.
+{n} Min.|{1} min|{1} min
+Normalgewicht|Normal weight|Normálna hmotnosť
+„{*}“ entfernt|“{1}” removed|„{1}“ odstránené
+„{*}“ gelöscht|“{1}” deleted|„{1}“ vymazané
+(bisher {n}).|(so far {1}).|(doteraz {1}).
+{*} abhaken|Check off {1}|Odškrtnúť: {1}
+{*} aus der Liste entfernen|Remove {1} from the list|Odstrániť zo zoznamu: {1}
+{*} entfernen|Remove {1}|Odstrániť: {1}
+{*} weglassen|Leave out {1}|Vynechať: {1}
+{*} wieder dazunehmen|Add {1} back|Vrátiť späť: {1}
+{*} als Standardportion eintragen|Log {1} as standard serving|Zapísať ako štandardnú porciu: {1}
+{*} hinzugefügt|{1} added|Pridané: {1}
+{*} eingetragen|{1} logged|Zapísané: {1}
+{*} geplant|{1} planned|Naplánované: {1}
+{*} (angepasst)|{1} (adjusted)|{1} (upravené)
+{*} ist für {*} geplant|{1} is planned for {2}|{1} je naplánované na {2}
+Als Rezept gespeichert: {*}|Saved as recipe: {1}|Uložené ako recept: {1}
+Eigene Mahlzeit „{*}“|Custom meal “{1}”|Vlastné jedlo „{1}“
+Foto für {*}|Photo for {1}|Fotka pre {1}
+Gramm {*}|Grams of {1}|Gramy: {1}
+Hinzufügen: {*}|Add: {1}|Pridať: {1}
+Ordner „{*}“|Folder “{1}”|Priečinok „{1}“
+Rezept am {*} hinzufügen|Add recipe on {1}|Pridať recept na {1}
+Nicht eingerechnet: {*}|Not included: {1}|Nezahrnuté: {1}
+Tippe auf ＋, um die Zutat zu „{*}“ hinzuzufügen.|Tap ＋ to add the ingredient to “{1}”.|Ťukni na ＋ a pridaj ingredienciu do „{1}“.
+{*} von {*} kopieren nach:|Copy {1} from {2} to:|Kopírovať {1} z {2} na:
+noch {*} ein.|also enter: {1}.|doplň ešte tieto údaje: {1}.
+{n} kcal/Tag|{1} kcal/day|{1} kcal/deň
+{n} erledigt entfernt|Removed {1} completed|Odstránené hotové: {1}
+{n} Essen in die nächste Woche kopiert|{1} meals copied to next week|Skopírované jedlá do ďalšieho týždňa: {1}
+{n} g pro kg|{1} g per kg|{1} g na kg
+{n} Jahre|{1} years|{1} {1:rok:roky:rokov}
+P {n}|P {1}|B {1}
+K {n}|C {1}|S {1}
+F {n}|F {1}|T {1}
+P {n} g|P {1} g|B {1} g
+K {n} g|C {1} g|S {1} g
+KH {n} g|C {1} g|S {1} g
+F {n} g|F {1} g|T {1} g
+F {n} g / {n} g|F {1} g / {2} g|T {1} g / {2} g
+Protein {n} g|Protein {1} g|Bielkoviny {1} g
+Kohlenhydrate {n} g|Carbs {1} g|Sacharidy {1} g
+Fett {n} g|Fat {1} g|Tuky {1} g
+{n} kcal ({n} Tage)|{1} kcal ({2} days)|{1} kcal ({2} {2:deň:dni:dní})
+{n} kcal / Portion|{1} kcal / serving|{1} kcal / porciu
+{n} Portion|{1} serving|{1} porcia
+{n} Portionen|{1} servings|{1} {1:porcia:porcie:porcií}
+{n} Schritt|{1} step|{1} krok
+{n} Schritte|{1} {1:step:steps}|{1} {1:krok:kroky:krokov}
+Schritt {n}|Step {1}|Krok {1}
+Schritt {n} ({*}): Zeit abgelaufen|Step {1} ({2}): time's up|Krok {1} ({2}): čas vypršal
+Schritt {n}: Zeit abgelaufen|Step {1}: time's up|Krok {1}: čas vypršal
+Schritt {n} von {n}|Step {1} of {2}|Krok {1} z {2}
+Schritt {n} löschen|Delete step {1}|Vymazať krok {1}
+Schritt {n} nach oben|Move step {1} up|Posunúť krok {1} nahor
+Schritt {n} nach unten|Move step {1} down|Posunúť krok {1} nadol
+{n} Rezept hinzufügen|Add {1} recipe|Pridať {1} recept
+{n} Rezepte hinzufügen|Add {1} recipes|Pridať recepty: {1}
+{n} Rezept hinzugefügt|{1} recipe added|Pridaný recept: {1}
+{n} Rezepte hinzugefügt|{1} recipes added|Pridané recepty: {1}
+{n} Rezept in der Datei gefunden. Wähle aus, was du hinzufügen möchtest.|{1} recipe found in the file. Choose what you'd like to add.|V súbore sa našiel {1} recept. Vyber, čo chceš pridať.
+{n} Rezepte in der Datei gefunden. Wähle aus, was du hinzufügen möchtest.|{1} recipes found in the file. Choose what you'd like to add.|V súbore sa našli recepty: {1}. Vyber, čo chceš pridať.
+{n} Rezepte gesichert|{1} recipes backed up|Zálohované recepty: {1}
+{n} Scheibe|{1} slice|{1} plátok
+{n} Scheiben|{1} {1:slice:slices}|{1} {1:plátok:plátky:plátkov}
+{n} Stück|{1} {1:piece:pieces}|{1} {1:kus:kusy:kusov}
+{n} Stück ≈ {n} g|{1} {1:piece:pieces} ≈ {2} g|{1} {1:kus:kusy:kusov} ≈ {2} g
+Richtwert (übliche Tabellenwerte)|guideline (typical table values)|orientačná hodnota (bežné tabuľkové hodnoty)
+Werte aus Nährwert-Datenbank, nicht bestätigt|values from nutrition database, unconfirmed|hodnoty z databázy výživových hodnôt, nepotvrdené
+Werte laut Angabe von Händler/Hersteller|values as stated by retailer/manufacturer|hodnoty podľa údajov predajcu/výrobcu
+Rezeptur kann abweichen|recipe may vary|receptúra sa môže líšiť
+{n} Tag geplant|{1} day planned|{1} deň naplánovaný
+{n} Tage geplant|{1} days planned|{1} {1:deň:dni:dní} naplánované
+Ø {n} kcal pro geplantem Tag (Ziel {n})|avg. {1} kcal per planned day (goal {2})|priemer {1} kcal na naplánovaný deň (cieľ {2})
+{n} Taille-Werte wurden entfernt|{1} waist values were removed|Odstránené hodnoty pásu: {1}
+{n} von {n}|{1} of {2}|{1} z {2}
+{n} von {n} Tagen|{1} of {2} days|{1} z {2} dní
+{n} Vorlagen-Rezepte entfernt|{1} template recipes removed|Odstránené šablóny receptov: {1}
+{n} Zutaten auf der Einkaufsliste|{1} ingredients on the shopping list|Ingrediencie v nákupnom zozname: {1}
+{n} Zutaten erkannt|{1} ingredients recognized|Rozpoznané ingrediencie: {1}
+{n} Zutaten für {n} Essen auf der Liste|{1} ingredients for {2} meals on the list|Zoznam obsahuje {1} ingrediencií pre {2} jedál
+{n} Zutaten|{1} ingredients|{1} {1:ingrediencia:ingrediencie:ingrediencií}
+{n}. Hier einfügen|{1}. Paste here|{1}. Vložiť sem
+{n}. Rezept kopieren|{1}. Copy recipe|{1}. Skopírovať recept
+{n}. Suche öffnen|{1}. Open search|{1}. Otvoriť vyhľadávanie
+{n}. Was suchst du?|{1}. What are you looking for?|{1}. Čo hľadáš?
++{n} kg/Woche|+{1} kg/week|+{1} kg/týždeň
+−{n} kcal gegenüber dem Standard|−{1} kcal compared to the default|−{1} kcal oproti štandardu
+≈ {n} kcal · {n} Zutaten · Name antippen zum Anpassen|≈ {1} kcal · {2} ingredients · tap the name to adjust|≈ {1} kcal · {2} ingrediencií · ťukni na názov a uprav
+Abnehmen · {n} kg/Woche|Lose weight · {1} kg/week|Schudnúť · {1} kg/týždeň
+Aufnahme · Ziel für {n} Tage|Intake · goal for {1} days|Príjem · cieľ na {1} {1:deň:dni:dní}
+Alle Lebensmittel (Auswahl) – tippe oben, um unter {n} zu suchen|All foods (selection) – tap above to search among {1}|Všetky potraviny (výber) – ťukni hore a hľadaj medzi {1}
+Berechnet aus deiner Ø-Aufnahme ({n} kcal an {n} Tagen) und deinem Gewichtstrend (+{n} kg/Woche) der letzten {n} Tage.|Calculated from your average intake ({1} kcal over {2} days) and your weight trend (+{3} kg/week) over the last {4} days.|Vypočítané z tvojho priemerného príjmu ({1} kcal za {2} {2:deň:dni:dní}) a trendu váhy (+{3} kg/týždeň) za posledných {4} dní.
+Bitte eine Menge zwischen {n} und {n} g eingeben|Please enter an amount between {1} and {2} g|Zadaj množstvo medzi {1} a {2} g
+Check-in: Ø letzte {n} Tage|Check-in: avg. last {1} days|Kontrola: priemer posledných {1} dní
+Das Foto gehört zu dieser Mahlzeit und erscheint in der Liste statt des Symbols. Auf diesem Gerät bleiben die letzten {n} Mahlzeiten-Fotos erhalten. Gespeichert wird erst, wenn du es bestätigst.|The photo belongs to this meal and appears in the list instead of the icon. This device keeps the last {1} meal photos. It's only saved once you confirm.|Fotka patrí k tomuto jedlu a v zozname sa zobrazí namiesto symbolu. V tomto zariadení sa uchová posledných {1} fotiek jedál. Uloží sa až po tvojom potvrdení.
+Deine aktuellen Daten ({n} Einträge) werden dadurch ersetzt.|Your current data ({1} entries) will be replaced by this.|Tvoje aktuálne dáta ({1} {1:záznam:záznamy:záznamov}) sa tým nahradia.
+Downloads/MacroTrack|Downloads/MacroTrack|Downloads/MacroTrack
+zuletzt heute, {n} Uhr|last: today, {1}|naposledy dnes, {1}
+zuletzt {*}|last: {1}|naposledy: {1}
+heute, {n} Uhr|today, {1}|dnes, {1}
+noch nicht gesichert|not backed up yet|zatiaľ nezálohované
+Letzter Versuch fehlgeschlagen|Last attempt failed|Posledný pokus zlyhal
+Eine Portion: {n} g|One serving: {1} g|Jedna porcia: {1} g
+{n} kcal je {n} g (Zutaten roh gewogen)|{1} kcal per {2} g (ingredients weighed raw)|{1} kcal na {2} g (suroviny vážené surové)
+Erledigt ({n})|Done ({1})|Hotové ({1})
+Esslöffel (≈{n} g)|Tablespoon (≈{1} g)|Polievková lyžica (≈{1} g)
+Teelöffel (≈{n} g)|Teaspoon (≈{1} g)|Čajová lyžička (≈{1} g)
+Tasse (≈{n} g)|Cup (≈{1} g)|Šálka (≈{1} g)
+Milliliter (≈{n} g)|Milliliter (≈{1} g)|Mililiter (≈{1} g)
+Leicht aktiv – {n}–{n}× Sport/Woche|Lightly active – {1}–{2}× exercise/week|Nízka aktivita – {1}–{2}× šport týždenne
+Mäßig aktiv – {n}–{n}× Sport/Woche|Moderately active – {1}–{2}× exercise/week|Stredná aktivita – {1}–{2}× šport týždenne
+Sehr aktiv – {n}–{n}× Sport/Woche|Very active – {1}–{2}× exercise/week|Vysoká aktivita – {1}–{2}× šport týždenne
+Extrem aktiv – Täglich Training oder körperl. Arbeit|Extremely active – daily training or physical work|Extrémna aktivita – denný tréning alebo fyzická práca
+Kaum aktiv – Sitzend, kaum Sport|Barely active – sedentary, hardly any exercise|Minimálna aktivita – sedavý spôsob života, takmer žiadny šport
+Mäßig aktiv|Moderately active|Stredná aktivita
+Frühstück bis {n} Uhr|Breakfast until {1}:00|Raňajky do {1}:00
+Mittag bis {n} Uhr|Lunch until {1}:00|Obed do {1}:00
+Abend bis {n} Uhr|Dinner until {1}:00|Večera do {1}:00
+Zurücksetzen ({n} · {n} · {n} Uhr)|Reset to default ({1} · {2} · {3})|Obnoviť štandard ({1} · {2} · {3})
+Für {n} von {n} Einträgen liegen Mikronährstoff-Daten vor (v. a. Grunddatenbank und manche Suchtreffer). Restliche Werte fehlen noch.|Micronutrient data is available for {1} of {2} entries (mainly the base database and some search results). The remaining values are still missing.|Pre {1} z {2} záznamov sú k dispozícii údaje o mikroživinách (hlavne základná databáza a niektoré nájdené položky). Ostatné hodnoty ešte chýbajú.
+Nur für {n} von {n} Einträgen sind Werte bekannt, die Summen sind deshalb eher zu niedrig.|Values are only known for {1} of {2} entries, so the totals are likely too low.|Hodnoty sú známe len pre {1} z {2} záznamov, preto sú súčty skôr príliš nízke.
+Ganzes Rezept ({n} Portion)|Whole recipe ({1} serving)|Celý recept ({1} porcia)
+Ganzes Rezept ({n} Portionen)|Whole recipe ({1} servings)|Celý recept ({1} {1:porcia:porcie:porcií})
+{n} Portion ≈ {n} g|{1} serving ≈ {2} g|{1} porcia ≈ {2} g
+Geburtsjahr zwischen {n} und {n} eingeben|Enter a birth year between {1} and {2}|Zadaj rok narodenia medzi {1} a {2}
+Körpergröße zwischen {n} und {n} cm eingeben|Enter a height between {1} and {2} cm|Zadaj výšku medzi {1} a {2} cm
+Gericht nach dem Kochen wiegen: dann stimmen „je {n} g“ und das Essen nach Gramm|Weigh the dish after cooking: then “per {1} g” and logging by grams are accurate|Pokrm zvaž po uvarení: vtedy budú sedieť údaje „na {1} g“ aj zapisovanie v gramoch
+Hinweis auf „Heute“, wenn die letzte Sicherung länger als {n} Tage her ist|Show a notice on “Today” if the last backup is more than {1} days old|Upozornenie na „Dnes“, ak je posledná záloha staršia ako {1} dní
+Letzte {n} Tage|Last {1} days|Posledných {1} dní
+Mittagessen von Heute kopieren nach:|Copy today's lunch to:|Skopírovať dnešný obed na:
+Nach Formel berechnet: Grundumsatz {n} kcal × {n} (Aktivität), aus Größe, Alter, Geschlecht und {n} kg. Sobald genug Gewichts- und Essenswerte da sind, nutzt die App stattdessen deinen gemessenen Bedarf. Trage mindestens {n} Gewichtswerte über {n}+ Tage ein (aktuell {n}).|Calculated by formula: basal metabolic rate {1} kcal × {2} (activity), from height, age, sex and {3} kg. Once enough weight and food data is available, the app uses your measured needs instead. Enter at least {4} weight values over {5}+ days (currently {6}).|Vypočítané podľa vzorca: bazálny metabolizmus {1} kcal × {2} (aktivita) z výšky, veku, pohlavia a {3} kg. Keď bude dosť údajov o váhe a jedle, aplikácia namiesto toho použije tvoju nameranú potrebu. Zadaj aspoň {4} hodnôt váhy za {5}+ dní (aktuálne {6}).
+Trage mindestens {n} Gewichtswerte über {n}+ Tage ein (aktuell {n}).|Enter at least {1} weight values over {2}+ days (currently {3}).|Zadaj aspoň {1} hodnôt váhy za {2}+ dní (aktuálne {3}).
+Nährwerte pro {n} g|Nutrition per {1} g|Výživové hodnoty na {1} g
+Tage im Ziel (±{n} %)|Days on target (±{1} %)|Dni v cieli (±{1} %)
+Tagesziel: {n} kcal|Daily goal: {1} kcal|Denný cieľ: {1} kcal
+Tägliche Erinnerung ist an ({n} Uhr)|Daily reminder is on ({1})|Denná pripomienka je zapnutá ({1})
+Tempo in kg pro Woche (empfohlen {n} – {n})|Pace in kg per week (recommended {1} – {2})|Tempo v kg za týždeň (odporúčané {1} – {2})
+Timer in Minuten, Schritt {n}|Timer in minutes, step {1}|Časovač v minútach, krok {1}
+Ziel {n} g|Goal {1} g|Cieľ {1} g
+Zusammen {n} kcal|Total {1} kcal|Spolu {1} kcal
+je Portion {n} kcal|{1} kcal per serving|{1} kcal na porciu
+Kochen · {n} Schritt|Cook · {1} step|Variť · {1} krok
+Kochen · {n} Schritte|Cook · {1} steps|Variť · {1} {1:krok:kroky:krokov}
+Dein letztes Backup ist {n} Tage alt. Sichere deine Daten, falls das Handy verloren geht.|Your last backup is {1} days old. Back up your data in case your phone gets lost.|Tvoja posledná záloha je stará {1} {1:deň:dni:dní}. Zálohuj si dáta pre prípad, že stratíš telefón.
+Wochen-Check: Nach deinen Essens- und Gewichtsdaten passt ein Ziel von|Weekly check: based on your food and weight data, a suitable goal is|Týždenná kontrola: podľa tvojich údajov o jedle a váhe je vhodný cieľ
+Grundumsatz nach Mifflin-St Jeor mit {n} kg ({*}), Gesamtumsatz = Grundumsatz × {n}. Das sind Schätzwerte. Der BMI sagt bei viel Muskelmasse wenig aus.|Basal metabolic rate by Mifflin-St Jeor with {1} kg ({2}), total energy expenditure = basal rate × {3}. These are estimates. BMI says little when there is a lot of muscle mass.|Bazálny metabolizmus podľa Mifflina-St Jeora pri {1} kg ({2}), celková spotreba = bazálny metabolizmus × {3}. Ide o odhady. BMI pri veľkej svalovej hmotnosti veľa nevypovedá.
+Grundumsatz nach Mifflin-St Jeor mit {n} kg ({*}), Gesamtumsatz = Grundumsatz × {n}. Das sind Schätzwerte.|Basal metabolic rate by Mifflin-St Jeor with {1} kg ({2}), total energy expenditure = basal rate × {3}. These are estimates.|Bazálny metabolizmus podľa Mifflina-St Jeora pri {1} kg ({2}), celková spotreba = bazálny metabolizmus × {3}. Ide o odhady.
+Für Grundumsatz und Bedarf fehlen noch: {*}.|Still missing for basal rate and needs: {1}.|Pre bazálny metabolizmus a potrebu ešte chýba: {1}.
+Das sind Schätzwerte. Der BMI sagt bei viel Muskelmasse wenig aus.|These are estimates. BMI says little when there is a lot of muscle mass.|Ide o odhady. BMI pri veľkej svalovej hmotnosti veľa nevypovedá.
+Das sind Schätzwerte.|These are estimates.|Ide o odhady.
+Zurück|Back|Späť
+Zurück zur Menge|Back to amount|Späť k množstvu
+Daten exportieren|Export data|Exportovať dáta
+Daten importieren|Import data|Importovať dáta
+Von vorn beginnen|Start over|Začať odznova
+Zurücksetzen|Reset|Obnoviť
+Eigenes Lebensmittel erstellen|Create custom food|Vytvoriť vlastnú potravinu
+Eigenes Rezept erstellen|Create custom recipe|Vytvoriť vlastný recept
+Eintragen|Log|Zapísať
+Schritt|Step|Krok
+Weiteres Essen hinzufügen|Add another meal|Pridať ďalšie jedlo
+Zutat|Ingredient|Ingrediencia
+Portion|Serving|Porcia
+Rezept|Recipe|Recept
+Barcode eintippen|Enter barcode|Zadať čiarový kód
+Auf anderen Tag kopieren|Copy to another day|Kopírovať na iný deň
+Tägliche Erinnerung|Daily reminder|Denná pripomienka
+Pause|Pause|Pauza
+Barcode|Barcode|Čiarový kód
+Barcode scannen|Scan barcode|Skenovať čiarový kód
+Noch einmal|Again|Znova
+Start|Start|Štart
+Weiter|Next|Ďalej
+Messwerte|Measurements|Namerané hodnoty
+Automatische Sicherung|Automatic backup|Automatická záloha
+Favorit|Favorite|Obľúbené
+Favoriten|Favorites|Obľúbené
+Als Favorit merken|Save as favorite|Pridať medzi obľúbené
+Open Food Facts nicht erreichbar (offline oder kein Zugriff)|Open Food Facts unreachable (offline or no access)|Open Food Facts nie je dostupné (offline alebo bez prístupu)
+Beschreibung|Description|Popis
+Mit Text beschreiben|Describe with text|Opísať textom
+Als gegessen eintragen|Log as eaten|Zapísať ako zjedené
+Fertig|Done|Hotovo
+Foto speichern|Save photo|Uložiť fotku
+Rezepte importieren|Import recipes|Importovať recepty
+Woche in die nächste kopieren|Copy week to next week|Kopírovať týždeň do ďalšieho
+Sprache|Language|Jazyk
+Ändern|Change|Zmeniť
+Gericht erstellen|Create dish|Vytvoriť jedlo
+Sprechen|Speak|Hovoriť
+Kochmodus|Cooking mode|Režim varenia
+Dein Ziel passt zur Empfehlung|Your goal matches the recommendation|Tvoj cieľ zodpovedá odporúčaniu
+Du hast noch kein Backup erstellt. Sichere deine Daten, falls das Handy verloren geht.|You haven't created a backup yet. Back up your data in case your phone gets lost.|Zatiaľ nemáš žiadnu zálohu. Zálohuj si dáta pre prípad, že stratíš telefón.
+Erst Backup erstellen|Create backup first|Najprv vytvoriť zálohu
+Sicherungs-Hinweis|Backup reminder|Pripomienka zálohy
+Sicherungs-Hinweis ist an|Backup reminder is on|Pripomienka zálohy je zapnutá
+Sicherungs-Hinweis ist aus|Backup reminder is off|Pripomienka zálohy je vypnutá
+Datei auswählen|Choose file|Vybrať súbor
+Sicherungsordner|Backup folder|Priečinok zálohy
+Sicherungsordner gewählt|Backup folder selected|Priečinok zálohy vybraný
+Sicherungsordner nicht mehr verfügbar|Backup folder no longer available|Priečinok zálohy už nie je dostupný
+Eigener Ordner|Custom folder|Vlastný priečinok
+Heute|Today|Dnes
+Gestern|Yesterday|Včera
+In den Wochenplan|Add to weekly plan|Do týždenného plánu
+Wochenplan|Weekly plan|Týždenný plán
+Wochenstart|Start of week|Začiatok týždňa
+Die Woche beginnt am Montag|The week starts on Monday|Týždeň začína v pondelok
+Die Woche beginnt am Sonntag|The week starts on Sunday|Týždeň začína v nedeľu
+Wochen-Check|Weekly check|Týždenná kontrola
+Wochen-Check ist an|Weekly check is on|Týždenná kontrola je zapnutá
+Wochen-Check ist aus|Weekly check is off|Týždenná kontrola je vypnutá
+Als Vorlage (Rezept) speichern|Save as template (recipe)|Uložiť ako šablónu (recept)
+Kopiertes Rezept einfügen|Paste copied recipe|Vložiť skopírovaný recept
+Liste kopieren|Copy list|Kopírovať zoznam
+Rezepttext einfügen|Paste recipe text|Vložiť text receptu
+Als Rezept speichern|Save as recipe|Uložiť ako recept
+Rezept nutzen|Use recipe|Použiť recept
+Meine Rezepte als Datei sichern|Save my recipes as a file|Zálohovať moje recepty do súboru
+Eigenes Foto hinzufügen|Add your own photo|Pridať vlastnú fotku
+Foto ändern oder entfernen|Change or remove photo|Zmeniť alebo odstrániť fotku
+Foto vom Barcode aufnehmen|Take photo of barcode|Odfotiť čiarový kód
+Foto vom Barcode wählen|Choose barcode photo|Vybrať fotku čiarového kódu
+Foto zur Mahlzeit hinzufügen|Add photo to meal|Pridať fotku k jedlu
+Mit der Kamera aufnehmen|Take with camera|Odfotiť fotoaparátom
+Mit der Kamera-App aufnehmen|Take with camera app|Odfotiť aplikáciou fotoaparátu
+Aufnehmen|Capture|Odfotiť
+Foto aufnehmen|Take photo|Odfotiť
+Aus der Galerie wählen|Choose from gallery|Vybrať z galérie
+Lebensmittel suchen|Search foods|Hľadať potraviny
+Rezept im Netz suchen|Search for a recipe online|Hľadať recept na internete
+Suche|Search|Hľadať
+Du hast heute noch nichts eingetragen. Tippe auf + und starte mit deiner ersten Mahlzeit.|You haven't logged anything today. Tap + and start with your first meal.|Dnes zatiaľ nie je nič zapísané. Ťukni na + a pridaj prvé jedlo.
+Erinnerungs-Hinweis|Reminder notice|Upozornenie na pripomienku
+Erinnerungs-Hinweis ist an|Reminder notice is on|Upozornenie na pripomienku je zapnuté
+Erinnerungs-Hinweis ist aus|Reminder notice is off|Upozornenie na pripomienku je vypnuté
+Zeit abgelaufen|Time's up|Čas vypršal
+Mahlzeiten-Zeiten|Meal times|Časy jedál
+Mahlzeiten-Zeiten gespeichert|Meal times saved|Časy jedál uložené
+Standardzeiten wiederhergestellt|Default times restored|Štandardné časy obnovené
+Alle Daten zurücksetzen|Reset all data|Obnoviť všetky dáta
+Gericht löschen|Delete dish|Vymazať jedlo
+Vegetarisch|Vegetarian|Vegetariánske
+Zutaten anzeigen|Show ingredients|Zobraziť ingrediencie
+Einkaufsliste|Shopping list|Nákupný zoznam
+Einkaufsliste für diese Woche|Shopping list for this week|Nákupný zoznam na tento týždeň
+Einkaufsliste geleert|Shopping list cleared|Nákupný zoznam vyprázdnený
+Zutaten auf die Einkaufsliste|Add ingredients to shopping list|Ingrediencie na nákupný zoznam
+½ Portion|½ serving|½ porcie
+Abbrechen|Cancel|Zrušiť
+Frühstück|Breakfast|Raňajky
+Mittagessen|Lunch|Obed
+Abendessen|Dinner|Večera
+Snack|Snack|Snack
+Frühstück bis|Breakfast until|Raňajky do
+Mittagessen bis|Lunch until|Obed do
+Abendessen bis|Dinner until|Večera do
+Abnehmen|Lose weight|Schudnúť
+Gewicht halten|Maintain weight|Udržať váhu
+Zunehmen|Gain weight|Pribrať
+Aktivität|Activity|Aktivita
+Aktivität im Alltag|Daily activity level|Každodenná aktivita
+Aktuell|Current|Aktuálne
+Alarmton|Alarm sound|Zvuk budíka
+Alarmton ist an|Alarm sound is on|Zvuk budíka je zapnutý
+Alarmton ist aus|Alarm sound is off|Zvuk budíka je vypnutý
+Alle|All|Všetky
+Alle Daten wurden zurückgesetzt|All data has been reset|Všetky dáta boli obnovené
+Alle Daten zurücksetzen?|Reset all data?|Obnoviť všetky dáta?
+Alle Einträge verwalten|Manage all entries|Spravovať všetky záznamy
+Alle entfernen|Remove all|Odstrániť všetko
+Alle wählen|Select all|Vybrať všetko
+Alles löschen|Delete everything|Vymazať všetko
+Als Mahlzeit speichern|Save as meal|Uložiť ako jedlo
+Alter|Age|Vek
+Analyse|Analysis|Analýza
+Analysieren|Analyze|Analyzovať
+Änderungen speichern|Save changes|Uložiť zmeny
+Angaben von Open Food Facts|Data from Open Food Facts|Údaje z Open Food Facts
+Anzahl Portionen|Number of servings|Počet porcií
+App-Einstellungen öffnen|Open app settings|Otvoriť nastavenia aplikácie
+Auch als Rezept für später speichern|Also save as a recipe for later|Uložiť aj ako recept na neskôr
+Aufkochen|Bring to a boil|Priviesť do varu
+Aufnahme|Intake|Príjem
+Aus|Off|Vyp.
+An|On|Zap.
+Aus dem Plan entfernen|Remove from plan|Odstrániť z plánu
+Aus der Zwischenablage einfügen|Paste from clipboard|Vložiť zo schránky
+Backup eingespielt|Backup restored|Záloha obnovená
+Backup einspielen|Restore backup|Obnoviť zo zálohy
+Backup einspielen?|Restore backup?|Obnoviť zo zálohy?
+Backup erstellt|Backup created|Záloha vytvorená
+Ballaststoffe|Fiber|Vláknina
+Zucker|Sugar|Cukry
+Natrium|Sodium|Sodík
+Barcode eingeben|Enter barcode|Zadať čiarový kód
+Barcode mittig ins Bild halten.|Hold the barcode in the center of the frame.|Podrž čiarový kód v strede obrazu.
+Barcode wird gesucht|Searching barcode|Hľadám čiarový kód
+Bedarf & Plan|Needs & plan|Potreba a plán
+Bedarf nach Formel|Needs by formula|Potreba podľa vzorca
+Beim Ablauf eines Timers|When a timer ends|Keď uplynie časovač
+Beim Hinzufügen schlägt die App danach die passende Mahlzeit vor. Schon eingetragene Mahlzeiten ändern sich nicht.|When adding, the app then suggests the matching meal. Meals you've already logged don't change.|Pri pridávaní aplikácia navrhne zodpovedajúce jedlo. Už zapísané jedlá sa nezmenia.
+Benachrichtigung am Handy, nur wenn du heute noch nichts eingetragen hast|Phone notification, only if you haven't logged anything today|Upozornenie v telefóne, len ak dnes ešte nie je nič zapísané
+Benachrichtigungen sind für die App ausgeschaltet. Erlaube sie in den Android-Einstellungen.|Notifications are turned off for the app. Allow them in the Android settings.|Upozornenia sú pre aplikáciu vypnuté. Povoľ ich v nastaveniach Androidu.
+Bericht|Report|Správa
+Beschreibe dein Essen mit Text|Describe your food with text|Opíš svoje jedlo textom
+Bildschirm anlassen|Keep screen on|Nechať obrazovku zapnutú
+Bildschirm anlassen ist an|Keep screen on is on|Ponechanie obrazovky zapnutej je zapnuté
+Bildschirm anlassen ist aus|Keep screen on is off|Ponechanie obrazovky zapnutej je vypnuté
+Solange der Kochmodus offen ist|While cooking mode is open|Kým je režim varenia otvorený
+Bitte gültiges Gewicht eingeben|Please enter a valid weight|Zadaj platnú váhu
+Bitte gültiges Zielgewicht eingeben|Please enter a valid target weight|Zadaj platnú cieľovú váhu
+Bitte mindestens ein Lebensmittel hinzufügen|Please add at least one food|Pridaj aspoň jednu potravinu
+Bitte wählen|Please choose|Vyber
+Brust (cm)|Chest (cm)|Hruď (cm)
+Burger & Fast Food|Burgers & fast food|Burgery a fast food
+Danach kannst du kurz „Rückgängig“ tippen.|Afterwards you can briefly tap “Undo”.|Potom môžeš krátko ťuknúť na „Vrátiť späť“.
+Danach: Snack.|Next: Snack.|Potom: Snack.
+Daraus berechnet die App BMI, Grundumsatz und Kalorienbedarf. Alles bleibt auf deinem Gerät. Felder, die du nicht ausfüllst, bleiben leer.|From these the app calculates BMI, basal metabolic rate and calorie needs. Everything stays on your device. Fields you leave blank stay empty.|Z toho aplikácia vypočíta BMI, bazálny metabolizmus a potrebu kalórií. Všetko zostáva na tvojom zariadení. Polia, ktoré nevyplníš, zostanú prázdne.
+Das Foto bleibt nur auf diesem Gerät und ersetzt in deinen Listen das Symbol. Gespeichert wird erst, wenn du es bestätigst.|The photo stays on this device only and replaces the icon in your lists. It's only saved once you confirm.|Fotka zostane len v tomto zariadení a v zoznamoch nahradí symbol. Uloží sa až po tvojom potvrdení.
+Das Foto gehört zu dieser Mahlzeit und erscheint in der Liste statt des Symbols. Gespeichert wird erst, wenn du es bestätigst.|The photo belongs to this meal and appears in the list instead of the icon. It's only saved once you confirm.|Fotka patrí k tomuto jedlu a v zozname sa zobrazí namiesto symbolu. Uloží sa až po tvojom potvrdení.
+Das Foto konnte nicht gelesen werden. Versuche es noch einmal oder tippe die Nummer ein.|The photo could not be read. Try again or type in the number.|Fotku sa nepodarilo prečítať. Skús to znova alebo zadaj číslo.
+Das lässt sich nicht rückgängig machen.|This cannot be undone.|Toto sa nedá vrátiť späť.
+Das löscht auf diesem Gerät: alle Mahlzeiten, Gewichtswerte, Körpermaße und Körperdaten (Größe, Alter), deine Rezepte, Favoriten und gelöschten Gerichte, eigene Lebensmittel, alle Fotos und die Einstellungen.|This deletes on this device: all meals, weight values, body measurements and body data (height, age), your recipes, favorites and deleted dishes, custom foods, all photos and the settings.|Toto vymaže v tomto zariadení: všetky jedlá, hodnoty váhy, telesné miery a telesné údaje (výška, vek), tvoje recepty, obľúbené a vymazané jedlá, vlastné potraviny, všetky fotky a nastavenia.
+Das sind|That's|To je
+Datenschutzerklärung|Privacy policy|Zásady ochrany osobných údajov
+Datum & Mahlzeit|Date & meal|Dátum a jedlo
+Datum und Mahlzeit wählen, dann direkt Lebensmittel hinzufügen.|Choose date and meal, then add foods directly.|Vyber dátum a jedlo a potom rovno pridaj potraviny.
+Dein aktuelles Ziel|Your current goal|Tvoj aktuálny cieľ
+Der Google-Scanner ist auf diesem Gerät nicht verfügbar.|The Google scanner is not available on this device.|Skener Google nie je v tomto zariadení dostupný.
+Die App sucht nicht selbst im Internet und sendet nichts von dir. Sie öffnet eine Suche in deinem Browser. Dort wählst du ein Rezept, kopierst es und fügst es hier wieder ein.|The app doesn't search the internet itself and sends nothing about you. It opens a search in your browser. There you pick a recipe, copy it and paste it back here.|Aplikácia sama nevyhľadáva na internete a nič o tebe neodosiela. Otvorí vyhľadávanie vo tvojom prehliadači. Tam si vyberieš recept, skopíruješ ho a vložíš späť sem.
+Die Datei enthält|The file contains|Súbor obsahuje
+Einträge und|entries and|záznamov a
+Gewichtswerte.|weight values.|hodnôt váhy.
+Die Live-Kamera ist für diese App gesperrt.|The live camera is blocked for this app.|Živý fotoaparát je pre túto aplikáciu zablokovaný.
+Die Zeiten müssen aufeinander folgen: Frühstück vor Mittag vor Abend|The times must follow in order: breakfast before lunch before dinner|Časy musia nasledovať za sebou: raňajky pred obedom pred večerou
+Diese Woche|This week|Tento týždeň
+Nächste Woche|Next week|Budúci týždeň
+Vorherige Woche|Previous week|Predchádzajúci týždeň
+Diesen Monat|This month|Tento mesiac
+Dieses Jahr|This year|Tento rok
+Dieses Foto für|Save this photo for|Uložiť túto fotku pre
+speichern?|?|?
+Dort „Berechtigungen“ → „Kamera“ → „Zulassen“.|There tap “Permissions” → “Camera” → “Allow”.|Tam vyber „Povolenia“ → „Fotoaparát“ → „Povoliť“.
+Du musst nichts einstellen: Tippe auf|You don't need to change any settings: tap|Nemusíš nič nastavovať: ťukni na
+und wähle ein Foto.|and choose a photo.|a vyber fotku.
+Eigener Eintrag, z. B. Zahnpasta|Custom entry, e.g. toothpaste|Vlastný záznam, napr. zubná pasta
+Einmal pro Woche ein neues Kalorienziel vorschlagen (nur mit gemessenem Bedarf)|Suggest a new calorie goal once a week (only with measured needs)|Raz týždenne navrhnúť nový kalorický cieľ (len pri nameranej potrebe)
+Einstellungen|Settings|Nastavenia
+Eintrag hinzufügen|Add entry|Pridať záznam
+Eintragen als|Log as|Zapísať ako
+Eisen|Iron|Železo
+Empfehlung|Recommendation|Odporúčanie
+Empfehlung als Tagesziel übernehmen|Use recommendation as daily goal|Prevziať odporúčanie ako denný cieľ
+Ergibt Portionen|Makes servings|Počet porcií
+Erledigte entfernen|Remove completed|Odstrániť hotové
+Essen|Meal|Jedlo
+Essen beschreiben|Describe food|Opísať jedlo
+Essen hinzufügen|Add food|Pridať jedlo
+Fertiges Gewicht (optional)|Finished weight (optional)|Hotová hmotnosť (voliteľné)
+Fertiges Gewicht in Gramm|Finished weight in grams|Hotová hmotnosť v gramoch
+Fett|Fat|Tuky
+Fett (g)|Fat (g)|Tuky (g)
+Fortschritt|Progress|Pokrok
+Foto gespeichert|Photo saved|Fotka uložená
+Foto prüfen|Check photo|Skontrolovať fotku
+Für die Wochenansicht in der Analyse|For the weekly view in the analysis|Pre týždenný pohľad v analýze
+Ganze Mahlzeit löschen|Delete entire meal|Vymazať celé jedlo
+Geburtsjahr|Year of birth|Rok narodenia
+gekocht|cooked|varené
+Geplantes Essen|Planned meal|Plánované jedlo
+Gesamt|Total|Spolu
+Gesamtgewicht der Zutaten|Total weight of ingredients|Celková hmotnosť ingrediencií
+Gesamtumsatz|Total energy expenditure|Celková spotreba energie
+Geschätzter Bedarf|Estimated needs|Odhadovaná potreba
+Geschlecht|Sex|Pohlavie
+Geschlecht (für die Formel)|Sex (for the formula)|Pohlavie (pre vzorec)
+Gespeicherte Rezepte nutzen oder eigene erstellen|Use saved recipes or create your own|Použi uložené recepty alebo vytvor vlastné
+Gesundes Gewicht|Healthy weight|Zdravá hmotnosť
+Gewicht|Weight|Váha
+Gewicht eintragen|Log weight|Zapísať váhu
+Gewichtsverlauf verwalten|Manage weight history|Spravovať históriu váhy
+Gramm|Grams|Gramy
+Größe|Height|Výška
+Grundumsatz|Basal metabolic rate|Bazálny metabolizmus
+Guten Appetit!|Enjoy your meal!|Dobrú chuť!
+Hinweis auf „Heute“, wenn noch nichts eingetragen ist|Show a notice on “Today” if nothing has been logged yet|Upozornenie na „Dnes“, ak ešte nič nie je zapísané
+Hinzufügen|Add|Pridať
+Hüfte (cm)|Hips (cm)|Boky (cm)
+Details & Foto|Details & photo|Podrobnosti a fotka
+Ich esse|I eat|Zjem
+Im Editor öffnen|Open in editor|Otvoriť v editore
+In Chrome: Menü ⋮ → Einstellungen → Website-Einstellungen → Kamera → diese Seite erlauben. Bei der installierten App: App-Symbol lange drücken → App-Info → Berechtigungen → Kamera.|In Chrome: menu ⋮ → Settings → Site settings → Camera → allow this site. For the installed app: long-press the app icon → App info → Permissions → Camera.|V Chrome: ponuka ⋮ → Nastavenia → Nastavenia webu → Fotoaparát → povoliť túto stránku. V nainštalovanej aplikácii: dlho podrž ikonu aplikácie → Informácie o aplikácii → Povolenia → Fotoaparát.
+In der Zwischenablage ist noch kein Rezept. Zutaten und Zubereitung erst kopieren|There's no recipe in the clipboard yet. Copy ingredients and preparation first|V schránke zatiaľ nie je žiadny recept. Najprv skopíruj ingrediencie a prípravu
+In diesem Zeitraum wurde nichts eingetragen.|Nothing was logged in this period.|V tomto období nebolo nič zapísané.
+Ja, ich möchte wirklich alles löschen|Yes, I really want to delete everything|Áno, naozaj chcem všetko vymazať
+Jahr|Year|Rok
+Kalium|Potassium|Draslík
+Kalorien|Calories|Kalórie
+Kalorien (kcal)|Calories (kcal)|Kalórie (kcal)
+Kalorien pro Tag|Calories per day|Kalórie za deň
+Kalorienverteilung|Calorie distribution|Rozloženie kalórií
+Kalzium|Calcium|Vápnik
+Kamera wird gestartet|Starting camera|Spúšťa sa fotoaparát
+kcal übrig|kcal left|kcal zostáva
+Kein Barcode erkannt. Fotografiere den ganzen Strichcode groß, scharf und gut beleuchtet (am besten waagerecht) oder tippe die Nummer ein.|No barcode detected. Photograph the whole barcode large, sharp and well lit (ideally horizontal) or type in the number.|Nerozpoznal sa žiadny čiarový kód. Odfoť celý čiarový kód veľký, ostrý a dobre osvetlený (najlepšie vodorovne) alebo zadaj číslo.
+Keine|None|Žiadne
+Keine Mahlzeiten an diesem Tag.|No meals on this day.|V tento deň nie sú žiadne jedlá.
+Kochen für|Cooking for|Varím pre
+Kochen für Portionen|Cooking for servings|Varím pre porcie
+Kohlenh.|Carbs|Sacharidy
+Kohlenhydrate|Carbohydrates|Sacharidy
+Kohlenhydrate (g)|Carbohydrates (g)|Sacharidy (g)
+Kopiere ein Rezept von einer Webseite und füge es hier ein, am besten mit den Überschriften „Zutaten“ und „Zubereitung“. Die Zutaten werden mit der Lebensmittelliste der App verknüpft, die Schritte übernommen.|Copy a recipe from a website and paste it here, ideally with the headings “Ingredients” and “Preparation”. The ingredients are matched to the app's food list and the steps are carried over.|Skopíruj recept z webovej stránky a vlož ho sem, najlepšie s nadpismi „Ingrediencie“ a „Príprava“. Ingrediencie sa prepoja so zoznamom potravín v aplikácii a kroky sa prevezmú.
+Kopieren|Copy|Kopírovať
+Körperdaten|Body data|Telesné údaje
+Körperdaten eintragen|Enter body data|Zadať telesné údaje
+Körperdaten gespeichert|Body data saved|Telesné údaje uložené
+Körperfett|Body fat|Telesný tuk
+Körperfett (%)|Body fat (%)|Telesný tuk (%)
+Körpergröße (cm)|Height (cm)|Výška (cm)
+Körpermaße|Body measurements|Telesné miery
+Körpermaße eintragen|Log body measurements|Zapísať telesné miery
+Lebensmittel|Foods|Potraviny
+Lebensmittel aus unserer Datenbank suchen|Search foods from our database|Hľadať potraviny v našej databáze
+Liste „Zuletzt gegessen“ geleert|“Recently eaten” list cleared|Zoznam „Naposledy zjedené“ vyprázdnený
+Live-Kamera wieder erlauben (optional)|Allow live camera again (optional)|Opäť povoliť živý fotoaparát (voliteľné)
+Löffel/Tasse/ml sind ungefähre Umrechnungen – abhängig von der Zutat.|Spoon/cup/ml are approximate conversions – depending on the ingredient.|Lyžica/šálka/ml sú približné prepočty – závisia od suroviny.
+Löscht alles in der App und beginnt von vorn|Deletes everything in the app and starts over|Vymaže všetko v aplikácii a začne odznova
+Magnesium|Magnesium|Horčík
+Mahlzeit|Meal|Jedlo
+Mahlzeit gelöscht|Meal deleted|Jedlo vymazané
+Mahlzeit kopieren|Copy meal|Kopírovať jedlo
+Mahlzeiten heute|Meals today|Dnešné jedlá
+männlich|male|muž
+weiblich|female|žena
+markieren (lange auf ein Wort tippen, Markierung ziehen) und „Kopieren“ wählen. Dann zurück zur App wechseln.|(long-press a word, drag the selection) and choose “Copy”. Then switch back to the app.|(dlho ťukni na slovo, potiahni označenie) a vyber „Kopírovať“. Potom sa vráť do aplikácie.
+Auf der Rezeptseite die|On the recipe page, select the|Na stránke s receptom označ
+Zutaten und die Zubereitung|ingredients and the preparation|ingrediencie a prípravu
+Mehrere Lebensmittel frei kombinieren und als eine Mahlzeit speichern|Combine several foods freely and save them as one meal|Voľne skombinuj viac potravín a ulož ich ako jedno jedlo
+Menge|Amount|Množstvo
+Menge in Gramm|Amount in grams|Množstvo v gramoch
+Menge wählen & hinzufügen|Choose amount & add|Vybrať množstvo a pridať
+Menge, die ich esse|Amount I eat|Množstvo, ktoré zjem
+Mikronährstoffe|Micronutrients|Mikroživiny
+Min.|Min.|min.
+Mittig zeigen und aufnehmen|Center it and capture|Zameraj na stred a odfoť
+Nährstoffe anzeigen|Show nutrients|Zobraziť živiny
+Name (z. B. Currywurst mit Pommes)|Name (e.g. currywurst with fries)|Názov (napr. currywurst s hranolkami)
+Natrium (max.)|Sodium (max.)|Sodík (max.)
+Neu aufnehmen / anderes Bild|Retake / different picture|Odfotiť znova / iný obrázok
+Neues Rezept|New recipe|Nový recept
+Nichts geplant|Nothing planned|Nič nie je naplánované
+Noch keine Daten für diesen Zeitraum.|No data for this period yet.|Pre toto obdobie zatiaľ nie sú žiadne dáta.
+Noch keine Lebensmittel hinzugefügt.|No foods added yet.|Zatiaľ nie sú pridané žiadne potraviny.
+Noch keine Mahlzeiten heute.|No meals yet today.|Dnes zatiaľ žiadne jedlá.
+Noch keine Mahlzeiten. Tippe auf + und füge dein erstes Essen hinzu.|No meals yet. Tap + and add your first meal.|Zatiaľ žiadne jedlá. Ťukni na + a pridaj prvé jedlo.
+Noch keine Schritte. Schreibe die Zubereitung auf, dann kannst du später Schritt für Schritt kochen, mit Timer.|No steps yet. Write down the preparation, then you can cook step by step later, with a timer.|Zatiaľ žiadne kroky. Napíš prípravu a neskôr môžeš variť krok za krokom, s časovačom.
+Noch keine Werte. Trage z. B. Brust, Oberarm oder Körperfett ein, um Fortschritt unabhängig vom Gewicht zu sehen. Größe und Alter stehen oben bei „Körperdaten“.|No values yet. Enter e.g. chest, upper arm or body fat to see progress independent of weight. Height and age are at the top under “Body data”.|Zatiaľ žiadne hodnoty. Zadaj napr. hruď, rameno alebo telesný tuk, aby bolo vidieť pokrok nezávisle od váhy. Výška a vek sú hore v časti „Telesné údaje“.
+Noch keine Zubereitung.|No preparation yet.|Zatiaľ žiadna príprava.
+Noch keine Zutaten hinzugefügt.|No ingredients added yet.|Zatiaľ nie sú pridané žiadne ingrediencie.
+Noch nichts auf der Liste. Öffne ein Rezept und tippe „Zutaten auf die Einkaufsliste“ oder erstelle einen Wochenplan.|Nothing on the list yet. Open a recipe and tap “Add ingredients to shopping list” or create a weekly plan.|Zoznam je zatiaľ prázdny. Otvor recept a ťukni na „Ingrediencie na nákupný zoznam“ alebo vytvor týždenný plán.
+Nur ausfüllen, was du gemessen hast.|Only fill in what you've measured.|Vyplň len namerané hodnoty.
+Nur Zutaten|Ingredients only|Len ingrediencie
+Ø Kalorien pro Tag|Avg. calories per day|Priemer kalórií za deň
+Ø Kalorien pro Tag je Monat|Avg. calories per day by month|Priemer kalórií za deň podľa mesiaca
+Ø Protein pro Tag|Avg. protein per day|Priemer bielkovín za deň
+Oberarm (cm)|Upper arm (cm)|Rameno (cm)
+Oberschenkel (cm)|Thigh (cm)|Stehno (cm)
+Taille (cm)|Waist (cm)|Pás (cm)
+Piepton, wenn ein Timer abläuft|Beep when a timer ends|Pípnutie, keď uplynie časovač
+Plan ändern|Change plan|Zmeniť plán
+Portion(en)|Serving(s)|Porcie
+Portionen|Servings|Porcie
+Produkt suchen|Search product|Hľadať produkt
+Produktbild von Open Food Facts (wird online geladen)|Product image from Open Food Facts (loaded online)|Obrázok produktu z Open Food Facts (načítava sa online)
+Profil|Profile|Profil
+Protein|Protein|Bielkoviny
+Protein (g)|Protein (g)|Bielkoviny (g)
+Protein-Ziel|Protein goal|Cieľ bielkovín
+Rezept ansehen|View recipe|Zobraziť recept
+Rezept aus dem Internet kopieren und hier einfügen|Copy a recipe from the internet and paste it here|Skopíruj recept z internetu a vlož ho sem
+Rezept bearbeiten|Edit recipe|Upraviť recept
+Rezept erkannt|Recipe recognized|Recept rozpoznaný
+Rezept erkennen|Recognize recipe|Rozpoznať recept
+Rezept gespeichert|Recipe saved|Recept uložený
+Rezept löschen|Delete recipe|Vymazať recept
+Rezept speichern|Save recipe|Uložiť recept
+Rezept wählen|Choose recipe|Vybrať recept
+Rezeptdatei (.json) oder Text (.txt)|Recipe file (.json) or text (.txt)|Súbor s receptmi (.json) alebo text (.txt)
+Rezepte|Recipes|Recepty
+Rezepte aus Datei|Recipes from file|Recepty zo súboru
+Rezepte suchen|Search recipes|Hľadať recepty
+Rezeptname|Recipe name|Názov receptu
+Rückgängig|Undo|Vrátiť späť
+Rückgängig gemacht|Undone|Vrátené späť
+Schon jetzt geht es nach Formel: trage unter|The formula works already: under|Už teraz sa dá počítať podľa vzorca: v časti
+Schritte hinzufügen|Add steps|Pridať kroky
+Setze Werte passend zu deinem persönlichen Ziel. Die App ist kein medizinischer Rat.|Set values that fit your personal goal. The app is not medical advice.|Nastav hodnoty podľa svojho osobného cieľa. Aplikácia nie je lekárska rada.
+Sichern|Back up|Zálohovať
+Sichert deine Daten selbst, ohne Dialog: in Downloads oder in einem Ordner deiner Wahl|Backs up your data by itself, without a dialog: to Downloads or to a folder of your choice|Zálohuje tvoje dáta sama, bez dialógu: do Stiahnutých súborov alebo do priečinka podľa tvojho výberu
+Sichert in Downloads/MacroTrack|Backs up to Downloads/MacroTrack|Zálohuje do Downloads/MacroTrack
+Sobald genug Daten da sind, berechnet die App deinen echten Kalorienbedarf und schlägt ein Tagesziel vor.|Once there's enough data, the app calculates your real calorie needs and suggests a daily goal.|Keď bude dosť dát, aplikácia vypočíta tvoju skutočnú potrebu kalórií a navrhne denný cieľ.
+Später|Later|Neskôr
+Speichern|Save|Uložiť
+Standard|Default|Štandard
+Statistik|Statistics|Štatistika
+Such Rezepte im Netz oder bring eigene mit. Die Zutaten werden mit der Lebensmittelliste der App verknüpft, daher stimmen die Nährwerte.|Search for recipes online or bring your own. The ingredients are matched to the app's food list, so the nutrition values are correct.|Hľadaj recepty na internete alebo prines vlastné. Ingrediencie sa prepoja so zoznamom potravín v aplikácii, takže výživové hodnoty sedia.
+Suchbegriff|Search term|Hľadaný výraz
+Suche bei Open Food Facts|Searching Open Food Facts|Hľadám v Open Food Facts
+Suche im Browser öffnen, Rezept kopieren, hier einfügen|Open search in browser, copy recipe, paste here|Otvoriť vyhľadávanie v prehliadači, skopírovať recept, vložiť sem
+Symbol – du kannst ein eigenes Foto hinzufügen|Icon – you can add your own photo|Symbol – môžeš pridať vlastnú fotku
+Tag|Day|Deň
+Tage|Days|Dni
+Tagesziele|Daily goals|Denné ciele
+Timer|Timer|Časovač
+Timer zurücksetzen|Reset timer|Obnoviť časovač
+Tippe ✓, um eine Zutat wegzulassen. Mit − und + oder per Eintippen änderst du die Menge.|Tap ✓ to leave out an ingredient. Change the amount with − and + or by typing.|Ťukni na ✓ a ingredienciu vynecháš. Množstvo zmeníš tlačidlami − a + alebo zadaním.
+Tippe auf Name oder Symbol für Details und eigenes Foto, auf ＋ zum Hinzufügen.|Tap the name or icon for details and your own photo, tap ＋ to add.|Ťukni na názov alebo symbol pre podrobnosti a vlastnú fotku, na ＋ pre pridanie.
+Tippe bei einem Tag auf ＋ und wähle ein Rezept.|Tap ＋ on a day and choose a recipe.|Ťukni pri dni na ＋ a vyber recept.
+Tippe lange ins Textfeld und wähle „Einfügen“|Long-press the text field and choose “Paste”|Dlho ťukni do textového poľa a vyber „Vložiť“
+Trage Größe, Alter und Geschlecht ein. Daraus berechnet die App BMI, Grundumsatz und deinen Kalorienbedarf.|Enter height, age and sex. From these the app calculates BMI, basal metabolic rate and your calorie needs.|Zadaj výšku, vek a pohlavie. Z toho aplikácia vypočíta BMI, bazálny metabolizmus a tvoju potrebu kalórií.
+Trage mindestens zwei Gewichtswerte ein, um einen Verlauf zu sehen.|Enter at least two weight values to see a trend.|Zadaj aspoň dve hodnoty váhy, aby bol vidieť priebeh.
+Trend (Wasserschwankungen geglättet)|Trend (water fluctuations smoothed)|Trend (vyhladené výkyvy vody)
+Trendgewicht|Trend weight|Trendová váha
+Übernehmen|Apply|Prevziať
+Uhrzeit der Erinnerung|Reminder time|Čas pripomienky
+Veränderung|Change|Zmena
+Verbleibend|Remaining|Zostáva
+Verlauf|History|Priebeh
+Verpackung scannen und hinzufügen|Scan packaging and add|Naskenovať obal a pridať
+Verwerfen|Discard|Zahodiť
+Vibration|Vibration|Vibrácia
+Vibration ist an|Vibration is on|Vibrácia je zapnutá
+Vibration ist aus|Vibration is off|Vibrácia je vypnutá
+von|of|z
+weggelassen|left out|vynechané
+Wiederhergestellt|Restored|Obnovené
+Willst du die Daten später noch haben, erstelle vorher ein Backup.|If you want to keep the data, create a backup first.|Ak chceš dáta neskôr ešte mať, vytvor si najprv zálohu.
+Woche|Week|Týždeň
+Monat|Month|Mesiac
+z.B. Hähnchen|e.g. chicken|napr. kuracie
+Ziel|Goal|Cieľ
+Ziel bearbeiten|Edit goal|Upraviť cieľ
+Ziele|Goals|Ciele
+Ziele bearbeiten|Edit goals|Upraviť ciele
+Ziele gespeichert|Goals saved|Ciele uložené
+Zielgewicht|Target weight|Cieľová váha
+Zink|Zinc|Zinok
+Zubereitung|Preparation|Príprava
+Zuletzt gegessen|Recently eaten|Naposledy zjedené
+Zum Gericht hinzufügen|Add to dish|Pridať k jedlu
+Zum Weitergeben oder als Sicherung nur der Rezepte|For sharing or as a backup of just the recipes|Na zdieľanie alebo ako záloha len receptov
+Zur aktuellen Woche|To current week|Na aktuálny týždeň
+Zutat entfernen|Remove ingredient|Odstrániť ingredienciu
+Zutat hinzufügen|Add ingredient|Pridať ingredienciu
+Zutaten|Ingredients|Ingrediencie
+Montag|Monday|Pondelok
+Dienstag|Tuesday|Utorok
+Mittwoch|Wednesday|Streda
+Donnerstag|Thursday|Štvrtok
+Freitag|Friday|Piatok
+Samstag|Saturday|Sobota
+Sonntag|Sunday|Nedeľa
+Mo|Mon|Po
+Di|Tue|Ut
+Mi|Wed|St
+Do|Thu|Št
+Fr|Fri|Pi
+Sa|Sat|So
+So|Sun|Ne
+Januar|January|január
+Februar|February|február
+März|March|marec
+April|April|apríl
+Mai|May|máj
+Juni|June|jún
+Juli|July|júl
+August|August|august
+September|September|september
+Oktober|October|október
+November|November|november
+Dezember|December|december
+Jan|Jan|jan.
+Feb|Feb|feb.
+Mär|Mar|mar.
+Apr|Apr|apr.
+Jun|Jun|jún
+Jul|Jul|júl
+Aug|Aug|aug.
+Sep|Sep|sep.
+Okt|Oct|okt.
+Nov|Nov|nov.
+Dez|Dec|dec.
+Pizza|Pizza|Pizza
+Döner & Orient|Doner & Middle East|Döner a orient
+Mexikanisch|Mexican|Mexické
+Pasta & Reis|Pasta & rice|Cestoviny a ryža
+Asiatisch & Indisch|Asian & Indian|Ázijské a indické
+Hauptgerichte|Main dishes|Hlavné jedlá
+Milch in einem kleinen Topf erwärmen, sie soll nicht kochen.|Warm the milk in a small pot; it should not boil.|Zohrej mlieko v malom hrnci, nemalo by vrieť.
+Haferflocken einrühren und unter Rühren quellen lassen.|Stir in the oats and let them swell, stirring.|Vmiešaj ovsené vločky a za stáleho miešania ich nechaj napučať.
+Banane in Scheiben schneiden.|Slice the banana.|Nakrájaj banán na plátky.
+Haferbrei in eine Schüssel geben und mit der Banane belegen.|Put the porridge in a bowl and top with the banana.|Kašu daj do misky a ozdob banánom.
+Reis nach Packungsangabe in Salzwasser kochen.|Cook the rice in salted water according to the package instructions.|Uvar ryžu v osolenej vode podľa návodu na obale.
+Hähnchenbrust in mundgerechte Stücke schneiden und mit Salz und Pfeffer würzen.|Cut the chicken breast into bite-sized pieces and season with salt and pepper.|Kuracie prsia nakrájaj na sústa a ochuť soľou a korením.
+Hähnchen in einer Pfanne mit etwas Öl rundherum goldbraun braten.|Fry the chicken in a pan with a little oil until golden brown all over.|Kuracie mäso opeč na panvici s troškou oleja dozlatista zo všetkých strán.
+Brokkoli in Röschen teilen und in Salzwasser bissfest garen.|Break the broccoli into florets and cook in salted water until al dente.|Brokolicu rozdeľ na ružičky a uvar v osolenej vode do polomäkka.
+Reis, Hähnchen und Brokkoli in einer Schüssel anrichten.|Arrange the rice, chicken and broccoli in a bowl.|Ryžu, kuracie mäso a brokolicu naaranžuj do misky.
+Backofen auf 200 °C vorheizen.|Preheat the oven to 200 °C.|Predhrej rúru na 200 °C.
+Süßkartoffel schälen, in Würfel schneiden und auf einem Blech im Ofen backen.|Peel the sweet potato, cut it into cubes and bake on a tray in the oven.|Olúp sladký zemiak, nakrájaj ho na kocky a upeč na plechu v rúre.
+Lachs würzen, zu den Süßkartoffeln aufs Blech legen und weiterbacken.|Season the salmon, place it on the tray with the sweet potatoes and keep baking.|Lososa ochuť, polož ho na plech k sladkým zemiakom a pokračuj v pečení.
+Brokkoli in Salzwasser bissfest garen.|Cook the broccoli in salted water until al dente.|Brokolicu uvar v osolenej vode do polomäkka.
+Alles anrichten.|Plate everything.|Všetko naaranžuj.
+Eier, Haferflocken und Skyr in einer Schüssel zu einem glatten Teig verrühren.|Mix the eggs, oats and skyr in a bowl into a smooth batter.|Vajcia, ovsené vločky a skyr vymiešaj v miske na hladké cesto.
+Teig quellen lassen.|Let the batter rest.|Nechaj cesto odpočinúť.
+Pfanne leicht einfetten und den Teig portionsweise von jeder Seite goldbraun backen.|Lightly grease a pan and cook the batter in portions until golden brown on each side.|Panvicu ľahko vymasti a cesto po častiach opeč z oboch strán dozlatista.
+Magerquark in eine Schüssel geben und glatt rühren.|Put the low-fat quark in a bowl and stir until smooth.|Nízkotučný tvaroh daj do misky a vymiešaj dohladka.
+Erdbeeren waschen, putzen und in Stücke schneiden.|Wash and hull the strawberries and cut them into pieces.|Jahody umy, očisti a nakrájaj na kúsky.
+Beeren auf den Quark geben und mit Honig beträufeln.|Put the berries on the quark and drizzle with honey.|Bobule daj na tvaroh a pokvapkaj medom.
+Kopfsalat waschen, trocken schleudern und in mundgerechte Stücke zupfen.|Wash the lettuce, spin it dry and tear it into bite-sized pieces.|Hlávkový šalát umy, osuš v odstredivke a natrhaj na sústa.
+Avocado halbieren, entkernen und in Scheiben schneiden.|Halve the avocado, remove the pit and slice.|Avokádo rozpoľ, vyber kôstku a nakrájaj na plátky.
+Thunfisch abtropfen lassen und mit Salat und Avocado mischen.|Drain the tuna and mix it with the salad and avocado.|Tuniaka sceď a zmiešaj so šalátom a avokádom.
+Mit Olivenöl, Salz und Pfeffer abschmecken.|Season with olive oil, salt and pepper.|Dochuť olivovým olejom, soľou a korením.
+Kartoffeln waschen und in Salzwasser garen.|Wash the potatoes and cook them in salted water.|Zemiaky umy a uvar v osolenej vode.
+Steak aus dem Kühlschrank nehmen, trocken tupfen und salzen.|Take the steak out of the fridge, pat it dry and salt it.|Steak vyber z chladničky, osuš ho a osoľ.
+Pfanne stark erhitzen und das Steak von jeder Seite scharf anbraten.|Heat a pan until very hot and sear the steak on each side.|Panvicu poriadne rozohrej a steak z oboch strán prudko opeč.
+Steak vor dem Anschneiden ruhen lassen.|Let the steak rest before slicing.|Steak pred krájaním nechaj odpočinúť.
+Grüne Bohnen in Salzwasser bissfest garen.|Cook the green beans in salted water until al dente.|Zelenú fazuľku uvar v osolenej vode do polomäkka.
+Reis nach Packungsangabe kochen.|Cook the rice according to the package instructions.|Ryžu uvar podľa návodu na obale.
+Kokosöl in einem Topf erhitzen und Currypulver kurz anrösten.|Heat the coconut oil in a pot and briefly toast the curry powder.|V hrnci rozohrej kokosový olej a krátko opraž kari korenie.
+Linsen dazugeben, mit etwas Wasser ablöschen und köcheln lassen.|Add the lentils, deglaze with a little water and simmer.|Pridaj šošovicu, zalej troškou vody a nechaj podusiť.
+Mit Salz und Pfeffer abschmecken und mit dem Reis servieren.|Season with salt and pepper and serve with the rice.|Dochuť soľou a korením a podávaj s ryžou.
+Apfel waschen, entkernen und in Spalten schneiden.|Wash the apple, core it and cut into wedges.|Jablko umy, vykrájaj jadrovník a nakrájaj na mesiačiky.
+Erdnussbutter zum Dippen dazu reichen.|Serve peanut butter on the side for dipping.|Arašidové maslo podávaj na namáčanie.
+Joghurt in eine Schale geben.|Put the yogurt in a bowl.|Jogurt daj do misky.
+Walnüsse grob hacken und darüberstreuen.|Coarsely chop the walnuts and sprinkle them on top.|Vlašské orechy nahrubo nasekaj a posyp ich navrch.
+Mit Honig beträufeln.|Drizzle with honey.|Pokvapkaj medom.
+Aufnahme fehlgeschlagen|Capture failed|Snímanie zlyhalo
+Aus dem Plan entfernt|Removed from plan|Odstránené z plánu
+Automatische Sicherung ist aus|Automatic backup is off|Automatická záloha je vypnutá
+Bild nicht verwendbar|Image not usable|Obrázok sa nedá použiť
+Bitte alle Ziele größer als 0 eingeben|Please enter all goals greater than 0|Zadaj všetky ciele väčšie ako 0
+Bitte ein Datum wählen|Please choose a date|Vyber dátum
+Bitte eine Portionszahl zwischen {n} und {n} eingeben|Please enter a number of servings between {1} and {2}|Zadaj počet porcií medzi {1} a {2}
+Bitte eine gültige Menge eingeben|Please enter a valid amount|Zadaj platné množstvo
+Bitte einen Barcode eingeben|Please enter a barcode|Zadaj čiarový kód
+Bitte einen Namen eingeben|Please enter a name|Zadaj názov
+Bitte einen Namen für das Gericht eingeben|Please enter a name for the dish|Zadaj názov jedla
+Bitte gültige Kalorien eingeben|Please enter valid calories|Zadaj platné kalórie
+Bitte mindestens ein Rezept auswählen|Please select at least one recipe|Vyber aspoň jeden recept
+Bitte mindestens eine Zutat hinzufügen|Please add at least one ingredient|Pridaj aspoň jednu ingredienciu
+Bitte mindestens einen gültigen Wert eingeben|Please enter at least one valid value|Zadaj aspoň jednu platnú hodnotu
+Bitte zuerst einen Rezepttext einfügen|Please paste a recipe text first|Najprv vlož text receptu
+Das liegt noch in der Zukunft|That's still in the future|To je ešte v budúcnosti
+Datei konnte nicht gelesen werden|The file could not be read|Súbor sa nepodarilo prečítať
+Die Datei konnte nicht gelesen werden|The file could not be read|Súbor sa nepodarilo prečítať
+Der Wochenplan ist voll|The weekly plan is full|Týždenný plán je plný
+Die Datei ist zu groß (höchstens {n} MB)|The file is too large ({1} MB at most)|Súbor je príliš veľký (najviac {1} MB)
+Die Liste ist voll|The list is full|Zoznam je plný
+Die Liste ist voll, nicht alles passte hinein|The list is full, not everything fit|Zoznam je plný, nezmestilo sa všetko
+Die Zwischenablage ist leer|The clipboard is empty|Schránka je prázdna
+Die nächste Woche ist nicht leer|Next week is not empty|Budúci týždeň nie je prázdny
+Diese Datei ist kein lesbares Bild|This file is not a readable image|Tento súbor nie je čitateľný obrázok
+Dieses Rezept hat noch keine Schritte|This recipe has no steps yet|Tento recept ešte nemá kroky
+Du hast noch keine Rezepte|You don't have any recipes yet|Zatiaľ nemáš žiadne recepty
+Du hast noch keine Rezepte. Lege unter „Rezepte“ eins an.|You don't have any recipes yet. Create one under “Recipes”.|Zatiaľ nemáš žiadne recepty. Vytvor jeden v časti „Recepty“.
+Einfügen nicht erlaubt: tippe lange ins Textfeld und wähle „Einfügen“|Pasting not allowed: long-press the text field and choose “Paste”|Vkladanie nie je povolené: dlho ťukni do textového poľa a vyber „Vložiť“
+Erinnerung um {n} Uhr|Reminder at {1}|Pripomienka o {1}
+Foto entfernt|Photo removed|Fotka odstránená
+Foto konnte nicht entfernt werden|The photo could not be removed|Fotku sa nepodarilo odstrániť
+Foto nicht gespeichert (Speicher voll?)|Photo not saved (storage full?)|Fotka nebola uložená (plné úložisko?)
+Fotos aus dem Backup passen nicht in den Speicher|Photos from the backup don't fit in storage|Fotky zo zálohy sa nezmestia do úložiska
+{n} Mahlzeiten-Fotos aus dem Backup passen nicht in den Speicher|{1} meal photos from the backup don't fit in storage|Fotky jedál zo zálohy sa nezmestia do úložiska: {1}
+Mahlzeiten-Fotos aus dem Backup passen nicht in den Speicher|Meal photos from the backup don't fit in storage|Fotky jedál zo zálohy sa nezmestia do úložiska
+Für diese Woche ist nichts offen geplant|Nothing open is planned for this week|Na tento týždeň nie je naplánované nič otvorené
+In dieser Woche ist nichts geplant|Nothing is planned this week|Tento týždeň nie je nič naplánované
+Gespeichert|Saved|Uložené
+Gewicht gespeichert für {*}|Weight saved for {1}|Váha uložená pre {1}
+Höchstens {n} eigene Fotos – entferne zuerst eines|At most {1} own photos – remove one first|Najviac {1} vlastných fotiek – najprv jednu odstráň
+Höchstens {n} Schritte|At most {1} steps|Najviac {1} krokov
+In dieser Datei wurden keine Rezepte gefunden|No recipes were found in this file|V tomto súbore sa nenašli žiadne recepty
+Kein Ordner gewählt|No folder selected|Nebol vybraný žiadny priečinok
+Keine Einträge gefunden|No entries found|Nenašli sa žiadne záznamy
+Keine Einträge.|No entries.|Žiadne záznamy.
+Noch keine Einträge.|No entries yet.|Zatiaľ žiadne záznamy.
+Noch keine Mahlzeiten|No meals yet|Zatiaľ žiadne jedlá
+Körpermaße gespeichert|Body measurements saved|Telesné miery uložené
+Körpermaße verwalten|Manage body measurements|Spravovať telesné miery
+Maße gelöscht|Measurements deleted|Miery vymazané
+Liste kopiert|List copied|Zoznam skopírovaný
+Kopieren nicht möglich|Copying not possible|Kopírovanie nie je možné
+Nichts zu kopieren|Nothing to copy|Nič na kopírovanie
+Mahlzeit gespeichert|Meal saved|Jedlo uložené
+Mindestens eine Zutat muss bleiben|At least one ingredient must remain|Musí zostať aspoň jedna ingrediencia
+Nächster Vorschlag in {n} Tagen|Next suggestion in {1} days|Ďalší návrh o {1} {1:deň:dni:dní}
+Produkt nicht gefunden|Product not found|Produkt sa nenašiel
+Produkt wird gesucht|Searching for product|Hľadám produkt
+Produktsuche fehlgeschlagen|Product search failed|Vyhľadávanie produktu zlyhalo
+Rezept aktualisiert|Recipe updated|Recept aktualizovaný
+Rezept gelöscht|Recipe deleted|Recept vymazaný
+Speichern fehlgeschlagen (Speicher voll?)|Saving failed (storage full?)|Uloženie zlyhalo (plné úložisko?)
+Speicherort wählen (Name gern macrotrack-rezepte.json)|Choose a location (name e.g. macrotrack-rezepte.json)|Vyber umiestnenie (názov napr. macrotrack-rezepte.json)
+Speicherort wählen|Choose a location|Vyber umiestnenie
+Spracheingabe nicht verfügbar|Voice input not available|Hlasový vstup nie je dostupný
+Sprich jetzt|Speak now|Hovor teraz
+Tempo zwischen {n} und {n} kg/Woche wählen|Choose a pace between {1} and {2} kg/week|Vyber tempo medzi {1} a {2} kg/týždeň
+Ungültige Datei|Invalid file|Neplatný súbor
+Wiederherstellen fehlgeschlagen|Restore failed|Obnovenie zlyhalo
+Zielgewicht gespeichert|Target weight saved|Cieľová váha uložená
+Ein Taille-Wert wurde entfernt|One waist value was removed|Odstránená jedna hodnota pásu
+Tägliche Erinnerung ist aus|Daily reminder is off|Denná pripomienka je vypnutá
+Backup gespeichert|Backup saved|Záloha uložená
+Backup nicht gespeichert|Backup not saved|Záloha nebola uložená
+Fehler beim Sichern|Error while backing up|Chyba pri zálohovaní
+Der Ordner ist nicht mehr verfügbar. Bitte neu wählen.|The folder is no longer available. Please choose again.|Priečinok už nie je dostupný. Vyber ho znova.
+Fehler|Error|Chyba
+Ordner|Folder|Priečinok
+Eintrag gelöscht|Entry deleted|Záznam vymazaný
+Eintrag löschen|Delete entry|Vymazať záznam
+Eintrag|Entry|Záznam
+Einträge|Entries|Záznamy
+{n} Eintrag|{1} entry|{1} záznam
+{n} Einträge|{1} entries|{1} {1:záznam:záznamy:záznamov}
+{n} Einträge kopiert nach {*}|{1} entries copied to {2}|Skopírované záznamy: {1} → {2}
+Lebensmittel entfernt|Food removed|Potravina odstránená
+Gewicht bearbeiten|Edit weight|Upraviť váhu
+{*} gespeichert (auch als Rezept)|{1} saved (also as recipe)|Uložené: {1} (aj ako recept)
+(auch als Rezept)|(also as recipe)|(aj ako recept)
+{*} gespeichert|{1} saved|Uložené: {1}
+{*} übernommen|{1} applied|Prevzaté: {1}
+Untergewicht|Underweight|Podváha
+Übergewicht|Overweight|Nadváha
+Adipositas|Obesity|Obezita
+Ø pro Tag|Avg. per day|Priemer za deň
+Brust|Chest|Hruď
+Hüfte|Hips|Boky
+Oberarm|Upper arm|Rameno
+Oberschenkel|Thigh|Stehno
+Taille|Waist|Pás
+Jahre|years|rokov
+Trage mindestens {n} Gewichtswerte in den letzten {n} Wochen ein (aktuell {n}).|Enter at least {1} weight values in the last {2} weeks (currently {3}).|Zadaj aspoň {1} hodnoty váhy za posledné {2} týždne (aktuálne {3}).
+Die Gewichtswerte müssen mindestens {n} Tage auseinander liegen (aktuell {n}).|The weight values must be at least {1} days apart (currently {2}).|Hodnoty váhy musia byť od seba vzdialené aspoň {1} dní (aktuálne {2}).
+Trage dein Essen an mehr Tagen ein: {n} von {n} Tagen vollständig (nötig: mind. {n} und die Hälfte der Tage).|Log your food on more days: {1} of {2} days complete (needed: at least {3} and half of the days).|Zapisuj jedlo vo viacerých dňoch: {1} z {2} dní kompletných (potrebné: aspoň {3} a polovica dní).
+Mit einem Gewichtswert rechnet die App schon jetzt einen Bedarf nach Formel.|With one weight value the app already calculates your needs by formula.|S jednou hodnotou váhy aplikácia už teraz počíta potrebu podľa vzorca.
+Heute erst {n} von {n} kcal eingetragen – fehlt noch etwas?|Only {1} of {2} kcal logged today – is something missing?|Dnes zapísané len {1} z {2} kcal – niečo chýba?
+Alles erledigt|All done|Všetko hotové
+bei {n} ist die Menge geschätzt|for {1} the amount is estimated|pri {1} je množstvo odhadnuté
+Keine Zutat erkannt|No ingredient recognized|Nerozpoznaná žiadna ingrediencia
+{n} Zutat erkannt|{1} ingredient recognized|Rozpoznaná ingrediencia: {1}
+Keine Rezepte gefunden.|No recipes found.|Nenašli sa žiadne recepty.
+{n} Zutat auf der Einkaufsliste|{1} ingredient on the shopping list|Ingrediencia v nákupnom zozname: {1}
+{n} Zutat für {n} Essen auf der Liste|{1} ingredient for {2} meals on the list|Zoznam obsahuje {1} ingredienciu pre {2} jedál
+Fertig gewogen|Finished weight|Hotová hmotnosť
+Summe|Total|Súčet
+Zur Suche|To search|Na vyhľadávanie
+Keines unserer Lebensmittel wurde im Text gefunden. Nutze die Suche für eine gezielte Auswahl oder versuch eine andere Formulierung (z. B. genau den Lebensmittelnamen). Fertige Gerichte wie Pizza oder Burger findest du in der Suche.|None of our foods was found in the text. Use the search for a targeted choice or try a different wording (e.g. the exact food name). Ready-made dishes like pizza or burgers can be found in the search.|V texte sa nenašla žiadna z našich potravín. Použi vyhľadávanie na cielený výber alebo skús inú formuláciu (napr. presný názov potraviny). Hotové jedlá ako pizza alebo burger nájdeš vo vyhľadávaní.
+Menge nicht im Text gefunden – geschätzt|Amount not found in the text – estimated|Množstvo sa v texte nenašlo – odhad
+Bei Zeilen mit gelbem Hinweis ist die Menge geschätzt – bitte prüfen|For rows with a yellow note the amount is estimated – please check|Pri riadkoch so žltou poznámkou je množstvo odhadnuté – skontroluj ho
+Mengen erkannt – bitte prüfen und ggf. anpassen|Amounts recognized – please check and adjust if needed|Množstvá rozpoznané – skontroluj ich a prípadne uprav
+Erkannte Lebensmittel|Recognized foods|Rozpoznané potraviny
+In dem Text wurden weder Zutaten noch Schritte gefunden. Prüfe, ob „Zutaten“ und „Zubereitung“ mitkopiert wurden, oder erstelle das Rezept von Hand.|Neither ingredients nor steps were found in the text. Check whether “Ingredients” and “Preparation” were copied too, or create the recipe by hand.|V texte sa nenašli ani ingrediencie, ani kroky. Skontroluj, či sa skopírovali aj „Ingrediencie“ a „Príprava“, alebo vytvor recept ručne.
+Nichts erkannt|Nothing recognized|Nič sa nerozpoznalo
+Werte pro 100 g — bei Flüssigkeiten (z. B. Saft, Milch) entspricht das auch 100 ml. Beim späteren Hinzufügen kannst du dann zwischen Gramm, Esslöffel, Teelöffel, Tasse und Milliliter wählen. Ein passendes Symbol wird automatisch gewählt.|Values per 100 g — for liquids (e.g. juice, milk) this also equals 100 ml. When adding later you can then choose between grams, tablespoon, teaspoon, cup and milliliter. A matching icon is chosen automatically.|Hodnoty na 100 g — pri tekutinách (napr. džús, mlieko) to zodpovedá aj 100 ml. Pri neskoršom pridávaní potom môžeš vybrať medzi gramami, polievkovou lyžicou, čajovou lyžičkou, šálkou a mililitrami. Vhodný symbol sa vyberie automaticky.
+{n} weitere – Suchbegriff genauer eingeben.|{1} more – enter a more specific search term.|Ďalších {1} – zadaj presnejší hľadaný výraz.
++{n} Treffer von Open Food Facts|+{1} results from Open Food Facts|+{1} nájdených v Open Food Facts
+Keine weiteren Treffer bei Open Food Facts|No more results on Open Food Facts|Žiadne ďalšie nájdené položky v Open Food Facts
+Open Food Facts Suche fehlgeschlagen (offline?)|Open Food Facts search failed (offline?)|Vyhľadávanie v Open Food Facts zlyhalo (offline?)
+Details|Details|Podrobnosti
+Foto|Photo|Fotka
+{*} ist bei Open Food Facts ohne Nährwerte eingetragen. Lege das Produkt mit den Werten von der Verpackung als eigenes Lebensmittel an.|{1} has no nutrition values on Open Food Facts. Create the product as a custom food with the values from the packaging.|{1} nemá v Open Food Facts uvedené nutričné hodnoty. Vytvor produkt ako vlastnú potravinu s hodnotami z obalu.
+Keine Nährwerte|No nutrition values|Žiadne nutričné hodnoty
+Eigenes Lebensmittel anlegen|Create custom food|Vytvoriť vlastnú potravinu
+Eigenes Lebensmittel|Custom food|Vlastná potravina
+Foto entfernen|Remove photo|Odstrániť fotku
+Ja, Foto entfernen|Yes, remove photo|Áno, odstrániť fotku
+Das Foto dieser Mahlzeit|The photo of this meal|Fotka tohto jedla
+Das eigene Foto von|Your own photo of|Vlastná fotka pre
+wird gelöscht. Danach erscheint wieder das Symbol.|will be deleted. The icon will appear again afterwards.|bude vymazaná. Potom sa opäť zobrazí symbol.
+Dein Foto|Your photo|Tvoja fotka
+Produktbild (auf dem Gerät gespeichert)|Product image (stored on the device)|Obrázok produktu (uložený v zariadení)
+Eigenes Foto ändern|Change own photo|Zmeniť vlastnú fotku
+Foto der Mahlzeit entfernen|Remove meal photo|Odstrániť fotku jedla
+Eigenes Foto entfernen|Remove own photo|Odstrániť vlastnú fotku
+Foto wählen|Choose photo|Vybrať fotku
+geräuchert|smoked|údené
+aus der Dose|canned|z konzervy
+tiefgekühlt|frozen|mrazené
+aus der Liste entfernen|Remove from the list|Odstrániť zo zoznamu
+Stück|Piece|Kus
+Scheibe|Slice|Plátok
+Scheiben|Slices|Plátky
+Tasse|Cup|Šálka
+Esslöffel|Tablespoon|Polievková lyžica
+Teelöffel|Teaspoon|Čajová lyžička
+Milliliter|Milliliter|Mililiter
+Importiertes Rezept|Imported recipe|Importovaný recept
+schon vorhanden|already exists|už existuje
+Rezepte gesichert|Recipes backed up|Recepty zálohované
+Name|Name|Názov
+Protein g|Protein g|Bielkoviny g
+Kohlenh. g|Carbs g|Sacharidy g
+Fett g|Fat g|Tuky g
+Menge eingeben|Enter amount|Zadaj množstvo
+weniger {*}|less {1}|menej: {1}
+mehr {*}|more {1}|viac: {1}
+{n} Uhr|{1}|{1}
+Hähnchen|Chicken|Kuracie
+Eier|Eggs|Vajcia
+Quark & Skyr|Quark & skyr|Tvaroh a skyr
+Linsen|Lentils|Šošovica
+Wasser|Water|Voda
+Milch|Milk|Mlieko
+Reis|Rice|Ryža
+{n}. Alles verrühren.|{1}. Mix everything.|{1}. Všetko zmiešaj.
+{n}. In der Pfanne backen.|{1}. Fry in the pan.|{1}. Opeč na panvici.`/*I18N_UI_END*/;
+const I18N_FOOD=/*I18N_FOOD_BEGIN*/`Hähnchenbrust|Chicken breast|Kuracie prsia
+Hähnchenschenkel|Chicken thigh|Kuracie stehno
+Putenbrust|Turkey breast|Morčacie prsia
+Rinderhack mager|Lean ground beef|Chudé mleté hovädzie
+Rinderhack normal|Ground beef|Mleté hovädzie
+Rindersteak|Beef steak|Hovädzí steak
+Schweinefilet|Pork tenderloin|Bravčová panenka
+Lachs|Salmon|Losos
+Thunfisch (Dose, Wasser)|Tuna (canned, in water)|Tuniak (konzerva, vo vode)
+Garnelen|Shrimp|Krevety
+Kabeljau|Cod|Treska
+Ei|Egg|Vajce
+Eiklar|Egg white|Vaječný bielok
+Tofu|Tofu|Tofu
+Tempeh|Tempeh|Tempeh
+Skyr|Skyr|Skyr
+Magerquark|Low-fat quark|Nízkotučný tvaroh
+Naturjoghurt|Plain yogurt|Biely jogurt
+Griechischer Joghurt|Greek yogurt|Grécky jogurt
+Milch 1,5%|Milk 1.5%|Mlieko 1,5 %
+Milch 3,5%|Milk 3.5%|Mlieko 3,5 %
+Gouda|Gouda|Gouda
+Hüttenkäse|Cottage cheese|Cottage cheese
+Mozzarella|Mozzarella|Mozzarella
+Parmesan|Parmesan|Parmezán
+Feta|Feta|Feta
+Butter|Butter|Maslo
+Frischkäse|Cream cheese|Smotanový syr
+Haferflocken|Rolled oats|Ovsené vločky
+Reis gekocht|Cooked rice|Varená ryža
+Reis roh (Basmati)|Raw rice (basmati)|Surová ryža (basmati)
+Vollkornreis gekocht|Cooked brown rice|Varená celozrnná ryža
+Nudeln gekocht|Cooked pasta|Varené cestoviny
+Vollkornnudeln gekocht|Cooked whole-grain pasta|Varené celozrnné cestoviny
+Kartoffeln gekocht|Boiled potatoes|Varené zemiaky
+Süßkartoffel gekocht|Cooked sweet potato|Varený sladký zemiak
+Vollkornbrot|Whole-grain bread|Celozrnný chlieb
+Weißbrot|White bread|Biely chlieb
+Quinoa gekocht|Cooked quinoa|Varená quinoa
+Couscous gekocht|Cooked couscous|Varený kuskus
+Müsli|Muesli|Müsli
+Brokkoli|Broccoli|Brokolica
+Spinat|Spinach|Špenát
+Karotten|Carrots|Mrkva
+Paprika rot|Red bell pepper|Červená paprika
+Tomate|Tomato|Paradajka
+Gurke|Cucumber|Uhorka
+Zwiebel|Onion|Cibuľa
+Zucchini|Zucchini|Cuketa
+Blumenkohl|Cauliflower|Karfiol
+Champignons|Mushrooms|Šampiňóny
+Kopfsalat|Lettuce|Hlávkový šalát
+Mais (Dose)|Sweet corn (canned)|Kukurica (konzerva)
+Grüne Bohnen|Green beans|Zelená fazuľka
+Rosenkohl|Brussels sprouts|Ružičkový kel
+Aubergine|Eggplant|Baklažán
+Banane|Banana|Banán
+Apfel|Apple|Jablko
+Orange|Orange|Pomaranč
+Erdbeeren|Strawberries|Jahody
+Blaubeeren|Blueberries|Čučoriedky
+Weintrauben|Grapes|Hrozno
+Wassermelone|Watermelon|Vodový melón
+Birne|Pear|Hruška
+Ananas|Pineapple|Ananás
+Mango|Mango|Mango
+Avocado|Avocado|Avokádo
+Zitrone|Lemon|Citrón
+Kichererbsen gekocht|Cooked chickpeas|Varený cícer
+Linsen gekocht|Cooked lentils|Varená šošovica
+Kidneybohnen gekocht|Cooked kidney beans|Varená červená fazuľa
+Schwarze Bohnen gekocht|Cooked black beans|Varená čierna fazuľa
+Erbsen|Peas|Hrášok
+Mandeln|Almonds|Mandle
+Walnüsse|Walnuts|Vlašské orechy
+Haselnüsse|Hazelnuts|Lieskové orechy
+Erdnüsse|Peanuts|Arašidy
+Erdnussbutter|Peanut butter|Arašidové maslo
+Cashewkerne|Cashews|Kešu orechy
+Chiasamen|Chia seeds|Chia semienka
+Leinsamen|Flaxseed|Ľanové semienka
+Olivenöl|Olive oil|Olivový olej
+Rapsöl|Rapeseed oil|Repkový olej
+Kokosöl|Coconut oil|Kokosový olej
+Honig|Honey|Med
+Dunkle Schokolade 70%|Dark chocolate 70%|Horká čokoláda 70 %
+Vollkornkekse|Whole-grain biscuits|Celozrnné sušienky
+Apfelmus ungesüßt|Unsweetened applesauce|Nesladené jablkové pyré
+Orangensaft|Orange juice|Pomarančový džús
+Cola|Cola|Cola
+Kokosmilch|Coconut milk|Kokosové mlieko
+Sojasauce|Soy sauce|Sójová omáčka
+Ketchup|Ketchup|Kečup
+Hähnchenbrust gebraten|Pan-fried chicken breast|Opekané kuracie prsia
+Hähnchenbrust Aufschnitt|Chicken breast cold cuts|Kuracie prsia plátky
+Hähnchenflügel|Chicken wings|Kuracie krídelká
+Hähnchenleber|Chicken liver|Kuracia pečeň
+Putenschnitzel|Turkey cutlet|Morčací rezeň
+Putenhack|Ground turkey|Mleté morčacie
+Putenbrust Aufschnitt|Turkey breast cold cuts|Morčacie prsia plátky
+Entenbrust|Duck breast|Kačacie prsia
+Gans|Goose|Hus
+Kaninchen|Rabbit|Králik
+Rinderfilet|Beef tenderloin|Hovädzia sviečkovica
+Rinderhüftsteak|Beef sirloin steak|Hovädzí rumpsteak
+Rinderbraten|Pot roast beef|Hovädzia pečienka
+Rindergulasch|Beef goulash|Hovädzí guláš
+Rinderleber|Beef liver|Hovädzia pečeň
+Rinderzunge|Beef tongue|Hovädzí jazyk
+Rinderwurst|Beef sausage|Hovädzia klobása
+Roastbeef|Roast beef|Roastbeef
+Tatar|Steak tartare|Tatársky biftek
+Schweinehack|Ground pork|Mleté bravčové
+Schweinehack gemischt|Mixed ground meat|Zmiešané mleté mäso
+Schweineschnitzel|Pork schnitzel|Bravčový rezeň
+Schweinebauch|Pork belly|Bravčový bok
+Schweinenacken|Pork neck|Bravčová krkovička
+Schweinekotelett|Pork chop|Bravčová kotleta
+Schweinebraten|Roast pork|Bravčová pečienka
+Schweineleber|Pork liver|Bravčová pečeň
+Kassler|Smoked pork loin|Údená krkovička
+Bacon|Bacon|Slanina
+Speck gebraten|Fried bacon|Vyprážaná slanina
+Schinken gekocht|Cooked ham|Varená šunka
+Schinken roher (Serrano)|Cured ham (Serrano)|Surová šunka (Serrano)
+Lachsschinken|Cured pork loin|Lososová šunka
+Salami|Salami|Saláma
+Mortadella|Mortadella|Mortadela
+Leberwurst|Liver sausage|Pečeňová paštéta
+Teewurst|Teewurst (spreadable sausage)|Teewurst (nátierková saláma)
+Bratwurst|Bratwurst|Pečená klobása
+Wiener Würstchen|Vienna sausages|Viedenské párky
+Frikadelle|Meatball patty|Fašírka
+Fleischkäse|Meatloaf|Mäsový syr
+Leberkäse|Leberkäse (meatloaf)|Leberkäse (mäsový bochník)
+Chicken Nuggets|Chicken nuggets|Kuracie nugetky
+Fischstäbchen|Fish fingers|Rybie prsty
+Räucherlachs|Smoked salmon|Údený losos
+Forelle|Trout|Pstruh
+Hering|Herring|Sleď
+Matjes|Matjes herring|Matjes
+Makrele|Mackerel|Makrela
+Sardinen (Dose)|Sardines (canned)|Sardinky (konzerva)
+Sardinen in Öl|Sardines in oil|Sardinky v oleji
+Thunfisch (Dose, Öl)|Tuna (canned, in oil)|Tuniak (konzerva, v oleji)
+Thunfisch Steak|Tuna steak|Tuniakový steak
+Scholle|Plaice|Platesa
+Seelachs|Pollock|Treska merlang
+Pangasius|Pangasius|Pangasius
+Rotbarsch|Redfish|Morský ostriež
+Zander|Pikeperch|Zubáč
+Dorade|Sea bream|Dorada
+Tilapia|Tilapia|Tilapia
+Krabben|Crab|Krab
+Muscheln|Mussels|Mušle
+Tintenfisch|Squid|Kalamáre
+Surimi|Surimi|Surimi
+Rührei|Scrambled eggs|Praženica
+Spiegelei|Fried egg|Volské oko
+Ei gekocht|Boiled egg|Varené vajce
+Eigelb|Egg yolk|Vaječný žĺtok
+Wachtelei|Quail egg|Prepeličie vajce
+Omelett|Omelette|Omeleta
+Tofu geräuchert|Smoked tofu|Údené tofu
+Seitan|Seitan|Seitan
+Veganes Hack|Vegan mince|Vegánske mleté mäso
+Veganer Aufschnitt|Vegan cold cuts|Vegánske plátky
+Soja Granulat|Soy granules|Sójový granulát
+Sojadrink|Soy drink|Sójový nápoj
+Hafermilch|Oat milk|Ovsené mlieko
+Mandelmilch|Almond milk|Mandľové mlieko
+Reismilch|Rice milk|Ryžové mlieko
+Kokosdrink|Coconut drink|Kokosový nápoj
+Milch 0,3%|Milk 0.3%|Mlieko 0,3 %
+Milch laktosefrei|Lactose-free milk|Bezlaktózové mlieko
+Buttermilch|Buttermilk|Cmar
+Kefir|Kefir|Kefír
+Sahne 30%|Cream 30%|Smotana 30 %
+Saure Sahne|Sour cream|Kyslá smotana
+Schmand|Schmand (sour cream)|Šmand (kyslá smotana)
+Crème fraîche|Crème fraîche|Crème fraîche
+Kaffeesahne|Coffee cream|Smotana do kávy
+Schlagsahne gesüßt|Sweetened whipped cream|Sladká šľahačka
+Joghurt 1,5%|Yogurt 1.5%|Jogurt 1,5 %
+Joghurt 3,5%|Yogurt 3.5%|Jogurt 3,5 %
+Fruchtjoghurt|Fruit yogurt|Ovocný jogurt
+Joghurt fettarm 0,1%|Low-fat yogurt 0.1%|Nízkotučný jogurt 0,1 %
+Proteinjoghurt|Protein yogurt|Proteínový jogurt
+Proteinpudding|Protein pudding|Proteínový puding
+Pudding Vanille|Vanilla pudding|Vanilkový puding
+Milchreis|Rice pudding|Mliečna ryža
+Grießbrei|Semolina porridge|Krupicová kaša
+Quark 20%|Quark 20%|Tvaroh 20 %
+Quark 40%|Quark 40%|Tvaroh 40 %
+Speisequark Magerstufe|Fat-free quark|Odtučnený tvaroh
+Hüttenkäse light|Cottage cheese light|Cottage cheese light
+Ricotta|Ricotta|Ricotta
+Mascarpone|Mascarpone|Mascarpone
+Camembert|Camembert|Camembert
+Brie|Brie|Brie
+Emmentaler|Emmental|Ementál
+Edamer|Edam|Eidam
+Cheddar|Cheddar|Čedar
+Gruyère|Gruyère|Gruyère
+Gorgonzola|Gorgonzola|Gorgonzola
+Halloumi|Halloumi|Halloumi
+Schafskäse|Sheep's cheese|Ovčí syr
+Ziegenkäse|Goat cheese|Kozí syr
+Harzer Käse|Harz cheese|Harzer syr
+Handkäse|Hand cheese|Handkäse
+Schmelzkäse|Processed cheese|Tavený syr
+Scheibenkäse|Sliced cheese|Plátkový syr
+Reibekäse|Grated cheese|Strúhaný syr
+Burrata|Burrata|Burrata
+Grana Padano|Grana Padano|Grana Padano
+Pecorino|Pecorino|Pecorino
+Frischkäse light|Cream cheese light|Smotanový syr light
+Margarine|Margarine|Margarín
+Schmalz|Lard|Bravčová masť
+Ghee|Ghee|Ghí
+Brötchen|Bread roll|Žemľa
+Vollkornbrötchen|Whole-grain roll|Celozrnná žemľa
+Körnerbrötchen|Multigrain roll|Viaczrnná žemľa
+Baguette|Baguette|Bageta
+Toastbrot|Toast bread|Toastový chlieb
+Vollkorntoast|Whole-grain toast|Celozrnný toast
+Roggenbrot|Rye bread|Ražný chlieb
+Mischbrot|Mixed-grain bread|Zmiešaný chlieb
+Dinkelbrot|Spelt bread|Špaldový chlieb
+Pumpernickel|Pumpernickel|Pumpernickel
+Knäckebrot|Crispbread|Chrumkavý chlieb
+Zwieback|Rusk|Suchár
+Reiswaffeln|Rice cakes|Ryžové chlebíčky
+Brezel|Pretzel|Praclík
+Croissant|Croissant|Croissant
+Laugenbrezel|Lye pretzel|Slaný praclík
+Fladenbrot|Flatbread|Placka
+Wraps Tortilla|Tortilla wraps|Tortilla wrapy
+Naan|Naan|Naan
+Pita|Pita|Pita
+Ciabatta|Ciabatta|Ciabatta
+Bagel|Bagel|Bagel
+Pancakes|Pancakes|Palacinky americké
+Waffeln|Waffles|Vafle
+Crêpes|Crêpes|Palacinky
+Pfannkuchen|Pancake|Palacinka
+Semmelknödel|Bread dumplings|Žemľové knedle
+Kartoffelknödel|Potato dumplings|Zemiakové knedle
+Spätzle gekocht|Cooked spätzle|Varené špecle
+Gnocchi|Gnocchi|Gnocchi
+Maultaschen|Maultaschen (stuffed pasta)|Maultaschen (plnené cestoviny)
+Pierogi|Pierogi|Pirohy
+Dampfnudel|Steamed yeast dumpling|Parený kysnutý knedlík
+Nudeln roh|Raw pasta|Surové cestoviny
+Vollkornnudeln roh|Raw whole-grain pasta|Surové celozrnné cestoviny
+Spaghetti gekocht|Cooked spaghetti|Varené špagety
+Reisnudeln gekocht|Cooked rice noodles|Varené ryžové rezance
+Glasnudeln gekocht|Cooked glass noodles|Varené sklenené rezance
+Eiernudeln gekocht|Cooked egg noodles|Varené vaječné rezance
+Basmati gekocht|Cooked basmati rice|Varená ryža basmati
+Jasminreis gekocht|Cooked jasmine rice|Varená jazmínová ryža
+Naturreis roh|Raw brown rice|Surová natúrna ryža
+Wildreis gekocht|Cooked wild rice|Varená divá ryža
+Milchreis roh|Raw pudding rice|Surová ryža na mliečnu ryžu
+Bulgur gekocht|Cooked bulgur|Varený bulgur
+Hirse gekocht|Cooked millet|Varené proso
+Polenta gekocht|Cooked polenta|Varená polenta
+Hafer Kleie|Oat bran|Ovsené otruby
+Haferflocken zart|Fine rolled oats|Jemné ovsené vločky
+Cornflakes|Cornflakes|Kukuričné lupienky
+Schoko Müsli|Chocolate muesli|Čokoládové müsli
+Knuspermüsli|Crunchy muesli|Chrumkavé müsli
+Porridge fertig|Ready-made porridge|Hotová ovsená kaša
+Dinkelflocken|Spelt flakes|Špaldové vločky
+Weizenmehl|Wheat flour|Pšeničná múka
+Vollkornmehl|Whole-grain flour|Celozrnná múka
+Maisstärke|Cornstarch|Kukuričný škrob
+Paniermehl|Breadcrumbs|Strúhanka
+Pizzateig|Pizza dough|Cesto na pizzu
+Blätterteig|Puff pastry|Lístkové cesto
+Kartoffeln roh|Raw potatoes|Surové zemiaky
+Pommes frites|French fries|Hranolky
+Bratkartoffeln|Fried potatoes|Opekané zemiaky
+Kartoffelpüree|Mashed potatoes|Zemiaková kaša
+Kartoffelpuffer|Potato pancakes|Zemiakové placky
+Kroketten|Croquettes|Krokety
+Süßkartoffel roh|Raw sweet potato|Surový sladký zemiak
+Kürbis|Pumpkin|Tekvica
+Hokkaido Kürbis|Hokkaido pumpkin|Tekvica hokkaido
+Rote Bete|Beetroot|Cvikla
+Sellerie|Celery|Zeler
+Knollensellerie|Celeriac|Hlúbový zeler
+Fenchel|Fennel|Fenikel
+Lauch|Leek|Pór
+Frühlingszwiebeln|Spring onions|Jarná cibuľka
+Rote Zwiebel|Red onion|Červená cibuľa
+Knoblauch|Garlic|Cesnak
+Ingwer|Ginger|Zázvor
+Radieschen|Radishes|Reďkovky
+Kohlrabi|Kohlrabi|Kaleráb
+Weißkohl|White cabbage|Biela kapusta
+Rotkohl|Red cabbage|Červená kapusta
+Wirsing|Savoy cabbage|Kapusta savojská
+Grünkohl|Kale|Kel kučeravý
+Chinakohl|Chinese cabbage|Pekinská kapusta
+Spargel grün|Green asparagus|Zelená špargľa
+Spargel weiß|White asparagus|Biela špargľa
+Artischocke|Artichoke|Artičoka
+Paprika gelb|Yellow bell pepper|Žltá paprika
+Paprika grün|Green bell pepper|Zelená paprika
+Spitzpaprika|Pointed pepper|Špicatá paprika
+Peperoni|Pepperoni peppers|Feferóny
+Chili|Chili|Čili
+Cherrytomaten|Cherry tomatoes|Cherry paradajky
+Tomaten getrocknet|Sun-dried tomatoes|Sušené paradajky
+Tomatenmark|Tomato paste|Paradajkový pretlak
+Passierte Tomaten|Passata|Pasírované paradajky
+Dosentomaten|Canned tomatoes|Konzervované paradajky
+Salatgurke|Salad cucumber|Šalátová uhorka
+Eisbergsalat|Iceberg lettuce|Ľadový šalát
+Rucola|Arugula|Rukola
+Feldsalat|Lamb's lettuce|Poľný šalát
+Romanasalat|Romaine lettuce|Rímsky šalát
+Mangold|Swiss chard|Mangold
+Pak Choi|Pak choi|Pak choi
+Mais frisch|Fresh corn|Čerstvá kukurica
+Erbsen TK|Frozen peas|Mrazený hrášok
+Zuckerschoten|Sugar snap peas|Cukrový hrášok
+Bohnen weiß gekocht|Cooked white beans|Varená biela fazuľa
+Dicke Bohnen|Broad beans|Bôb
+Edamame|Edamame|Edamame
+Sojabohnen gekocht|Cooked soybeans|Varená sója
+Hummus|Hummus|Hummus
+Falafel|Falafel|Falafel
+Linsen rot gekocht|Cooked red lentils|Varená červená šošovica
+Kichererbsen Dose|Chickpeas (canned)|Cícer (konzerva)
+Kidneybohnen Dose|Kidney beans (canned)|Červená fazuľa (konzerva)
+Champignons braun|Brown mushrooms|Hnedé šampiňóny
+Pfifferlinge|Chanterelles|Kuriatka
+Austernpilze|Oyster mushrooms|Hliva ustricová
+Shiitake|Shiitake|Šitake
+Zucchini gebraten|Fried zucchini|Opekaná cuketa
+Brühe|Broth|Vývar
+Salat gemischt|Mixed salad|Miešaný šalát
+Aprikosen|Apricots|Marhule
+Pfirsich|Peach|Broskyňa
+Nektarine|Nectarine|Nektárinka
+Pflaumen|Plums|Slivky
+Kirschen|Cherries|Čerešne
+Süßkirschen|Sweet cherries|Sladké čerešne
+Himbeeren|Raspberries|Maliny
+Brombeeren|Blackberries|Černice
+Johannisbeeren|Currants|Ríbezle
+Stachelbeeren|Gooseberries|Egreše
+Heidelbeeren getrocknet|Dried blueberries|Sušené čučoriedky
+Kiwi|Kiwi|Kivi
+Grapefruit|Grapefruit|Grapefruit
+Mandarine|Mandarin|Mandarínka
+Clementine|Clementine|Klementínka
+Honigmelone|Honeydew melon|Medový melón
+Cantaloupe Melone|Cantaloupe melon|Cukrový melón
+Papaya|Papaya|Papája
+Granatapfel|Pomegranate|Granátové jablko
+Feigen|Figs|Figy
+Feigen getrocknet|Dried figs|Sušené figy
+Datteln|Dates|Datle
+Rosinen|Raisins|Hrozienka
+Cranberries getrocknet|Dried cranberries|Sušené brusnice
+Trockenaprikosen|Dried apricots|Sušené marhule
+Trockenpflaumen|Prunes|Sušené slivky
+Bananenchips|Banana chips|Banánové chipsy
+Litschi|Lychee|Liči
+Passionsfrucht|Passion fruit|Marakuja
+Kaki|Persimmon|Kaki
+Rhabarber|Rhubarb|Rebarbora
+Kokosraspeln|Desiccated coconut|Kokosová múčka
+Kokosnuss frisch|Fresh coconut|Čerstvý kokos
+Oliven grün|Green olives|Zelené olivy
+Oliven schwarz|Black olives|Čierne olivy
+Cashewkerne geröstet|Roasted cashews|Pražené kešu orechy
+Pistazien|Pistachios|Pistácie
+Macadamia|Macadamia|Makadamové orechy
+Pekannüsse|Pecans|Pekanové orechy
+Paranüsse|Brazil nuts|Para orechy
+Pinienkerne|Pine nuts|Píniové oriešky
+Kürbiskerne|Pumpkin seeds|Tekvicové semienka
+Sonnenblumenkerne|Sunflower seeds|Slnečnicové semienka
+Sesam|Sesame|Sezam
+Mohn|Poppy seeds|Mak
+Hanfsamen|Hemp seeds|Konopné semienka
+Nussmix|Nut mix|Orechová zmes
+Studentenfutter|Trail mix|Študentský mix
+Mandelmus|Almond butter|Mandľové maslo
+Tahini|Tahini|Tahini
+Nutella|Nutella|Nutella
+Haselnusscreme|Hazelnut spread|Lieskovoorechová nátierka
+Marmelade|Marmalade|Marmeláda
+Konfitüre|Jam|Džem
+Ahornsirup|Maple syrup|Javorový sirup
+Agavendicksaft|Agave syrup|Agávový sirup
+Zucker|Sugar|Cukor
+Puderzucker|Powdered sugar|Práškový cukor
+Süßstoff|Sweetener|Sladidlo
+Vanillezucker|Vanilla sugar|Vanilkový cukor
+Brauner Zucker|Brown sugar|Hnedý cukor
+Sonnenblumenöl|Sunflower oil|Slnečnicový olej
+Leinöl|Flaxseed oil|Ľanový olej
+Sesamöl|Sesame oil|Sezamový olej
+Walnussöl|Walnut oil|Orechový olej
+Avocadoöl|Avocado oil|Avokádový olej
+Mayonnaise|Mayonnaise|Majonéza
+Mayonnaise light|Light mayonnaise|Majonéza light
+Senf|Mustard|Horčica
+Grillsauce|Grill sauce|Grilovacia omáčka
+Barbecuesauce|Barbecue sauce|BBQ omáčka
+Tomatensauce|Tomato sauce|Paradajková omáčka
+Pesto|Pesto|Pesto
+Bolognese Sauce|Bolognese sauce|Boloňská omáčka
+Sahnesauce|Cream sauce|Smotanová omáčka
+Currysauce|Curry sauce|Kari omáčka
+Salatdressing Joghurt|Yogurt salad dressing|Jogurtový šalátový dresing
+Essig-Öl Dressing|Vinaigrette|Vinaigrette
+Balsamico|Balsamic vinegar|Balzamikový ocot
+Essig|Vinegar|Ocot
+Sweet Chili Sauce|Sweet chili sauce|Sladká čili omáčka
+Sambal Oelek|Sambal oelek|Sambal oelek
+Sriracha|Sriracha|Sriracha
+Worcestersauce|Worcestershire sauce|Worcestrová omáčka
+Fischsauce|Fish sauce|Rybacia omáčka
+Miso Paste|Miso paste|Miso pasta
+Gemüsebrühe Pulver|Vegetable broth powder|Zeleninový vývar v prášku
+Salz|Salt|Soľ
+Schwarzer Pfeffer|Black pepper|Čierne korenie
+Paprikapulver|Paprika powder|Mletá paprika
+Curry Pulver|Curry powder|Kari korenie
+Zimt|Cinnamon|Škorica
+Kakaopulver|Cocoa powder|Kakaový prášok
+Backpulver|Baking powder|Prášok do pečiva
+Hefe frisch|Fresh yeast|Čerstvé droždie
+Gelatine|Gelatin|Želatína
+Vollmilchschokolade|Milk chocolate|Mliečna čokoláda
+Weiße Schokolade|White chocolate|Biela čokoláda
+Zartbitterschokolade|Dark chocolate|Horká čokoláda
+Kinderschokolade|Kinder chocolate|Kinder čokoláda
+Schokoriegel|Chocolate bar|Čokoládová tyčinka
+Müsliriegel|Muesli bar|Müsli tyčinka
+Proteinriegel|Protein bar|Proteínová tyčinka
+Energieriegel|Energy bar|Energetická tyčinka
+Gummibärchen|Gummy bears|Gumené medvedíky
+Lakritz|Licorice|Lakrica
+Bonbons|Candies|Cukríky
+Marshmallows|Marshmallows|Marshmallows
+Kekse Butter|Butter cookies|Maslové sušienky
+Butterkeks|Butter biscuit|Maslový keks
+Schokokekse|Chocolate cookies|Čokoládové sušienky
+Oreo|Oreo|Oreo
+Lebkuchen|Gingerbread|Medovník
+Spekulatius|Speculoos|Špekulácius
+Muffin|Muffin|Muffin
+Brownie|Brownie|Brownie
+Donut|Donut|Donut
+Berliner|Jelly doughnut|Berlínska šiška
+Apfelkuchen|Apple cake|Jablkový koláč
+Käsekuchen|Cheesecake|Tvarohový koláč
+Schwarzwälder Kirschtorte|Black Forest cake|Schwarzwaldská torta
+Sahnetorte|Cream cake|Smotanová torta
+Streuselkuchen|Crumb cake|Posýpkový koláč
+Rührkuchen|Pound cake|Piškótový koláč
+Eiscreme Vanille|Vanilla ice cream|Vanilková zmrzlina
+Eiscreme Schoko|Chocolate ice cream|Čokoládová zmrzlina
+Fruchteis Sorbet|Fruit sorbet|Ovocný sorbet
+Wassereis|Ice pop|Ľadová tyčinka
+Popcorn|Popcorn|Popcorn
+Chips|Chips|Chipsy
+Erdnussflips|Peanut puffs|Arašidové křupky
+Salzstangen|Pretzel sticks|Slané tyčinky
+Cracker|Crackers|Krekry
+Tortilla Chips|Tortilla chips|Tortilla chipsy
+Nachos|Nachos|Nachos
+Dönerfleisch|Doner meat|Dönerové mäso
+Pellkartoffeln|Jacket potatoes|Zemiaky v šupke
+Eierkuchen|Egg pancakes|Vaječné placky
+Kaiserschmarrn|Kaiserschmarrn|Kaiserschmarrn
+Apfelstrudel|Apple strudel|Jablkový závin
+Cola Zero|Cola Zero|Cola Zero
+Cola light|Diet cola|Cola light
+Fanta|Fanta|Fanta
+Sprite|Sprite|Sprite
+Limonade|Lemonade|Limonáda
+Eistee|Iced tea|Ľadový čaj
+Apfelsaft|Apple juice|Jablkový džús
+Apfelschorle|Apple spritzer|Jablková šorle
+Traubensaft|Grape juice|Hroznový džús
+Multivitaminsaft|Multivitamin juice|Multivitamínový džús
+Tomatensaft|Tomato juice|Paradajkový džús
+Smoothie Frucht|Fruit smoothie|Ovocné smoothie
+Energy Drink|Energy drink|Energetický nápoj
+Isotonisches Getränk|Isotonic drink|Izotonický nápoj
+Kaffee schwarz|Black coffee|Čierna káva
+Cappuccino|Cappuccino|Cappuccino
+Latte Macchiato|Latte macchiato|Latte macchiato
+Kakao Getränk|Cocoa drink|Kakaový nápoj
+Tee ungesüßt|Unsweetened tea|Nesladený čaj
+Bier|Beer|Pivo
+Weißbier|Wheat beer|Pšeničné pivo
+Radler|Shandy|Radler
+Alkoholfreies Bier|Non-alcoholic beer|Nealkoholické pivo
+Wein rot|Red wine|Červené víno
+Wein weiß|White wine|Biele víno
+Sekt|Sparkling wine|Šumivé víno
+Wodka|Vodka|Vodka
+Whisky|Whisky|Whisky
+Gin Tonic|Gin and tonic|Gin s tonikom
+Aperol Spritz|Aperol Spritz|Aperol Spritz
+Mineralwasser|Mineral water|Minerálna voda
+Whey Protein|Whey protein|Srvátkový proteín
+Casein Protein|Casein protein|Kazeínový proteín
+Proteinpulver vegan|Vegan protein powder|Vegánsky proteínový prášok
+Proteinshake|Protein shake|Proteínový šejk
+Kreatin|Creatine|Kreatín
+Weight Gainer|Weight gainer|Gainer na naberanie hmotnosti
+Maltodextrin|Maltodextrin|Maltodextrín
+Haferdrink Barista|Oat drink barista|Ovsený nápoj barista
+Tzatziki|Tzatziki|Tzatziki
+Guacamole|Guacamole|Guacamole
+Hummus light|Hummus light|Hummus light
+Antipasti Gemüse|Antipasti vegetables|Antipasti zelenina
+Sauerkraut|Sauerkraut|Kyslá kapusta
+Gewürzgurken|Pickles|Nakladané uhorky
+Cornichons|Cornichons|Kornišóny
+Kapern|Capers|Kapary
+Pesto rosso|Red pesto|Červené pesto
+Frischer Basilikum|Fresh basil|Čerstvá bazalka
+Petersilie|Parsley|Petržlenová vňať
+Schnittlauch|Chives|Pažítka
+Dill|Dill|Kôpor
+Minze|Mint|Mäta
+Rosmarin|Rosemary|Rozmarín
+Thymian|Thyme|Tymian
+Oregano getrocknet|Dried oregano|Sušené oregano
+Käse|Cheese|Syr
+Brot|Bread|Chlieb
+Wurst|Sausage|Údenina
+Fisch|Fish|Ryba
+Fleisch|Meat|Mäso
+Gemüse gemischt|Mixed vegetables|Zmiešaná zelenina
+Obst gemischt|Mixed fruit|Zmiešané ovocie
+Nüsse gemischt|Mixed nuts|Zmiešané orechy
+Hähnchenkeule gebraten|Roast chicken drumstick|Pečené kuracie stehno
+Hähnchen Innenfilet|Chicken tenderloin|Kuracie vnútorné filé
+Hähnchenspieß|Chicken skewer|Kuracie špíz
+Hähnchen Gyros|Chicken gyros|Kuracie gyros
+Hähnchen Geschnetzeltes|Sliced chicken strips|Krájané kuracie mäso
+Hähnchenbrust paniert|Breaded chicken breast|Obalované kuracie prsia
+Hähnchenhack|Ground chicken|Mleté kuracie
+Hähnchen Döner Fleisch|Chicken doner meat|Kuracie dönerové mäso
+Putenbrust gebraten|Pan-fried turkey breast|Opekané morčacie prsia
+Putenkeule|Turkey drumstick|Morčacie stehno
+Putengeschnetzeltes|Sliced turkey strips|Krájané morčacie mäso
+Puten Gyros|Turkey gyros|Morčacie gyros
+Putenwurst|Turkey sausage|Morčacia klobása
+Entenkeule|Duck leg|Kačacie stehno
+Ente gebraten|Roast duck|Pečená kačica
+Gänsebrust|Goose breast|Husacie prsia
+Schweinegeschnetzeltes|Sliced pork strips|Krájané bravčové mäso
+Schweinerücken|Pork loin|Bravčová karé
+Schweinefilet gebraten|Pan-fried pork tenderloin|Opekaná bravčová panenka
+Schweineschnitzel gebraten|Fried pork schnitzel|Vyprážaný bravčový rezeň
+Eisbein gekocht|Boiled pork knuckle|Varené bravčové koleno
+Schweinshaxe|Roast pork knuckle|Pečené bravčové koleno
+Spareribs|Spare ribs|Rebierka
+Pulled Pork|Pulled pork|Pulled pork
+Schweinebauch gebraten|Roast pork belly|Pečený bravčový bok
+Bratenaufschnitt|Roast meat cold cuts|Pečené mäso plátky
+Lyoner|Lyoner sausage|Lyoner
+Jagdwurst|Jagdwurst|Jagdwurst
+Bierschinken|Beer ham|Pivná šunka
+Fleischwurst|Fleischwurst|Fleischwurst
+Bockwurst|Bockwurst|Bockwurst
+Knackwurst|Knackwurst|Knackwurst
+Weißwurst|Weisswurst|Biela klobása
+Mettwurst|Mettwurst|Mettwurst
+Cabanossi|Cabanossi|Cabanossi
+Chorizo|Chorizo|Chorizo
+Landjäger|Landjäger|Landjäger
+Salamisticks|Salami sticks|Salámové tyčinky
+Blutwurst|Blood sausage|Krvavnica
+Corned Beef|Corned beef|Corned beef
+Pastrami|Pastrami|Pastrami
+Prosciutto|Prosciutto|Prosciutto
+Bresaola|Bresaola|Bresaola
+Pancetta|Pancetta|Pancetta
+Sülze|Aspic|Huspenina
+Hackbällchen|Meatballs|Mäsové guľky
+Rinderroulade gegart|Cooked beef roulade|Varená hovädzia roláda
+Sauerbraten|Sauerbraten|Sauerbraten
+Tafelspitz gekocht|Boiled beef (Tafelspitz)|Varené hovädzie (Tafelspitz)
+Rinderhack gebraten|Fried ground beef|Opekané mleté hovädzie
+Rindersteak gebraten|Fried beef steak|Opekaný hovädzí steak
+Entrecôte|Entrecôte|Entrecôte
+Rumpsteak|Rump steak|Rumpsteak
+Lammkeule|Leg of lamb|Jahňacie stehno
+Lammkotelett|Lamb chop|Jahňacia kotleta
+Lammhack|Ground lamb|Mleté jahňacie
+Lammfilet|Lamb fillet|Jahňacia sviečkovica
+Kalbsschnitzel|Veal cutlet|Teľací rezeň
+Kalbsleber|Calf's liver|Teľacia pečeň
+Kalbsgeschnetzeltes|Sliced veal strips|Krájané teľacie mäso
+Hirschrücken|Venison loin|Jelenia sviečkovica
+Hirschgulasch|Venison goulash|Jelení guláš
+Wildschwein|Wild boar|Diviak
+Rehrücken|Saddle of venison|Srnčie sedlo
+Hasenfleisch|Hare meat|Zajačie mäso
+Lachsfilet gebraten|Pan-fried salmon fillet|Opekané lososie filé
+Graved Lachs|Gravlax|Gravlax
+Aal geräuchert|Smoked eel|Údený úhor
+Karpfen|Carp|Kapor
+Steinbutt|Turbot|Kambala veľká
+Hecht|Pike|Šťuka
+Barsch|Perch|Ostriež
+Heilbutt|Halibut|Halibut
+Schellfisch|Haddock|Treska jednoškvrnná
+Seehecht|Hake|Merlúza
+Wolfsbarsch|Sea bass|Morský vlk
+Thunfisch frisch|Fresh tuna|Čerstvý tuniak
+Sardellenfilets in Öl|Anchovy fillets in oil|Ančovičky v oleji
+Sardinen frisch|Fresh sardines|Čerstvé sardinky
+Lachsforelle|Salmon trout|Lososovitý pstruh
+Räucherforelle|Smoked trout|Údený pstruh
+Bückling|Smoked herring|Údený sleď
+Rollmops|Rollmops|Rollmops
+Bismarckhering|Bismarck herring|Bismarckov sleď
+Räuchermakrele|Smoked mackerel|Údená makrela
+Hummer|Lobster|Homár
+Languste|Spiny lobster|Langusta
+Jakobsmuscheln|Scallops|Hrebenatky
+Austern|Oysters|Ustrice
+Garnelen gebraten|Fried shrimp|Opekané krevety
+Backfisch|Battered fish|Ryba v cestíčku
+Fischfrikadelle|Fish patty|Rybia fašírka
+Lachs Sashimi|Salmon sashimi|Losos sashimi
+Skyr Vanille|Vanilla skyr|Vanilkový skyr
+Skyr Frucht|Fruit skyr|Ovocný skyr
+Kräuterquark|Herb quark|Bylinkový tvaroh
+Fruchtquark|Fruit quark|Ovocný tvaroh
+Vanillequark|Vanilla quark|Vanilkový tvaroh
+Frischkäse Kräuter|Herb cream cheese|Bylinkový smotanový syr
+Frischkäse Doppelrahm|Double-cream cream cheese|Smotanový syr dvojitá smotana
+Hirtenkäse|Shepherd's cheese|Pastiersky syr
+Mozzarella light|Mozzarella light|Mozzarella light
+Bergkäse|Mountain cheese|Horský syr
+Appenzeller|Appenzeller|Appenzeller
+Tilsiter|Tilsiter|Tilsiter
+Butterkäse|Butterkäse|Maslový syr
+Limburger|Limburger|Limburger
+Raclette Käse|Raclette cheese|Raclette syr
+Paneer|Paneer|Paneer
+Labneh|Labneh|Labneh
+Mozzarella Sticks|Mozzarella sticks|Mozzarella tyčinky
+Ayran|Ayran|Ayran
+Lassi|Lassi|Lassi
+Trinkjoghurt|Drinking yogurt|Pitný jogurt
+Milchshake|Milkshake|Mliečny kokteil
+Kondensmilch|Condensed milk|Kondenzované mlieko
+Milchpulver|Milk powder|Sušené mlieko
+Sahnejoghurt|Cream yogurt|Smotanový jogurt
+Vanillesauce|Vanilla sauce|Vanilková omáčka
+Kokosjoghurt|Coconut yogurt|Kokosový jogurt
+Sojajoghurt|Soy yogurt|Sójový jogurt
+Haferjoghurt|Oat yogurt|Ovsený jogurt
+Pflanzliche Sahne|Plant-based cream|Rastlinná smotana
+Veganer Käse|Vegan cheese|Vegánsky syr
+Veganer Frischkäse|Vegan cream cheese|Vegánsky smotanový syr
+Ei pochiert|Poached egg|Zaliate vajce
+Landbrot|Country bread|Vidiecky chlieb
+Weizenbrot|Wheat bread|Pšeničný chlieb
+Sauerteigbrot|Sourdough bread|Kváskový chlieb
+Mehrkornbrot|Multigrain bread|Viaczrnný chlieb
+Roggenvollkornbrot|Whole-grain rye bread|Celozrnný ražný chlieb
+Sonnenblumenkernbrot|Sunflower seed bread|Chlieb so slnečnicovými semienkami
+Eiweißbrot|Protein bread|Proteínový chlieb
+Rosinenbrot|Raisin bread|Hrozienkový chlieb
+Hefezopf|Sweet braided bread|Pletenka
+Laugenstange|Lye bread stick|Slaná tyčinka
+Laugenbrötchen|Lye roll|Slaná žemľa
+Mohnbrötchen|Poppy seed roll|Makovka
+Dinkelbrötchen|Spelt roll|Špaldová žemľa
+Käsebrötchen|Cheese roll|Syrová žemľa
+Rosinenbrötchen|Raisin roll|Hrozienková žemľa
+Franzbrötchen|Franzbrötchen (cinnamon roll)|Franzbrötchen (škoricový závitok)
+Zimtschnecke|Cinnamon roll|Škoricový šnek
+Mohnschnecke|Poppy seed swirl|Makový šnek
+Nussschnecke|Nut swirl|Orechový šnek
+Plundergebäck|Danish pastry|Plundrové pečivo
+Apfeltasche|Apple turnover|Jablková taštička
+Schokocroissant|Chocolate croissant|Čokoládový croissant
+Quarktasche|Quark pastry|Tvarohová taštička
+Windbeutel|Cream puff|Veterník
+Eclair|Éclair|Eclair
+Amerikaner|Amerikaner (iced cake)|Amerikaner (polievaný koláčik)
+Brioche|Brioche|Brioška
+Focaccia|Focaccia|Focaccia
+Grissini|Grissini|Grissini
+Taco Shells|Taco shells|Taco škrupinky
+Maistortilla|Corn tortilla|Kukuričná tortilla
+Reiscracker|Rice crackers|Ryžové krekry
+Maiswaffeln|Corn cakes|Kukuričné chlebíčky
+Dinkelwaffeln|Spelt cakes|Špaldové chlebíčky
+Haferkekse|Oat cookies|Ovsené sušienky
+Croutons|Croutons|Krutóny
+Penne gekocht|Cooked penne|Varené penne
+Fusilli gekocht|Cooked fusilli|Varené fusilli
+Tagliatelle gekocht|Cooked tagliatelle|Varené tagliatelle
+Tortellini|Tortellini|Tortellini
+Ravioli|Ravioli|Ravioli
+Udon gekocht|Cooked udon|Varené udon
+Sobanudeln gekocht|Cooked soba noodles|Varené sobe rezance
+Mie Nudeln gekocht|Cooked mie noodles|Varené mie rezance
+Schupfnudeln|Schupfnudeln (potato noodles)|Halušky (zemiakové rezance)
+Rösti|Rösti|Rösti
+Kartoffelecken|Potato wedges|Zemiakové kliny
+Ofenkartoffel|Baked potato|Pečený zemiak
+Süßkartoffelpommes|Sweet potato fries|Hranolky zo sladkých zemiakov
+Hash Browns|Hash browns|Hash browns
+Gemüsepuffer|Vegetable fritters|Zeleninové placky
+Couscous roh|Raw couscous|Surový kuskus
+Quinoa roh|Raw quinoa|Surová quinoa
+Bulgur roh|Raw bulgur|Surový bulgur
+Hirse roh|Raw millet|Surové proso
+Linsen roh|Raw lentils|Surová šošovica
+Kichererbsen roh|Raw chickpeas|Surový cícer
+Buchweizen roh|Raw buckwheat|Surová pohánka
+Amaranth roh|Raw amaranth|Surový amarant
+Dinkel roh|Raw spelt|Surová špalda
+Grünkern|Green spelt|Zelená špalda
+Graupen|Pearl barley|Krúpy
+Roggenflocken|Rye flakes|Ražné vločky
+Weizenkleie|Wheat bran|Pšeničné otruby
+Dinkelmehl|Spelt flour|Špaldová múka
+Roggenmehl|Rye flour|Ražná múka
+Mandelmehl|Almond flour|Mandľová múka
+Kichererbsenmehl|Chickpea flour|Cícerová múka
+Reismehl|Rice flour|Ryžová múka
+Speisestärke|Starch|Škrob
+Hartweizengrieß|Durum semolina|Tvrdá krupica
+Granola|Granola|Granola
+Schoko Cerealien|Chocolate cereal|Čokoládové cereálie
+Proteinmüsli|Protein muesli|Proteínové müsli
+Reiswaffeln Schoko|Chocolate rice cakes|Ryžové chlebíčky s čokoládou
+Rahmspinat|Creamed spinach|Smotanový špenát
+Blattspinat TK|Frozen leaf spinach|Mrazený listový špenát
+Möhren gekocht|Cooked carrots|Varená mrkva
+Rote Bete gekocht|Cooked beetroot|Varená cvikla
+Romanesco|Romanesco|Romanesco
+Spitzkohl|Pointed cabbage|Špicatá kapusta
+Pastinake|Parsnip|Paštrnák
+Petersilienwurzel|Parsley root|Petržlen
+Steckrübe|Swede|Kaleráb repný
+Topinambur|Jerusalem artichoke|Topinambur
+Meerrettich frisch|Fresh horseradish|Čerstvý chren
+Butternut Kürbis|Butternut squash|Tekvica butternut
+Spaghettikürbis|Spaghetti squash|Špagetová tekvica
+Rote Bete Glas|Beetroot (jar)|Cvikla (pohár)
+Maiskolben|Corn on the cob|Kukuričný klas
+Babymais|Baby corn|Mini kukurica
+Bambussprossen|Bamboo shoots|Bambusové výhonky
+Sojasprossen|Soybean sprouts|Sójové klíčky
+Kresse|Cress|Žerucha
+Röstzwiebeln|Fried onions|Pražená cibuľka
+Schalotten|Shallots|Šalotka
+Bärlauch|Wild garlic|Medvedí cesnak
+Okra|Okra|Okra
+Ajvar|Ajvar|Ajvar
+Gemüsepfanne TK|Frozen vegetable stir-fry|Mrazená zeleninová zmes
+Suppengemüse|Soup vegetables|Polievková zelenina
+Salatmix|Salad mix|Šalátový mix
+Rotkohl gekocht|Cooked red cabbage|Varená červená kapusta
+Gemüsebratling|Veggie burger patty|Zeleninový karbonátok
+Veggie Patty|Veggie patty|Veggie karbonátok
+Vegane Bratwurst|Vegan bratwurst|Vegánska klobása
+Veganes Schnitzel|Vegan schnitzel|Vegánsky rezeň
+Vegane Nuggets|Vegan nuggets|Vegánske nugetky
+Baked Beans|Baked beans|Pečená fazuľa
+Granny Smith|Granny Smith apple|Jablko Granny Smith
+Mirabellen|Mirabelle plums|Mirabelky
+Cranberries|Cranberries|Brusnice
+Preiselbeeren Glas|Lingonberries (jar)|Brusnice (pohár)
+Holunderbeeren|Elderberries|Baza čierna
+Physalis|Physalis|Physalis
+Drachenfrucht|Dragon fruit|Dračie ovocie
+Karambole|Star fruit|Karambola
+Guave|Guava|Guava
+Kumquat|Kumquat|Kumkvat
+Limette|Lime|Limetka
+Pomelo|Pomelo|Pomelo
+Blutorange|Blood orange|Krvavý pomaranč
+Kokoswasser|Coconut water|Kokosová voda
+Mango getrocknet|Dried mango|Sušené mango
+Apfelchips|Apple chips|Jablkové chipsy
+Aprikosen Dose|Apricots (canned)|Marhule (konzerva)
+Pfirsich Dose|Peaches (canned)|Broskyne (konzerva)
+Ananas Dose|Pineapple (canned)|Ananás (konzerva)
+Mandarinen Dose|Mandarins (canned)|Mandarínky (konzerva)
+Obstsalat|Fruit salad|Ovocný šalát
+Apfelmus gesüßt|Sweetened applesauce|Sladené jablkové pyré
+Quetschie Frucht|Fruit pouch|Ovocná kapsička
+Rote Grütze|Red berry compote|Červená ovocná zmes
+Zitronensaft|Lemon juice|Citrónová šťava
+Erdnüsse geröstet gesalzen|Roasted salted peanuts|Pražené solené arašidy
+Cashewmus|Cashew butter|Kešu maslo
+Haselnussmus|Hazelnut butter|Lieskovoorechové maslo
+Kokosmus|Coconut butter|Kokosové maslo
+Mandeln geröstet|Roasted almonds|Pražené mandle
+Mandelstifte|Slivered almonds|Mandľové lupienky
+Maronen gegart|Cooked chestnuts|Varené gaštany
+Kokoschips|Coconut chips|Kokosové chipsy
+Lemon Curd|Lemon curd|Lemon curd
+Zuckerrübensirup|Sugar beet syrup|Repný sirup
+Kräuterbutter|Herb butter|Bylinkové maslo
+Veganer Aufstrich|Vegan spread|Vegánska nátierka
+Snickers|Snickers|Snickers
+Mars|Mars|Mars
+Twix|Twix|Twix
+Bounty|Bounty|Bounty
+Milky Way|Milky Way|Milky Way
+Kinder Bueno|Kinder Bueno|Kinder Bueno
+Kinder Riegel|Kinder bar|Kinder tyčinka
+Duplo|Duplo|Duplo
+Hanuta|Hanuta|Hanuta
+Knoppers|Knoppers|Knoppers
+Raffaello|Raffaello|Raffaello
+Ferrero Rocher|Ferrero Rocher|Ferrero Rocher
+Milka Alpenmilch|Milka Alpine Milk|Milka Alpské mlieko
+M&Ms Erdnuss|M&M's peanut|M&M's arašidové
+Smarties|Smarties|Smarties
+Pralinen|Pralines|Pralinky
+Marzipan|Marzipan|Marcipán
+Nougat|Nougat|Nugát
+Karamell Bonbons|Caramel candies|Karamelové cukríky
+Weingummi|Fruit gums|Gumové cukríky
+Lutscher|Lollipop|Lízanka
+Magnum Eis|Magnum ice cream|Magnum zmrzlina
+Cornetto|Cornetto|Cornetto
+Softeis|Soft-serve ice cream|Mäkká zmrzlina
+Joghurteis|Frozen yogurt|Jogurtová zmrzlina
+Pringles|Pringles|Pringles
+Käsecracker|Cheese crackers|Syrové krekry
+Salzbrezeln|Salted pretzels|Solené praclíky
+Corny Müsliriegel|Corny muesli bar|Corny müsli tyčinka
+Prinzenrolle|Prinzenrolle biscuit|Prinzenrolle sušienky
+Löffelbiskuit|Ladyfingers|Piškóty
+Christstollen|Christmas stollen|Vianočný štolverk
+Zimtsterne|Cinnamon stars|Škoricové hviezdičky
+Vanillekipferl|Vanilla crescents|Vanilkové rožteky
+Baklava|Baklava|Baklava
+Tiramisu|Tiramisu|Tiramisu
+Panna Cotta|Panna cotta|Panna cotta
+Mousse au Chocolat|Chocolate mousse|Čokoládová pena
+Crème Brûlée|Crème brûlée|Crème brûlée
+Götterspeise|Jelly dessert|Želé dezert
+Schokopudding|Chocolate pudding|Čokoládový puding
+Bienenstich|Bee sting cake|Včelie bodnutie (koláč)
+Donauwelle|Danube wave cake|Dunajská vlna (koláč)
+Marmorkuchen|Marble cake|Mramorový koláč
+Russischer Zupfkuchen|Russian pull-apart cake|Ruský koláč
+Obstkuchen|Fruit tart|Ovocný koláč
+Erdbeertorte|Strawberry cake|Jahodová torta
+Pflaumenkuchen|Plum cake|Slivkový koláč
+Mohnkuchen|Poppy seed cake|Makový koláč
+Zitronenkuchen|Lemon cake|Citrónový koláč
+Cheesecake|Cheesecake|Cheesecake
+Cupcake|Cupcake|Cupcake
+Cookie Schoko|Chocolate cookie|Čokoládová sušienka
+Macarons|Macarons|Makrónky
+Churros|Churros|Churros
+Germknödel|Germknödel (yeast dumpling)|Germknödel (kysnutý knedlík)
+Palatschinken|Palatschinken|Palacinky
+Knoblauchbrot|Garlic bread|Cesnakový chlieb
+Sashimi Mix|Sashimi mix|Sashimi mix
+Kimchi|Kimchi|Kimchi
+Baba Ganoush|Baba ganoush|Baba ganoush
+Salsa|Salsa|Salsa
+Espresso|Espresso|Espresso
+Milchkaffee|Café au lait|Káva s mliekom
+Kaffee mit Milch|Coffee with milk|Káva s mliekom
+Eiskaffee|Iced coffee|Ľadová káva
+Hafermilch Latte|Oat milk latte|Latte s ovseným mliekom
+Chai Latte|Chai latte|Chai latte
+Matcha Latte|Matcha latte|Matcha latte
+Heiße Schokolade|Hot chocolate|Horúca čokoláda
+Schwarzer Tee gesüßt|Sweetened black tea|Sladený čierny čaj
+Club Mate|Club-Mate|Club-Mate
+Fritz Kola|Fritz-Kola|Fritz-Kola
+Spezi|Spezi (cola-orange soda)|Spezi (cola-pomarančová limonáda)
+Rhabarberschorle|Rhubarb spritzer|Rebarborová šorle
+Johannisbeersaft|Currant juice|Ríbezľový džús
+Karottensaft|Carrot juice|Mrkvový džús
+Kirschsaft|Cherry juice|Čerešňový džús
+Traubenschorle|Grape spritzer|Hroznová šorle
+Ginger Ale|Ginger ale|Ginger ale
+Tonic Water|Tonic water|Tonik
+Malzbier|Malt beer|Sladové pivo
+Pils|Pilsner|Pilsner
+Dunkles Bier|Dark beer|Tmavé pivo
+Craft Beer IPA|Craft beer IPA|Remeselné pivo IPA
+Cider|Cider|Cider
+Prosecco|Prosecco|Prosecco
+Glühwein|Mulled wine|Varené víno
+Rosé|Rosé|Ružové víno
+Weinschorle|Wine spritzer|Vínna šorle
+Baileys|Baileys|Baileys
+Eierlikör|Egg liqueur|Vaječný likér
+Jägermeister|Jägermeister|Jägermeister
+Rum|Rum|Rum
+Amaretto|Amaretto|Amaretto
+Limoncello|Limoncello|Limoncello
+Hugo|Hugo|Hugo
+Mojito|Mojito|Mojito
+Caipirinha|Caipirinha|Caipirinha
+Piña Colada|Piña colada|Piña colada
+Cuba Libre|Cuba libre|Cuba libre
+Sangria|Sangria|Sangria
+Vitaminwasser|Vitamin water|Vitamínová voda
+Remoulade|Remoulade|Remoulade
+Cocktailsauce|Cocktail sauce|Kokteilová omáčka
+Knoblauchsauce|Garlic sauce|Cesnaková omáčka
+Joghurtsauce|Yogurt sauce|Jogurtová omáčka
+Hollandaise|Hollandaise sauce|Holandská omáčka
+Béchamelsauce|Béchamel sauce|Bešamelová omáčka
+Bratensauce|Gravy|Šťava z pečenia
+Pilzrahmsauce|Mushroom cream sauce|Hubová smotanová omáčka
+Jägersauce|Hunter's sauce|Poľovnícka omáčka
+Käsesauce|Cheese sauce|Syrová omáčka
+Zigeunersauce|Paprika sauce (Zigeunersauce)|Paprikovo-paradajková omáčka
+Pizzasauce|Pizza sauce|Pizza omáčka
+Teriyaki Sauce|Teriyaki sauce|Teriyaki omáčka
+Hoisinsauce|Hoisin sauce|Hoisin omáčka
+Austernsauce|Oyster sauce|Ustricová omáčka
+Curry Ketchup|Curry ketchup|Kari kečup
+Mango Chutney|Mango chutney|Mangové čatní
+Salatdressing French|French salad dressing|Francúzsky šalátový dresing
+Salatdressing Italian|Italian salad dressing|Taliansky šalátový dresing
+Caesar Dressing|Caesar dressing|Caesar dresing
+Thousand Island Dressing|Thousand Island dressing|Dresing Thousand Island
+Currypaste|Curry paste|Kari pasta
+Knoblauchpulver|Garlic powder|Cesnakový prášok
+Zwiebelpulver|Onion powder|Cibuľový prášok
+Kurkuma|Turmeric|Kurkuma
+Ingwerpulver|Ginger powder|Zázvorový prášok
+Muskatnuss|Nutmeg|Muškátový orech
+Hühnerbrühe|Chicken broth|Kurací vývar
+Rinderbrühe|Beef broth|Hovädzí vývar
+Whey Isolat|Whey isolate|Srvátkový izolát
+Whey Protein Schoko|Chocolate whey protein|Čokoládový srvátkový proteín
+Erbsenprotein|Pea protein|Hrachový proteín
+Reisprotein|Rice protein|Ryžový proteín
+Sojaprotein|Soy protein|Sójový proteín
+Collagen Pulver|Collagen powder|Kolagénový prášok
+Protein Pancakes|Protein pancakes|Proteínové palacinky
+Protein Chips|Protein chips|Proteínové chipsy
+Acai Püree|Acai puree|Acai pyré
+Semmel Kaiser|Kaiser roll|Žemľa Kaiser
+Semmel Glocken Bäckerei|Glocken Bäckerei roll|Žemľa Glocken Bäckerei
+Semmel Mehrkorn|Multigrain roll|Viaczrnná žemľa
+Semmel Beste Wahl|Beste Wahl roll|Žemľa Beste Wahl
+Semmel Weizen ja!|Wheat roll ja!|Pšeničná žemľa ja!
+Semmel Kaiser Goldähren|Kaiser roll Goldähren|Žemľa Kaiser Goldähren
+Semmel Weizen|Wheat roll|Pšeničná žemľa
+Semmel|Bread roll|Žemľa
+Semmel Vollkorn|Whole-grain roll|Celozrnná žemľa
+Semmel Ernte|Ernte roll|Žemľa Ernte
+Semmel Weizen Gut & Günstig|Wheat roll Gut & Günstig|Pšeničná žemľa Gut & Günstig
+Semmel Mehrkorn Gut & Günstig|Multigrain roll Gut & Günstig|Viaczrnná žemľa Gut & Günstig
+Semmel Dinkel|Spelt roll|Špaldová žemľa
+Croissant Butter|Butter croissant|Maslový croissant
+Croissant Nuss-Nougat|Hazelnut-nougat croissant|Croissant s orechovo-nugátovou plnkou
+Quarkbällchen|Quark balls|Tvarohové guľky
+Puddingbrezel|Pudding pretzel|Pudingový praclík
+Kirschtasche|Cherry turnover|Čerešňová taštička
+Schokobrötchen|Chocolate roll|Čokoládová žemľa
+Laugendreieck|Lye pretzel triangle|Slaný trojuholník
+Apfeltörtchen|Apple tartlet|Jablkový koláčik
+Muffin Vanille-Kakao|Vanilla-cocoa muffin|Vanilkovo-kakaový muffin
+Donut Schoko|Chocolate donut|Čokoládový donut
+Laugencroissant|Lye croissant|Slaný croissant
+Laugenbaguette|Lye baguette|Slaná bageta
+Laugenwecken|Lye roll (Wecken)|Slaná žemľa (Wecken)
+Brioche Brötchen|Brioche roll|Brioškové žemle
+Apfelkuchen Altdeutsch|Old German apple cake|Staronemecký jablkový koláč
+Croissant Butter K-Classic|Butter croissant K-Classic|Maslový croissant K-Classic
+Croissant Butter Beste Wahl|Butter croissant Beste Wahl|Maslový croissant Beste Wahl
+Schokobrötchen Beste Wahl|Chocolate roll Beste Wahl|Čokoládová žemľa Beste Wahl
+Pain au Chocolat|Pain au chocolat|Pain au chocolat
+Croissant Butter Gut & Günstig|Butter croissant Gut & Günstig|Maslový croissant Gut & Günstig
+Laugenbrezel Gut & Günstig|Lye pretzel Gut & Günstig|Slaný praclík Gut & Günstig
+Muffin Stracciatella Gut & Günstig|Stracciatella muffin Gut & Günstig|Stracciatella muffin Gut & Günstig
+Schokostreuselkuchen|Chocolate crumb cake|Čokoládový posýpkový koláč
+Cremeschnitte|Cream slice|Krémeš
+Zupfstreuselkuchen|Pull-apart crumb cake|Trhaný posýpkový koláč
+Marmorkuchen Mini|Mini marble cake|Mini mramorový koláč
+Käse-Streuselkuchen|Cheese crumb cake|Syrový posýpkový koláč
+Toast Vollkorn Goldähren|Whole-grain toast Goldähren|Celozrnný toast Goldähren
+Toastbrötchen Protein|Protein toast roll|Proteínová toastová žemľa
+Mini Kuchen|Mini cake|Mini koláč
+Rührkuchen Marmor K-Classic|Marble pound cake K-Classic|Mramorový piškótový koláč K-Classic
+Nussecke|Nut corner|Orechový roh
+Mandelhörnchen|Almond crescent|Mandľový rožok
+Käsestange|Cheese stick|Syrová tyčinka
+Schinkencroissant|Ham croissant|Šunkový croissant
+Milchbrötchen|Milk roll|Mliečna žemľa
+Rosinenschnecke|Raisin swirl|Hrozienkový šnek
+Streuselschnecke|Crumb swirl|Posýpkový šnek
+Butterkuchen|Butter cake|Maslový koláč
+Gugelhupf|Bundt cake|Bábovka
+Kokosmakronen|Coconut macaroons|Kokosové makrónky
+Hot-Dog-Brötchen|Hot dog bun|Žemľa na hot dog
+Burgerbrötchen|Burger bun|Žemľa na burger
+Dinkelvollkornbrot|Whole-grain spelt bread|Celozrnný špaldový chlieb
+Mini Croissant|Mini croissant|Mini croissant
+Schokomuffin|Chocolate muffin|Čokoládový muffin
+Mandelcroissant|Almond croissant|Mandľový croissant
+Printen|Printen (gingerbread)|Printen (medovníky)
+Zuckerschnecke|Sugar swirl|Cukrový šnek
+Pfeffernüsse|Pfeffernüsse (spice cookies)|Pfeffernüsse (korenené sušienky)
+Mürbeteigkekse|Shortbread cookies|Linecké sušienky
+Hefeknoten|Yeast knot|Kysnutý uzol
+Mohnstriezel|Poppy seed strudel|Makový závin
+Rhabarberkuchen|Rhubarb cake|Rebarborový koláč
+Frankfurter Kranz|Frankfurt crown cake|Frankfurtský veniec
+Eierschecke|Eierschecke (custard cake)|Eierschecke (krémový koláč)
+Obsttorte|Fruit cake|Ovocná torta
+Sesambrötchen|Sesame roll|Sezamová žemľa
+Roggenbrötchen|Rye roll|Ražná žemľa
+Kürbiskernbrötchen|Pumpkin seed roll|Žemľa s tekvicovými semienkami
+Nusszopf|Nut braid|Orechová pletenka
+Cantuccini|Cantuccini|Cantuccini
+Spritzgebäck|Spritz cookies|Strieckané pečivo
+Waffelröllchen|Waffle rolls|Vaflové rolky
+Dominosteine|Domino stones (chocolate sweets)|Domino kocky (čokoládové sladkosti)
+Bauernbrot|Farmhouse bread|Roľnícky chlieb
+Quitte|Quince|Dula
+Koriander|Coriander|Koriander
+Gemüsesaft|Vegetable juice|Zeleninový džús
+Steinpilze|Porcini mushrooms|Hríby
+Rettich|Radish|Reďkev
+Jalapeño|Jalapeño|Jalapeño
+Jackfrucht|Jackfruit|Jackfruit
+Kaktusfeige|Prickly pear|Opuncia
+Maasdamer|Maasdam|Maasdam
+Roquefort|Roquefort|Roquefort
+Provolone|Provolone|Provolone
+Manchego|Manchego|Manchego
+Seeteufel|Monkfish|Morský čert
+Beef Jerky|Beef jerky|Sušené hovädzie (jerky)
+Hefeflocken|Nutritional yeast flakes|Kvasnicové vločky
+Kombucha|Kombucha|Kombucha
+Blumenkohlreis|Cauliflower rice|Karfiolová ryža
+Kürbiskernöl|Pumpkin seed oil|Tekvicový olej
+Gin|Gin|Gin
+Tequila|Tequila|Tequila
+Korn|Korn (grain spirit)|Korn (obilná pálenka)
+Schoko Butterkeks Vollmilch|Milk chocolate butter biscuit|Maslový keks v mliečnej čokoláde
+Mini Doppelkeks|Mini double biscuit|Mini dvojitý keks
+Doppelkeks Double Choc|Double biscuit double choc|Dvojitý keks Double Choc
+Cookies Triple Chocolate|Triple chocolate cookies|Cookies Triple Chocolate
+Cookies Chocolate|Chocolate cookies|Čokoládové cookies
+Cookies American Style|American-style cookies|Cookies v americkom štýle
+Haferkekse Schoko|Chocolate oat cookies|Čokoládové ovsené sušienky
+Vollkornbrot Niederrheinisch grob|Coarse Lower Rhine whole-grain bread|Hrubý celozrnný chlieb z Dolného Porýnia
+American Sandwich Toast|American sandwich toast|Americký sendvičový toast
+Weizentoast|Wheat toast|Pšeničný toast
+Buttertoast|Butter toast|Maslový toast
+Vollkornbrot Bäckerkrönung|Whole-grain bread Bäckerkrönung|Celozrnný chlieb Bäckerkrönung
+Sandwichtoast|Sandwich toast|Sendvičový toast
+Cookies|Cookies|Cookies
+Mini Butter Waffeln|Mini butter waffles|Mini maslové vafle
+Schoko Waffelröllchen|Chocolate waffle rolls|Čokoládové vaflové rolky
+Hafercookies|Oat cookies|Ovsené cookies
+Milchcreme Cookies|Milk cream cookies|Cookies s mliečnym krémom
+Cremewaffeln Vanille|Vanilla cream wafers|Vanilkové krémové oblátky
+Stroopwafels|Stroopwafels|Stroopwafels
+Linzeraugen|Linzer cookies|Linecké očká
+Muffin Schoko-Stracciatella|Chocolate stracciatella muffin|Čokoládovo-stracciatella muffin
+Muffin Cheesecake Choc Chip|Cheesecake choc chip muffin|Cheesecake muffin s čokoládou
+Rocky Road Cake|Rocky road cake|Rocky road koláč
+Streuselkuchen Café Time|Café Time crumb cake|Posýpkový koláč Café Time
+Protein Bar Stracciatella|Stracciatella protein bar|Stracciatella proteínová tyčinka
+Protein Bar Cookies & Cream|Cookies & cream protein bar|Proteínová tyčinka Cookies & Cream
+Müsliriegel Chocolate|Chocolate muesli bar|Čokoládová müsli tyčinka
+Haribo Goldbären|Haribo Goldbears|Haribo Goldbären
+Ritter Sport Alpenmilch|Ritter Sport Alpine Milk|Ritter Sport Alpské mlieko
+Leibniz Butterkeks|Leibniz butter biscuit|Leibniz maslový keks
+Philadelphia Original|Philadelphia Original|Philadelphia Original
+Müller Milchreis Original|Müller rice pudding original|Müller mliečna ryža Original
+Lindt Lindor|Lindt Lindor|Lindt Lindor
+Toffifee|Toffifee|Toffifee
+Schwarzwurzel|Salsify|Hadomor
+Chicorée|Chicory|Čakanka
+Maniok|Cassava|Maniok
+Yamswurzel|Yam|Jam
+Taro|Taro|Taro
+Maracuja|Passion fruit|Marakuja
+Paranuss|Brazil nut|Para orech
+Fruchtgummi|Fruit gum|Ovocné gumy
+Sushireis gekocht|Cooked sushi rice|Varená ryža na sushi
+Reisnudeln roh|Raw rice noodles|Surové ryžové rezance
+Glasnudeln roh|Raw glass noodles|Surové sklenené rezance
+Mürbeteig|Shortcrust pastry|Krehké cesto
+Ketchup Zuckerfrei|Sugar-free ketchup|Kečup bez cukru
+Staudensellerie|Celery stalks|Stopkový zeler
+Pizza Margherita|Pizza Margherita|Pizza Margherita
+Pizza Salami|Salami pizza|Pizza so salámou
+Flammkuchen|Tarte flambée (Flammkuchen)|Flammkuchen (alsaský koláč)
+Cheeseburger|Cheeseburger|Cheeseburger
+Big Mac|Big Mac|Big Mac
+McChicken|McChicken|McChicken
+Chicken McNuggets|Chicken McNuggets|Chicken McNuggets
+Pommes klein|Small fries|Malé hranolky
+Hot Dog|Hot dog|Hot dog
+Chicken Wings|Chicken wings|Kuracie krídelká
+Currywurst|Currywurst|Currywurst
+Döner Kebab|Doner kebab|Döner kebab
+Döner Teller|Doner plate|Döner tanier
+Dürüm Döner|Dürüm doner|Dürüm döner
+Gyros Teller|Gyros plate|Gyros tanier
+Moussaka|Moussaka|Musaka
+Köfte|Köfte|Köfte
+Lahmacun|Lahmacun|Lahmacun
+Shakshuka|Shakshuka|Shakshuka
+Burrito|Burrito|Burrito
+Taco|Taco|Taco
+Quesadilla|Quesadilla|Quesadilla
+Wrap Hähnchen|Chicken wrap|Wrap s kuracím mäsom
+Chili con Carne|Chili con carne|Chili con carne
+Lasagne|Lasagna|Lasagne
+Spaghetti Bolognese|Spaghetti Bolognese|Špagety Bolognese
+Spaghetti Carbonara|Spaghetti Carbonara|Špagety Carbonara
+Pasta mit Tomatensauce|Pasta with tomato sauce|Cestoviny s paradajkovou omáčkou
+Tortellini Sahnesauce|Tortellini in cream sauce|Tortellini v smotanovej omáčke
+Nudelauflauf|Baked pasta casserole|Zapekané cestoviny
+Risotto|Risotto|Rizoto
+Käsespätzle|Cheese spätzle|Syrové špecle
+Instantnudeln|Instant noodles|Instantné rezance
+Sushi Maki|Maki sushi|Sushi maki
+Frühlingsrolle|Spring roll|Jarná závitka
+Gebratene Nudeln|Fried noodles|Vyprážané rezance
+Pad Thai|Pad Thai|Pad Thai
+Curry mit Reis|Curry with rice|Kari s ryžou
+Gebratener Reis mit Ei|Egg fried rice|Vyprážaná ryža s vajcom
+Teriyaki Hähnchen|Teriyaki chicken|Kuracie teriyaki
+Butter Chicken|Butter chicken|Butter chicken
+Poke Bowl Lachs|Salmon poke bowl|Poke bowl s lososom
+Schnitzel paniert|Breaded schnitzel|Obaľovaný rezeň
+Jägerschnitzel|Hunter's schnitzel|Poľovnícky rezeň
+Gulasch|Goulash|Guláš
+Quiche Lorraine|Quiche Lorraine|Quiche Lorraine
+Hühnerfrikassee|Chicken fricassee|Kuracie frikasé
+Hackbraten|Meatloaf|Sekaná pečienka
+Fish and Chips|Fish and chips|Fish and chips
+Schlemmerfilet|Gratinated fish fillet (Schlemmerfilet)|Zapečené rybie filé (Schlemmerfilet)
+Haferflocken Bowl|Oat bowl|Ovsená miska
+Hähnchen Reis Bowl|Chicken rice bowl|Kuracia ryžová miska
+Lachs mit Süßkartoffel|Salmon with sweet potato|Losos so sladkým zemiakom
+Protein-Pfannkuchen|Protein pancakes|Proteínové palacinky
+Magerquark mit Beeren|Low-fat quark with berries|Nízkotučný tvaroh s bobuľami
+Thunfisch-Salat|Tuna salad|Tuniakový šalát
+Rindersteak mit Kartoffeln|Beef steak with potatoes|Hovädzí steak so zemiakmi
+Linsen-Curry|Lentil curry|Šošovicové kari
+Apfel mit Erdnussbutter|Apple with peanut butter|Jablko s arašidovým maslom
+Joghurt mit Walnüssen|Yogurt with walnuts|Jogurt s vlašskými orechmi
+Eier|Eggs|Vajcia
+Hähnchen|Chicken|Kuracie
+Milch|Milk|Mlieko
+Reis|Rice|Ryža
+Wasser|Water|Voda
+Linsen|Lentils|Šošovica
+Quark & Skyr|Quark & skyr|Tvaroh a skyr
+Quark|Quark|Tvaroh
+Kartoffeln|Potatoes|Zemiaky
+Nudeln|Pasta|Cestoviny
+Brötchen und Brot|Rolls and bread|Žemle a chlieb`/*I18N_FOOD_END*/;
+const I18N={ex:{en:new Map(),sk:new Map()},pat:{en:[],sk:[]},food:{en:new Map(),sk:new Map()},rev:{en:new Map(),sk:new Map()},revKeys:{}};
+(function(){
+ const cols=["en","sk"],rx=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),NUM="(\\d+(?:[ \\u00a0\\u202f]\\d{3})*(?:[.,:]\\d+)*)";
+ I18N_UI.split("\n").forEach(line=>{
+  if(!line.trim()||line[0]==="#")return;
+  const p=line.split("|"),de=p[0].trim().replace(/\s+/g," ");if(!de)return;
+  cols.forEach((L,i)=>{
+   const v=(p[i+1]||"").trim();if(!v)return;
+   if(/\{[n*]\}/.test(de)){
+    const kinds=[];let lit="",src="^";
+    de.split(/(\{[n*]\})/).forEach(x=>{if(x==="{n}"){kinds.push("n");src+=NUM}else if(x==="{*}"){kinds.push("*");src+="(.+?)"}else{src+=rx(x);if(x.length>lit.length)lit=x}});
+    I18N.pat[L].push({re:new RegExp(src+"$"),kinds,out:v,lit,key:de})
+   }else I18N.ex[L].set(de,v)
+  })
+ });
+ cols.forEach(L=>I18N.pat[L].sort((a,b)=>b.lit.length-a.lit.length));
+ I18N_FOOD.split("\n").forEach(line=>{
+  if(!line.trim()||line[0]==="#")return;
+  const p=line.split("|"),de=p[0].trim();if(!de)return;
+  cols.forEach((L,i)=>{const v=(p[i+1]||"").trim();if(!v)return;I18N.food[L].set(de,v);const k=v.toLowerCase();if(!I18N.rev[L].has(k))I18N.rev[L].set(k,de)})
+ })
+})();
+const _trMemo={en:new Map(),sk:new Map()},_seen=new Set();
+const _MS=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],_ML=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const _MSX={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],sk:["jan.","feb.","mar.","apr.","máj","jún","júl","aug.","sep.","okt.","nov.","dec."]};
+const _MLX={en:["January","February","March","April","May","June","July","August","September","October","November","December"],sk:["januára","februára","marca","apríla","mája","júna","júla","augusta","septembra","októbra","novembra","decembra"]};
+const _MLN={sk:["január","február","marec","apríl","máj","jún","júl","august","september","október","november","december"]};
+function plural(num,forms,L){
+ const f=forms.split(":"),s=String(num).replace(/[  ]/g,"");
+ if(!/^\d+$/.test(s))return f[f.length-1];
+ const n=+s;
+ if(L==="sk"&&f.length>=3)return n===1?f[0]:(n>=2&&n<=4)?f[1]:f[2];
+ return n===1?f[0]:f[f.length>2?2:1]
+}
+function tr(s,L){
+ L=L||LANG;if(L==="de"||typeof s!=="string"||!s)return s;
+ const memo=_trMemo[L];let r=memo.get(s);if(r!==undefined)return r;
+ const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),core=m[2].replace(/\s+/g," ");
+ if(s.trim().includes("\n")&&I18N.ex[L].get(core)===undefined&&I18N.food[L].get(core)===undefined)r=s.split("\n").map(x=>tr(x,L)).join("\n");   // mehrzeilig (z. B. Platzhaltertext): zeilenweise
+ else r=core&&/[A-Za-zÀ-žäöüÄÖÜß]/.test(core)?m[1]+trCore(core,L)+m[3]:s;
+ if(r!==s||/\d/.test(s)){if(L==="en")r=r.replace(/(\d),(\d{1,2})(?!\d)/g,"$1.$2");else if(L==="sk")r=r.replace(/(\d)\.(\d{1,2})(?=\s?(?:kg|g|mg|kcal|cm|ml|%)(?![A-Za-z]))/g,"$1,$2")}
+ if(memo.size>6000)memo.clear();memo.set(s,r);return r
+}
+function trCore(core,L,depth){
+ depth=depth||0;if(depth>6)return core;
+ let v=I18N.ex[L].get(core);if(v!==undefined)return v;
+ v=I18N.food[L].get(core);if(v!==undefined)return v;
+ for(const p of I18N.pat[L]){
+  if(p.lit&&!core.includes(p.lit))continue;
+  const m=p.re.exec(core);if(!m)continue;
+  return p.out.replace(/\{(\d)(?::([^}]*))?\}/g,(_,i,pl)=>{const g=m[+i];if(pl!==undefined)return plural(g,pl,L);return g===undefined?"":p.kinds[+i-1]==="*"?trCore(g.trim(),L,depth+1):g})
+ }
+ v=foodTr(core,L);if(v!==core)return v;
+ let mm=/^([^\p{L}\p{N}„“"'(]*)([\s\S]*?)([^\p{L}\p{N}.)%"“”'»]*)$/u.exec(core);
+ if(mm&&mm[2]&&(mm[1]||mm[3])){const t=trCore(mm[2],L,depth+1);if(t!==mm[2])return mm[1]+t+mm[3]}
+ if(core.includes(" · ")){let ch=false;const o=core.split(" · ").map(x=>{const t=trCore(x,L,depth+1);if(t!==x)ch=true;return t});if(ch)return o.join(" · ")}
+ if(core.includes(", ")&&!/[.!?]/.test(core)){let ch=false;const o=core.split(", ").map(x=>{const t=trCore(x,L,depth+1);if(t!==x)ch=true;return t});if(ch)return o.join(", ")}
+ v=dateTr(core,L);if(v!==core)return v;
+ return inlineTr(core,L)
+}
+function dateTr(core,L){
+ const ml=_ML.join("|"),ms=_MS.join("|");
+ let out=core.replace(new RegExp("(\\d{1,2})\\.\\s?("+ml+")(?![A-Za-zÀ-žäöüß])","g"),(m,d,mo)=>{const i=_ML.indexOf(mo);return L==="en"?d+" "+_MLX.en[i]:d+". "+_MLX.sk[i]});
+ out=out.replace(new RegExp("(\\d{1,2})\\.\\s?("+ms+")\\.?(?![A-Za-zÀ-žäöüß])","g"),(m,d,mo)=>{const i=_MS.indexOf(mo);return L==="en"?d+" "+_MSX.en[i]:d+". "+_MSX.sk[i]});
+ out=out.replace(new RegExp("(^|[^A-Za-zÀ-žäöüß])("+ml+")(?=\\s+\\d{4}|$)","g"),(m,a,mo)=>{const i=_ML.indexOf(mo);return a+(L==="en"?_MLX.en[i]:_MLN.sk[i])});
+ return out
+}
+function foodTr(name,L){
+ L=L||LANG;if(L==="de")return name;
+ const mp=I18N.food[L];let v=mp.get(name);if(v)return v;
+ const m=/^(.*\S)\s+\(([^()]+)\)$/.exec(name);if(m){const b=mp.get(m[1]);if(b)return b+" ("+m[2]+")"}   // „Croissant (Lidl)“: Name übersetzen, Markt bleibt
+ return name
+}
+function inlineTr(core,L){   // Lebensmittelnamen mitten im Satz („Hähnchenbrust hinzugefügt“)
+ const mp=I18N.food[L];if(!mp.size)return core;
+ const re=/[A-Za-zÀ-žäöüÄÖÜß0-9][A-Za-zÀ-žäöüÄÖÜß0-9'’\-]*/g,tk=[];let m;
+ while((m=re.exec(core)))tk.push([m.index,m.index+m[0].length]);
+ let out="",pos=0,ch=false;
+ for(let a=0;a<tk.length;){
+  let hit=null;
+  for(let len=Math.min(5,tk.length-a);len>=1;len--){const v=mp.get(core.slice(tk[a][0],tk[a+len-1][1]));if(v){hit={v,len};break}}
+  if(hit){out+=core.slice(pos,tk[a][0])+hit.v;pos=tk[a+hit.len-1][1];a+=hit.len;ch=true}else a++
+ }
+ return ch?out+core.slice(pos):core
+}
+function altName(n){return LANG==="de"?"":tr(n).toLowerCase()}   // übersetzter Name in Kleinbuchstaben für die Suche
+function trText(t){return LANG==="de"?t:String(t).split("\n").map(l=>tr(l)).join("\n")}
+function deText(raw){   // eingetippte Beschreibung in der gewählten Sprache → deutsche Namen für die Erkennung
+ if(LANG==="de")return raw;
+ let t=" "+String(raw||"")+" ";const rev=I18N.rev[LANG];
+ if(!I18N.revKeys[LANG])I18N.revKeys[LANG]=[...rev.keys()].sort((a,b)=>b.length-a.length);
+ const low0=t.toLowerCase();
+ for(const k of I18N.revKeys[LANG]){
+  if(!low0.includes(k))continue;
+  const re=new RegExp("(^|[^A-Za-zÀ-žäöüÄÖÜß])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=$|[^A-Za-zÀ-žäöüÄÖÜß])","gi");
+  t=t.replace(re,(_,a)=>a+rev.get(k))
+ }
+ if(LANG==="en")t=t.replace(/\b(and|plus|with)\b/gi," und ").replace(/\bgrams?\b/gi,"g");
+ if(LANG==="sk")t=t.replace(/(^|\s)(a|aj|i)(?=\s)/gi,"$1und").replace(/\bgram(?:ov|y|e)?\b/gi,"g");
+ return t.trim()
+}
+// DOM: Texte, Platzhalter, Tooltips; läuft nur bei Englisch/Slowakisch (oder beim Einsammeln der Texte)
+let _mo=null;const _skipTag={SCRIPT:1,STYLE:1,TEXTAREA:1,TITLE:1,NOSCRIPT:1},_skipAttr={SCRIPT:1,STYLE:1,NOSCRIPT:1},_attrs=["placeholder","title","aria-label","alt"];
+function i18nNode(n){
+ const p=n.parentNode;if(!p||p.nodeType!==1||_skipTag[p.nodeName])return;
+ const rec=n.__t;let src=n.nodeValue;
+ if(rec&&src===rec.out){if(rec.lang===LANG)return;src=rec.src}
+ if(window.__I18N_COLLECT&&LANG==="de"&&!_seen.has(src)&&/[A-Za-zäöüÄÖÜß]{2}/.test(src)){_seen.add(src);console.debug("I18N\t"+src.replace(/\s+/g," ").trim())}
+ const out=LANG==="de"?src:tr(src);if(out!==n.nodeValue)n.nodeValue=out;
+ n.__t={src,out,lang:LANG}
+}
+function i18nAttrs(el){
+ if(!el.getAttribute)return;
+ for(const a of _attrs){
+  const v=el.getAttribute(a);if(v==null)continue;
+  const k="__a_"+a,rec=el[k];let src=v;
+  if(rec&&v===rec.out){if(rec.lang===LANG)continue;src=rec.src}
+  if(window.__I18N_COLLECT&&LANG==="de"&&!_seen.has(src)&&/[A-Za-zäöüÄÖÜß]{2}/.test(src)){_seen.add(src);console.debug("I18N\t"+src.replace(/\s+/g," ").trim())}
+  const out=LANG==="de"?src:tr(src);if(out!==v)el.setAttribute(a,out);
+  el[k]={src,out,lang:LANG}
+ }
+}
+function i18nWalk(root){
+ if(!root)return;
+ if(root.nodeType===3){i18nNode(root);return}
+ if(root.nodeType!==1&&root.nodeType!==11)return;
+ if(root.nodeType===1){if(_skipAttr[root.nodeName])return;i18nAttrs(root)}
+ const w=document.createTreeWalker(root,5);let n=w.nextNode();
+ while(n){if(n.nodeType===3)i18nNode(n);else if(!_skipAttr[n.nodeName])i18nAttrs(n);n=w.nextNode()}
+}
+function i18nStart(){
+ if(typeof MutationObserver!=="function"||!document.body||!document.createTreeWalker)return;
+ const on=LANG!=="de"||!!window.__I18N_COLLECT;
+ if(on&&!_mo){_mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")i18nNode(m.target);else if(m.type==="attributes")i18nAttrs(m.target);else m.addedNodes.forEach(i18nWalk)}});_mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:_attrs})}
+ if(!on&&_mo){_mo.disconnect();_mo=null}
+ i18nWalk(document.body)
+}
+function updateLangBtn(){const e=$("langBtnTxt");if(e)e.textContent=LANGS[LANG].s;try{document.documentElement.lang=LANG}catch(e){}}
+function setLang(code,quiet){
+ if(!LANGS[code])return;
+ LANG=code;try{localStorage.setItem("napp_lang",code)}catch(e){}
+ updateLangBtn();i18nStart();
+ render();try{renderSettings()}catch(e){}
+ try{if(modalCurRefresh&&$("modal").classList.contains("show")){modalNoPush=true;modalCurRefresh()}}catch(e){}
+ if(!quiet)toast(LANGS[code].f+" "+LANGS[code].n)
+}
+function langPicker(){
+ modal("Sprache / Language / Jazyk",Object.keys(LANGS).map(k=>{const v=LANGS[k];return `<button class="${k===LANG?"":"secondary"}" style="display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%" onclick="pickLang('${k}')"><span style="font-size:20px">${v.f}</span> <b>${v.n}</b>${k===LANG?" ✓":""}</button>`}).join("")+`<p class="small" style="margin-top:10px">Deutsch · English · Slovenčina</p>`)
+}
+function pickLang(k){closeModal();setLang(k)}
+function i18nInit(){updateLangBtn();i18nStart()}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+i18nInit();
 render();
 if(tplSnap){save();if(tplRemoved>0)showUndo(tplRemoved+(tplRemoved===1?" Vorlagen-Rezept entfernt":" Vorlagen-Rezepte entfernt"),tplSnap)}   // bestehende Daten ohne Markierung: einmal speichern (Markierung), bei Treffern mit „Rückgängig“
 tplRemoved=0;
