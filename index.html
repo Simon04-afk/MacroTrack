@@ -4887,10 +4887,10 @@ function appBack(){
 const I18N_UI=/*I18N_UI_BEGIN*/`, dann öffnet sich die normale Kamera-App.|, and the normal camera app opens.|, potom sa otvorí bežná aplikácia fotoaparátu.
 {n} Min.|{1} min|{1} min
 Normalgewicht|Normal weight|Normálna hmotnosť
-„{*}“ entfernt|“{1}” removed|„{1}“ odstránené
-„{*}“ gelöscht|“{1}” deleted|„{1}“ vymazané
+„{*}“ entfernt|“{1}” removed|Odstránené: „{1}“
+„{*}“ gelöscht|“{1}” deleted|Vymazané: „{1}“
 (bisher {n}).|(so far {1}).|(doteraz {1}).
-{*} abhaken|Check off {1}|Odškrtnúť: {1}
+{*} abhaken|Tick off {1}|Odškrtnúť: {1}
 {*} aus der Liste entfernen|Remove {1} from the list|Odstrániť zo zoznamu: {1}
 {*} entfernen|Remove {1}|Odstrániť: {1}
 {*} weglassen|Leave out {1}|Vynechať: {1}
@@ -4900,21 +4900,21 @@ Normalgewicht|Normal weight|Normálna hmotnosť
 {*} eingetragen|{1} logged|Zapísané: {1}
 {*} geplant|{1} planned|Naplánované: {1}
 {*} (angepasst)|{1} (adjusted)|{1} (upravené)
-{*} ist für {*} geplant|{1} is planned for {2}|{1} je naplánované na {2}
+{*} ist für {*} geplant|{1} is planned for {2}|Naplánované: {1} ({2})
 Als Rezept gespeichert: {*}|Saved as recipe: {1}|Uložené ako recept: {1}
 Eigene Mahlzeit „{*}“|Custom meal “{1}”|Vlastné jedlo „{1}“
 Foto für {*}|Photo for {1}|Fotka pre {1}
 Gramm {*}|Grams of {1}|Gramy: {1}
 Hinzufügen: {*}|Add: {1}|Pridať: {1}
 Ordner „{*}“|Folder “{1}”|Priečinok „{1}“
-Rezept am {*} hinzufügen|Add recipe on {1}|Pridať recept na {1}
+Rezept am {*} hinzufügen|Add recipe on {1}|Pridať recept na deň: {1}
 Nicht eingerechnet: {*}|Not included: {1}|Nezahrnuté: {1}
-Tippe auf ＋, um die Zutat zu „{*}“ hinzuzufügen.|Tap ＋ to add the ingredient to “{1}”.|Ťukni na ＋ a pridaj ingredienciu do „{1}“.
-{*} von {*} kopieren nach:|Copy {1} from {2} to:|Kopírovať {1} z {2} na:
+Tippe auf ＋, um die Zutat zu „{*}“ hinzuzufügen.|Tap ＋ to add the ingredient to “{1}”.|Ťukni na ＋ a pridaj ingredienciu do jedla „{1}“.
+{*} von {*} kopieren nach:|Copy {1} from {2} to:|Skopírovať: {1} ({2}) na:
 noch {*} ein.|also enter: {1}.|doplň ešte tieto údaje: {1}.
 {n} kcal/Tag|{1} kcal/day|{1} kcal/deň
-{n} erledigt entfernt|Removed {1} completed|Odstránené hotové: {1}
-{n} Essen in die nächste Woche kopiert|{1} meals copied to next week|Skopírované jedlá do ďalšieho týždňa: {1}
+{n} erledigt entfernt|{1} completed {1:item:items} removed|Odstránené hotové položky: {1}
+{n} Essen in die nächste Woche kopiert|{1} {1:meal:meals} copied to next week|Skopírované jedlá do ďalšieho týždňa: {1}
 {n} g pro kg|{1} g per kg|{1} g na kg
 {n} Jahre|{1} years|{1} {1:rok:roky:rokov}
 P {n}|P {1}|B {1}
@@ -4957,7 +4957,7 @@ Werte aus Nährwert-Datenbank, nicht bestätigt|values from nutrition database, 
 Werte laut Angabe von Händler/Hersteller|values as stated by retailer/manufacturer|hodnoty podľa údajov predajcu/výrobcu
 Rezeptur kann abweichen|recipe may vary|receptúra sa môže líšiť
 {n} Tag geplant|{1} day planned|{1} deň naplánovaný
-{n} Tage geplant|{1} days planned|{1} {1:deň:dni:dní} naplánované
+{n} Tage geplant|{1} days planned|Naplánované dni: {1}
 Ø {n} kcal pro geplantem Tag (Ziel {n})|avg. {1} kcal per planned day (goal {2})|priemer {1} kcal na naplánovaný deň (cieľ {2})
 {n} Taille-Werte wurden entfernt|{1} waist values were removed|Odstránené hodnoty pásu: {1}
 {n} von {n}|{1} of {2}|{1} z {2}
@@ -4965,7 +4965,7 @@ Rezeptur kann abweichen|recipe may vary|receptúra sa môže líšiť
 {n} Vorlagen-Rezepte entfernt|{1} template recipes removed|Odstránené šablóny receptov: {1}
 {n} Zutaten auf der Einkaufsliste|{1} ingredients on the shopping list|Ingrediencie v nákupnom zozname: {1}
 {n} Zutaten erkannt|{1} ingredients recognized|Rozpoznané ingrediencie: {1}
-{n} Zutaten für {n} Essen auf der Liste|{1} ingredients for {2} meals on the list|Zoznam obsahuje {1} ingrediencií pre {2} jedál
+{n} Zutaten für {n} Essen auf der Liste|{1} ingredients for {2} {2:meal:meals} on the list|Zoznam obsahuje {1} {1:ingredienciu:ingrediencie:ingrediencií} pre {2} {2:jedlo:jedlá:jedál}
 {n} Zutaten|{1} ingredients|{1} {1:ingrediencia:ingrediencie:ingrediencií}
 {n}. Hier einfügen|{1}. Paste here|{1}. Vložiť sem
 {n}. Rezept kopieren|{1}. Copy recipe|{1}. Skopírovať recept
@@ -4973,7 +4973,7 @@ Rezeptur kann abweichen|recipe may vary|receptúra sa môže líšiť
 {n}. Was suchst du?|{1}. What are you looking for?|{1}. Čo hľadáš?
 +{n} kg/Woche|+{1} kg/week|+{1} kg/týždeň
 −{n} kcal gegenüber dem Standard|−{1} kcal compared to the default|−{1} kcal oproti štandardu
-≈ {n} kcal · {n} Zutaten · Name antippen zum Anpassen|≈ {1} kcal · {2} ingredients · tap the name to adjust|≈ {1} kcal · {2} ingrediencií · ťukni na názov a uprav
+≈ {n} kcal · {n} Zutaten · Name antippen zum Anpassen|≈ {1} kcal · {2} ingredients · tap the name to adjust|≈ {1} kcal · {2} {2:ingrediencia:ingrediencie:ingrediencií} · ťukni na názov a uprav
 Abnehmen · {n} kg/Woche|Lose weight · {1} kg/week|Schudnúť · {1} kg/týždeň
 Aufnahme · Ziel für {n} Tage|Intake · goal for {1} days|Príjem · cieľ na {1} {1:deň:dni:dní}
 Alle Lebensmittel (Auswahl) – tippe oben, um unter {n} zu suchen|All foods (selection) – tap above to search among {1}|Všetky potraviny (výber) – ťukni hore a hľadaj medzi {1}
@@ -4989,12 +4989,12 @@ heute, {n} Uhr|today, {1}|dnes, {1}
 noch nicht gesichert|not backed up yet|zatiaľ nezálohované
 Letzter Versuch fehlgeschlagen|Last attempt failed|Posledný pokus zlyhal
 Eine Portion: {n} g|One serving: {1} g|Jedna porcia: {1} g
-{n} kcal je {n} g (Zutaten roh gewogen)|{1} kcal per {2} g (ingredients weighed raw)|{1} kcal na {2} g (suroviny vážené surové)
+{n} kcal je {n} g (Zutaten roh gewogen)|{1} kcal per {2} g (ingredients weighed raw)|{1} kcal na {2} g (ingrediencie vážené v surovom stave)
 Erledigt ({n})|Done ({1})|Hotové ({1})
 Esslöffel (≈{n} g)|Tablespoon (≈{1} g)|Polievková lyžica (≈{1} g)
 Teelöffel (≈{n} g)|Teaspoon (≈{1} g)|Čajová lyžička (≈{1} g)
 Tasse (≈{n} g)|Cup (≈{1} g)|Šálka (≈{1} g)
-Milliliter (≈{n} g)|Milliliter (≈{1} g)|Mililiter (≈{1} g)
+Milliliter (≈{n} g)|Millilitre (≈{1} g)|Mililiter (≈{1} g)
 Leicht aktiv – {n}–{n}× Sport/Woche|Lightly active – {1}–{2}× exercise/week|Nízka aktivita – {1}–{2}× šport týždenne
 Mäßig aktiv – {n}–{n}× Sport/Woche|Moderately active – {1}–{2}× exercise/week|Stredná aktivita – {1}–{2}× šport týždenne
 Sehr aktiv – {n}–{n}× Sport/Woche|Very active – {1}–{2}× exercise/week|Vysoká aktivita – {1}–{2}× šport týždenne
@@ -5004,7 +5004,7 @@ Mäßig aktiv|Moderately active|Stredná aktivita
 Frühstück bis {n} Uhr|Breakfast until {1}:00|Raňajky do {1}:00
 Mittag bis {n} Uhr|Lunch until {1}:00|Obed do {1}:00
 Abend bis {n} Uhr|Dinner until {1}:00|Večera do {1}:00
-Zurücksetzen ({n} · {n} · {n} Uhr)|Reset to default ({1} · {2} · {3})|Obnoviť štandard ({1} · {2} · {3})
+Zurücksetzen ({n} · {n} · {n} Uhr)|Reset to default ({1} · {2} · {3})|Obnoviť predvolené ({1} · {2} · {3})
 Für {n} von {n} Einträgen liegen Mikronährstoff-Daten vor (v. a. Grunddatenbank und manche Suchtreffer). Restliche Werte fehlen noch.|Micronutrient data is available for {1} of {2} entries (mainly the base database and some search results). The remaining values are still missing.|Pre {1} z {2} záznamov sú k dispozícii údaje o mikroživinách (hlavne základná databáza a niektoré nájdené položky). Ostatné hodnoty ešte chýbajú.
 Nur für {n} von {n} Einträgen sind Werte bekannt, die Summen sind deshalb eher zu niedrig.|Values are only known for {1} of {2} entries, so the totals are likely too low.|Hodnoty sú známe len pre {1} z {2} záznamov, preto sú súčty skôr príliš nízke.
 Ganzes Rezept ({n} Portion)|Whole recipe ({1} serving)|Celý recept ({1} porcia)
@@ -5016,8 +5016,8 @@ Gericht nach dem Kochen wiegen: dann stimmen „je {n} g“ und das Essen nach G
 Hinweis auf „Heute“, wenn die letzte Sicherung länger als {n} Tage her ist|Show a notice on “Today” if the last backup is more than {1} days old|Upozornenie na „Dnes“, ak je posledná záloha staršia ako {1} dní
 Letzte {n} Tage|Last {1} days|Posledných {1} dní
 Mittagessen von Heute kopieren nach:|Copy today's lunch to:|Skopírovať dnešný obed na:
-Nach Formel berechnet: Grundumsatz {n} kcal × {n} (Aktivität), aus Größe, Alter, Geschlecht und {n} kg. Sobald genug Gewichts- und Essenswerte da sind, nutzt die App stattdessen deinen gemessenen Bedarf. Trage mindestens {n} Gewichtswerte über {n}+ Tage ein (aktuell {n}).|Calculated by formula: basal metabolic rate {1} kcal × {2} (activity), from height, age, sex and {3} kg. Once enough weight and food data is available, the app uses your measured needs instead. Enter at least {4} weight values over {5}+ days (currently {6}).|Vypočítané podľa vzorca: bazálny metabolizmus {1} kcal × {2} (aktivita) z výšky, veku, pohlavia a {3} kg. Keď bude dosť údajov o váhe a jedle, aplikácia namiesto toho použije tvoju nameranú potrebu. Zadaj aspoň {4} hodnôt váhy za {5}+ dní (aktuálne {6}).
-Trage mindestens {n} Gewichtswerte über {n}+ Tage ein (aktuell {n}).|Enter at least {1} weight values over {2}+ days (currently {3}).|Zadaj aspoň {1} hodnôt váhy za {2}+ dní (aktuálne {3}).
+Nach Formel berechnet: Grundumsatz {n} kcal × {n} (Aktivität), aus Größe, Alter, Geschlecht und {n} kg. Sobald genug Gewichts- und Essenswerte da sind, nutzt die App stattdessen deinen gemessenen Bedarf. Trage mindestens {n} Gewichtswerte über {n}+ Tage ein (aktuell {n}).|Calculated by formula: basal metabolic rate {1} kcal × {2} (activity), from height, age, sex and {3} kg. Once enough weight and food data is available, the app uses your measured needs instead. Enter at least {4} weight values over {5}+ days (currently {6}).|Vypočítané podľa vzorca: bazálny metabolizmus {1} kcal × {2} (aktivita), z výšky, veku, pohlavia a {3} kg. Keď bude dosť údajov o váhe a jedle, aplikácia namiesto toho použije tvoju nameranú potrebu. Zadaj aspoň {4} {4:hodnotu:hodnoty:hodnôt} váhy za {5}+ dní (aktuálne {6}).
+Trage mindestens {n} Gewichtswerte über {n}+ Tage ein (aktuell {n}).|Enter at least {1} weight values over {2}+ days (currently {3}).|Zadaj aspoň {1} {1:hodnotu:hodnoty:hodnôt} váhy za {2}+ dní (aktuálne {3}).
 Nährwerte pro {n} g|Nutrition per {1} g|Výživové hodnoty na {1} g
 Tage im Ziel (±{n} %)|Days on target (±{1} %)|Dni v cieli (±{1} %)
 Tagesziel: {n} kcal|Daily goal: {1} kcal|Denný cieľ: {1} kcal
@@ -5041,7 +5041,7 @@ Zurück zur Menge|Back to amount|Späť k množstvu
 Daten exportieren|Export data|Exportovať dáta
 Daten importieren|Import data|Importovať dáta
 Von vorn beginnen|Start over|Začať odznova
-Zurücksetzen|Reset|Obnoviť
+Zurücksetzen|Reset|Resetovať
 Eigenes Lebensmittel erstellen|Create custom food|Vytvoriť vlastnú potravinu
 Eigenes Rezept erstellen|Create custom recipe|Vytvoriť vlastný recept
 Eintragen|Log|Zapísať
@@ -5061,9 +5061,9 @@ Start|Start|Štart
 Weiter|Next|Ďalej
 Messwerte|Measurements|Namerané hodnoty
 Automatische Sicherung|Automatic backup|Automatická záloha
-Favorit|Favorite|Obľúbené
-Favoriten|Favorites|Obľúbené
-Als Favorit merken|Save as favorite|Pridať medzi obľúbené
+Favorit|Favourite|Obľúbené
+Favoriten|Favourites|Obľúbené
+Als Favorit merken|Save as favourite|Pridať medzi obľúbené
 Open Food Facts nicht erreichbar (offline oder kein Zugriff)|Open Food Facts unreachable (offline or no access)|Open Food Facts nie je dostupné (offline alebo bez prístupu)
 Beschreibung|Description|Popis
 Mit Text beschreiben|Describe with text|Opísať textom
@@ -5125,8 +5125,8 @@ Erinnerungs-Hinweis ist aus|Reminder notice is off|Upozornenie na pripomienku je
 Zeit abgelaufen|Time's up|Čas vypršal
 Mahlzeiten-Zeiten|Meal times|Časy jedál
 Mahlzeiten-Zeiten gespeichert|Meal times saved|Časy jedál uložené
-Standardzeiten wiederhergestellt|Default times restored|Štandardné časy obnovené
-Alle Daten zurücksetzen|Reset all data|Obnoviť všetky dáta
+Standardzeiten wiederhergestellt|Default times restored|Predvolené časy obnovené
+Alle Daten zurücksetzen|Reset all data|Resetovať všetky dáta
 Gericht löschen|Delete dish|Vymazať jedlo
 Vegetarisch|Vegetarian|Vegetariánske
 Zutaten anzeigen|Show ingredients|Zobraziť ingrediencie
@@ -5153,8 +5153,8 @@ Alarmton|Alarm sound|Zvuk budíka
 Alarmton ist an|Alarm sound is on|Zvuk budíka je zapnutý
 Alarmton ist aus|Alarm sound is off|Zvuk budíka je vypnutý
 Alle|All|Všetky
-Alle Daten wurden zurückgesetzt|All data has been reset|Všetky dáta boli obnovené
-Alle Daten zurücksetzen?|Reset all data?|Obnoviť všetky dáta?
+Alle Daten wurden zurückgesetzt|All data has been reset|Všetky dáta boli resetované
+Alle Daten zurücksetzen?|Reset all data?|Resetovať všetky dáta?
 Alle Einträge verwalten|Manage all entries|Spravovať všetky záznamy
 Alle entfernen|Remove all|Odstrániť všetko
 Alle wählen|Select all|Vybrať všetko
@@ -5162,13 +5162,13 @@ Alles löschen|Delete everything|Vymazať všetko
 Als Mahlzeit speichern|Save as meal|Uložiť ako jedlo
 Alter|Age|Vek
 Analyse|Analysis|Analýza
-Analysieren|Analyze|Analyzovať
+Analysieren|Analyse|Analyzovať
 Änderungen speichern|Save changes|Uložiť zmeny
 Angaben von Open Food Facts|Data from Open Food Facts|Údaje z Open Food Facts
 Anzahl Portionen|Number of servings|Počet porcií
 App-Einstellungen öffnen|Open app settings|Otvoriť nastavenia aplikácie
 Auch als Rezept für später speichern|Also save as a recipe for later|Uložiť aj ako recept na neskôr
-Aufkochen|Bring to a boil|Priviesť do varu
+Aufkochen|Bring to the boil|Priviesť do varu
 Aufnahme|Intake|Príjem
 Aus|Off|Vyp.
 An|On|Zap.
@@ -5178,11 +5178,11 @@ Backup eingespielt|Backup restored|Záloha obnovená
 Backup einspielen|Restore backup|Obnoviť zo zálohy
 Backup einspielen?|Restore backup?|Obnoviť zo zálohy?
 Backup erstellt|Backup created|Záloha vytvorená
-Ballaststoffe|Fiber|Vláknina
+Ballaststoffe|Fibre|Vláknina
 Zucker|Sugar|Cukry
 Natrium|Sodium|Sodík
 Barcode eingeben|Enter barcode|Zadať čiarový kód
-Barcode mittig ins Bild halten.|Hold the barcode in the center of the frame.|Podrž čiarový kód v strede obrazu.
+Barcode mittig ins Bild halten.|Hold the barcode in the centre of the frame.|Podrž čiarový kód v strede obrazu.
 Barcode wird gesucht|Searching barcode|Hľadám čiarový kód
 Bedarf & Plan|Needs & plan|Potreba a plán
 Bedarf nach Formel|Needs by formula|Potreba podľa vzorca
@@ -5209,14 +5209,14 @@ Das Foto bleibt nur auf diesem Gerät und ersetzt in deinen Listen das Symbol. G
 Das Foto gehört zu dieser Mahlzeit und erscheint in der Liste statt des Symbols. Gespeichert wird erst, wenn du es bestätigst.|The photo belongs to this meal and appears in the list instead of the icon. It's only saved once you confirm.|Fotka patrí k tomuto jedlu a v zozname sa zobrazí namiesto symbolu. Uloží sa až po tvojom potvrdení.
 Das Foto konnte nicht gelesen werden. Versuche es noch einmal oder tippe die Nummer ein.|The photo could not be read. Try again or type in the number.|Fotku sa nepodarilo prečítať. Skús to znova alebo zadaj číslo.
 Das lässt sich nicht rückgängig machen.|This cannot be undone.|Toto sa nedá vrátiť späť.
-Das löscht auf diesem Gerät: alle Mahlzeiten, Gewichtswerte, Körpermaße und Körperdaten (Größe, Alter), deine Rezepte, Favoriten und gelöschten Gerichte, eigene Lebensmittel, alle Fotos und die Einstellungen.|This deletes on this device: all meals, weight values, body measurements and body data (height, age), your recipes, favorites and deleted dishes, custom foods, all photos and the settings.|Toto vymaže v tomto zariadení: všetky jedlá, hodnoty váhy, telesné miery a telesné údaje (výška, vek), tvoje recepty, obľúbené a vymazané jedlá, vlastné potraviny, všetky fotky a nastavenia.
+Das löscht auf diesem Gerät: alle Mahlzeiten, Gewichtswerte, Körpermaße und Körperdaten (Größe, Alter), deine Rezepte, Favoriten und gelöschten Gerichte, eigene Lebensmittel, alle Fotos und die Einstellungen.|This deletes on this device: all meals, weight values, body measurements and body data (height, age), your recipes, favourites and deleted dishes, custom foods, all photos and the settings.|Toto vymaže v tomto zariadení: všetky jedlá, hodnoty váhy, telesné miery a telesné údaje (výška, vek), tvoje recepty, obľúbené a vymazané jedlá, vlastné potraviny, všetky fotky a nastavenia.
 Das sind|That's|To je
 Datenschutzerklärung|Privacy policy|Zásady ochrany osobných údajov
 Datum & Mahlzeit|Date & meal|Dátum a jedlo
 Datum und Mahlzeit wählen, dann direkt Lebensmittel hinzufügen.|Choose date and meal, then add foods directly.|Vyber dátum a jedlo a potom rovno pridaj potraviny.
 Dein aktuelles Ziel|Your current goal|Tvoj aktuálny cieľ
-Der Google-Scanner ist auf diesem Gerät nicht verfügbar.|The Google scanner is not available on this device.|Skener Google nie je v tomto zariadení dostupný.
-Die App sucht nicht selbst im Internet und sendet nichts von dir. Sie öffnet eine Suche in deinem Browser. Dort wählst du ein Rezept, kopierst es und fügst es hier wieder ein.|The app doesn't search the internet itself and sends nothing about you. It opens a search in your browser. There you pick a recipe, copy it and paste it back here.|Aplikácia sama nevyhľadáva na internete a nič o tebe neodosiela. Otvorí vyhľadávanie vo tvojom prehliadači. Tam si vyberieš recept, skopíruješ ho a vložíš späť sem.
+Der Google-Scanner ist auf diesem Gerät nicht verfügbar.|The Google scanner is not available on this device.|Skener od Googlu nie je v tomto zariadení dostupný.
+Die App sucht nicht selbst im Internet und sendet nichts von dir. Sie öffnet eine Suche in deinem Browser. Dort wählst du ein Rezept, kopierst es und fügst es hier wieder ein.|The app doesn't search the internet itself and sends nothing about you. It opens a search in your browser. There you pick a recipe, copy it and paste it back here.|Aplikácia sama nevyhľadáva na internete a nič o tebe neodosiela. Otvorí vyhľadávanie v tvojom prehliadači. Tam si vyberieš recept, skopíruješ ho a vložíš späť sem.
 Die Datei enthält|The file contains|Súbor obsahuje
 Einträge und|entries and|záznamov a
 Gewichtswerte.|weight values.|hodnôt váhy.
@@ -5227,7 +5227,7 @@ Nächste Woche|Next week|Budúci týždeň
 Vorherige Woche|Previous week|Predchádzajúci týždeň
 Diesen Monat|This month|Tento mesiac
 Dieses Jahr|This year|Tento rok
-Dieses Foto für|Save this photo for|Uložiť túto fotku pre
+Dieses Foto für|Save this photo for|Uložiť túto fotku pre položku:
 speichern?|?|?
 Dort „Berechtigungen“ → „Kamera“ → „Zulassen“.|There tap “Permissions” → “Camera” → “Allow”.|Tam vyber „Povolenia“ → „Fotoaparát“ → „Povoliť“.
 Du musst nichts einstellen: Tippe auf|You don't need to change any settings: tap|Nemusíš nič nastavovať: ťukni na
@@ -5264,7 +5264,7 @@ Geschätzter Bedarf|Estimated needs|Odhadovaná potreba
 Geschlecht|Sex|Pohlavie
 Geschlecht (für die Formel)|Sex (for the formula)|Pohlavie (pre vzorec)
 Gespeicherte Rezepte nutzen oder eigene erstellen|Use saved recipes or create your own|Použi uložené recepty alebo vytvor vlastné
-Gesundes Gewicht|Healthy weight|Zdravá hmotnosť
+Gesundes Gewicht|Healthy weight|Zdravá váha
 Gewicht|Weight|Váha
 Gewicht eintragen|Log weight|Zapísať váhu
 Gewichtsverlauf verwalten|Manage weight history|Spravovať históriu váhy
@@ -5313,7 +5313,7 @@ Lebensmittel|Foods|Potraviny
 Lebensmittel aus unserer Datenbank suchen|Search foods from our database|Hľadať potraviny v našej databáze
 Liste „Zuletzt gegessen“ geleert|“Recently eaten” list cleared|Zoznam „Naposledy zjedené“ vyprázdnený
 Live-Kamera wieder erlauben (optional)|Allow live camera again (optional)|Opäť povoliť živý fotoaparát (voliteľné)
-Löffel/Tasse/ml sind ungefähre Umrechnungen – abhängig von der Zutat.|Spoon/cup/ml are approximate conversions – depending on the ingredient.|Lyžica/šálka/ml sú približné prepočty – závisia od suroviny.
+Löffel/Tasse/ml sind ungefähre Umrechnungen – abhängig von der Zutat.|Spoon/cup/ml are approximate conversions – depending on the ingredient.|Lyžica/šálka/ml sú približné prepočty – závisia od ingrediencie.
 Löscht alles in der App und beginnt von vorn|Deletes everything in the app and starts over|Vymaže všetko v aplikácii a začne odznova
 Magnesium|Magnesium|Horčík
 Mahlzeit|Meal|Jedlo
@@ -5332,9 +5332,9 @@ Menge wählen & hinzufügen|Choose amount & add|Vybrať množstvo a pridať
 Menge, die ich esse|Amount I eat|Množstvo, ktoré zjem
 Mikronährstoffe|Micronutrients|Mikroživiny
 Min.|Min.|min.
-Mittig zeigen und aufnehmen|Center it and capture|Zameraj na stred a odfoť
+Mittig zeigen und aufnehmen|Centre it and capture|Zameraj na stred a odfoť
 Nährstoffe anzeigen|Show nutrients|Zobraziť živiny
-Name (z. B. Currywurst mit Pommes)|Name (e.g. currywurst with fries)|Názov (napr. currywurst s hranolkami)
+Name (z. B. Currywurst mit Pommes)|Name (e.g. currywurst with chips)|Názov (napr. currywurst s hranolkami)
 Natrium (max.)|Sodium (max.)|Sodík (max.)
 Neu aufnehmen / anderes Bild|Retake / different picture|Odfotiť znova / iný obrázok
 Neues Rezept|New recipe|Nový recept
@@ -5369,8 +5369,8 @@ Protein-Ziel|Protein goal|Cieľ bielkovín
 Rezept ansehen|View recipe|Zobraziť recept
 Rezept aus dem Internet kopieren und hier einfügen|Copy a recipe from the internet and paste it here|Skopíruj recept z internetu a vlož ho sem
 Rezept bearbeiten|Edit recipe|Upraviť recept
-Rezept erkannt|Recipe recognized|Recept rozpoznaný
-Rezept erkennen|Recognize recipe|Rozpoznať recept
+Rezept erkannt|Recipe recognised|Recept rozpoznaný
+Rezept erkennen|Recognise recipe|Rozpoznať recept
 Rezept gespeichert|Recipe saved|Recept uložený
 Rezept löschen|Delete recipe|Vymazať recept
 Rezept speichern|Save recipe|Uložiť recept
@@ -5391,7 +5391,7 @@ Sichert in Downloads/MacroTrack|Backs up to Downloads/MacroTrack|Zálohuje do Do
 Sobald genug Daten da sind, berechnet die App deinen echten Kalorienbedarf und schlägt ein Tagesziel vor.|Once there's enough data, the app calculates your real calorie needs and suggests a daily goal.|Keď bude dosť dát, aplikácia vypočíta tvoju skutočnú potrebu kalórií a navrhne denný cieľ.
 Später|Later|Neskôr
 Speichern|Save|Uložiť
-Standard|Default|Štandard
+Standard|Default|Predvolené
 Statistik|Statistics|Štatistika
 Such Rezepte im Netz oder bring eigene mit. Die Zutaten werden mit der Lebensmittelliste der App verknüpft, daher stimmen die Nährwerte.|Search for recipes online or bring your own. The ingredients are matched to the app's food list, so the nutrition values are correct.|Hľadaj recepty na internete alebo prines vlastné. Ingrediencie sa prepoja so zoznamom potravín v aplikácii, takže výživové hodnoty sedia.
 Suchbegriff|Search term|Hľadaný výraz
@@ -5402,7 +5402,7 @@ Tag|Day|Deň
 Tage|Days|Dni
 Tagesziele|Daily goals|Denné ciele
 Timer|Timer|Časovač
-Timer zurücksetzen|Reset timer|Obnoviť časovač
+Timer zurücksetzen|Reset timer|Resetovať časovač
 Tippe ✓, um eine Zutat wegzulassen. Mit − und + oder per Eintippen änderst du die Menge.|Tap ✓ to leave out an ingredient. Change the amount with − and + or by typing.|Ťukni na ✓ a ingredienciu vynecháš. Množstvo zmeníš tlačidlami − a + alebo zadaním.
 Tippe auf Name oder Symbol für Details und eigenes Foto, auf ＋ zum Hinzufügen.|Tap the name or icon for details and your own photo, tap ＋ to add.|Ťukni na názov alebo symbol pre podrobnosti a vlastnú fotku, na ＋ pre pridanie.
 Tippe bei einem Tag auf ＋ und wähle ein Rezept.|Tap ＋ on a day and choose a recipe.|Ťukni pri dni na ＋ a vyber recept.
@@ -5424,7 +5424,7 @@ Vibration ist aus|Vibration is off|Vibrácia je vypnutá
 von|of|z
 weggelassen|left out|vynechané
 Wiederhergestellt|Restored|Obnovené
-Willst du die Daten später noch haben, erstelle vorher ein Backup.|If you want to keep the data, create a backup first.|Ak chceš dáta neskôr ešte mať, vytvor si najprv zálohu.
+Willst du die Daten später noch haben, erstelle vorher ein Backup.|If you want to keep the data, create a backup first.|Ak chceš dáta zachovať, vytvor si najprv zálohu.
 Woche|Week|Týždeň
 Monat|Month|Mesiac
 z.B. Hähnchen|e.g. chicken|napr. kuracie
@@ -5490,7 +5490,7 @@ Milch in einem kleinen Topf erwärmen, sie soll nicht kochen.|Warm the milk in a
 Haferflocken einrühren und unter Rühren quellen lassen.|Stir in the oats and let them swell, stirring.|Vmiešaj ovsené vločky a za stáleho miešania ich nechaj napučať.
 Banane in Scheiben schneiden.|Slice the banana.|Nakrájaj banán na plátky.
 Haferbrei in eine Schüssel geben und mit der Banane belegen.|Put the porridge in a bowl and top with the banana.|Kašu daj do misky a ozdob banánom.
-Reis nach Packungsangabe in Salzwasser kochen.|Cook the rice in salted water according to the package instructions.|Uvar ryžu v osolenej vode podľa návodu na obale.
+Reis nach Packungsangabe in Salzwasser kochen.|Cook the rice in salted water according to the packet instructions.|Uvar ryžu v osolenej vode podľa návodu na obale.
 Hähnchenbrust in mundgerechte Stücke schneiden und mit Salz und Pfeffer würzen.|Cut the chicken breast into bite-sized pieces and season with salt and pepper.|Kuracie prsia nakrájaj na sústa a ochuť soľou a korením.
 Hähnchen in einer Pfanne mit etwas Öl rundherum goldbraun braten.|Fry the chicken in a pan with a little oil until golden brown all over.|Kuracie mäso opeč na panvici s troškou oleja dozlatista zo všetkých strán.
 Brokkoli in Röschen teilen und in Salzwasser bissfest garen.|Break the broccoli into florets and cook in salted water until al dente.|Brokolicu rozdeľ na ružičky a uvar v osolenej vode do polomäkka.
@@ -5502,12 +5502,12 @@ Brokkoli in Salzwasser bissfest garen.|Cook the broccoli in salted water until a
 Alles anrichten.|Plate everything.|Všetko naaranžuj.
 Eier, Haferflocken und Skyr in einer Schüssel zu einem glatten Teig verrühren.|Mix the eggs, oats and skyr in a bowl into a smooth batter.|Vajcia, ovsené vločky a skyr vymiešaj v miske na hladké cesto.
 Teig quellen lassen.|Let the batter rest.|Nechaj cesto odpočinúť.
-Pfanne leicht einfetten und den Teig portionsweise von jeder Seite goldbraun backen.|Lightly grease a pan and cook the batter in portions until golden brown on each side.|Panvicu ľahko vymasti a cesto po častiach opeč z oboch strán dozlatista.
+Pfanne leicht einfetten und den Teig portionsweise von jeder Seite goldbraun backen.|Lightly grease a pan and cook the batter in batches until golden brown on each side.|Panvicu ľahko vymasti a cesto po častiach opeč z oboch strán dozlatista.
 Magerquark in eine Schüssel geben und glatt rühren.|Put the low-fat quark in a bowl and stir until smooth.|Nízkotučný tvaroh daj do misky a vymiešaj dohladka.
 Erdbeeren waschen, putzen und in Stücke schneiden.|Wash and hull the strawberries and cut them into pieces.|Jahody umy, očisti a nakrájaj na kúsky.
 Beeren auf den Quark geben und mit Honig beträufeln.|Put the berries on the quark and drizzle with honey.|Bobule daj na tvaroh a pokvapkaj medom.
 Kopfsalat waschen, trocken schleudern und in mundgerechte Stücke zupfen.|Wash the lettuce, spin it dry and tear it into bite-sized pieces.|Hlávkový šalát umy, osuš v odstredivke a natrhaj na sústa.
-Avocado halbieren, entkernen und in Scheiben schneiden.|Halve the avocado, remove the pit and slice.|Avokádo rozpoľ, vyber kôstku a nakrájaj na plátky.
+Avocado halbieren, entkernen und in Scheiben schneiden.|Halve the avocado, remove the stone and slice.|Avokádo rozpoľ, vyber kôstku a nakrájaj na plátky.
 Thunfisch abtropfen lassen und mit Salat und Avocado mischen.|Drain the tuna and mix it with the salad and avocado.|Tuniaka sceď a zmiešaj so šalátom a avokádom.
 Mit Olivenöl, Salz und Pfeffer abschmecken.|Season with olive oil, salt and pepper.|Dochuť olivovým olejom, soľou a korením.
 Kartoffeln waschen und in Salzwasser garen.|Wash the potatoes and cook them in salted water.|Zemiaky umy a uvar v osolenej vode.
@@ -5515,13 +5515,13 @@ Steak aus dem Kühlschrank nehmen, trocken tupfen und salzen.|Take the steak out
 Pfanne stark erhitzen und das Steak von jeder Seite scharf anbraten.|Heat a pan until very hot and sear the steak on each side.|Panvicu poriadne rozohrej a steak z oboch strán prudko opeč.
 Steak vor dem Anschneiden ruhen lassen.|Let the steak rest before slicing.|Steak pred krájaním nechaj odpočinúť.
 Grüne Bohnen in Salzwasser bissfest garen.|Cook the green beans in salted water until al dente.|Zelenú fazuľku uvar v osolenej vode do polomäkka.
-Reis nach Packungsangabe kochen.|Cook the rice according to the package instructions.|Ryžu uvar podľa návodu na obale.
+Reis nach Packungsangabe kochen.|Cook the rice according to the packet instructions.|Ryžu uvar podľa návodu na obale.
 Kokosöl in einem Topf erhitzen und Currypulver kurz anrösten.|Heat the coconut oil in a pot and briefly toast the curry powder.|V hrnci rozohrej kokosový olej a krátko opraž kari korenie.
 Linsen dazugeben, mit etwas Wasser ablöschen und köcheln lassen.|Add the lentils, deglaze with a little water and simmer.|Pridaj šošovicu, zalej troškou vody a nechaj podusiť.
 Mit Salz und Pfeffer abschmecken und mit dem Reis servieren.|Season with salt and pepper and serve with the rice.|Dochuť soľou a korením a podávaj s ryžou.
 Apfel waschen, entkernen und in Spalten schneiden.|Wash the apple, core it and cut into wedges.|Jablko umy, vykrájaj jadrovník a nakrájaj na mesiačiky.
 Erdnussbutter zum Dippen dazu reichen.|Serve peanut butter on the side for dipping.|Arašidové maslo podávaj na namáčanie.
-Joghurt in eine Schale geben.|Put the yogurt in a bowl.|Jogurt daj do misky.
+Joghurt in eine Schale geben.|Put the yoghurt in a bowl.|Jogurt daj do misky.
 Walnüsse grob hacken und darüberstreuen.|Coarsely chop the walnuts and sprinkle them on top.|Vlašské orechy nahrubo nasekaj a posyp ich navrch.
 Mit Honig beträufeln.|Drizzle with honey.|Pokvapkaj medom.
 Aufnahme fehlgeschlagen|Capture failed|Snímanie zlyhalo
@@ -5549,7 +5549,7 @@ Die Liste ist voll|The list is full|Zoznam je plný
 Die Liste ist voll, nicht alles passte hinein|The list is full, not everything fit|Zoznam je plný, nezmestilo sa všetko
 Die Zwischenablage ist leer|The clipboard is empty|Schránka je prázdna
 Die nächste Woche ist nicht leer|Next week is not empty|Budúci týždeň nie je prázdny
-Diese Datei ist kein lesbares Bild|This file is not a readable image|Tento súbor nie je čitateľný obrázok
+Diese Datei ist kein lesbares Bild|This file is not a readable image|Tento súbor nie je platný obrázok
 Dieses Rezept hat noch keine Schritte|This recipe has no steps yet|Tento recept ešte nemá kroky
 Du hast noch keine Rezepte|You don't have any recipes yet|Zatiaľ nemáš žiadne recepty
 Du hast noch keine Rezepte. Lege unter „Rezepte“ eins an.|You don't have any recipes yet. Create one under “Recipes”.|Zatiaľ nemáš žiadne recepty. Vytvor jeden v časti „Recepty“.
@@ -5561,10 +5561,10 @@ Foto nicht gespeichert (Speicher voll?)|Photo not saved (storage full?)|Fotka ne
 Fotos aus dem Backup passen nicht in den Speicher|Photos from the backup don't fit in storage|Fotky zo zálohy sa nezmestia do úložiska
 {n} Mahlzeiten-Fotos aus dem Backup passen nicht in den Speicher|{1} meal photos from the backup don't fit in storage|Fotky jedál zo zálohy sa nezmestia do úložiska: {1}
 Mahlzeiten-Fotos aus dem Backup passen nicht in den Speicher|Meal photos from the backup don't fit in storage|Fotky jedál zo zálohy sa nezmestia do úložiska
-Für diese Woche ist nichts offen geplant|Nothing open is planned for this week|Na tento týždeň nie je naplánované nič otvorené
+Für diese Woche ist nichts offen geplant|Nothing open is planned for this week|Na tento týždeň nezostáva nič naplánované
 In dieser Woche ist nichts geplant|Nothing is planned this week|Tento týždeň nie je nič naplánované
 Gespeichert|Saved|Uložené
-Gewicht gespeichert für {*}|Weight saved for {1}|Váha uložená pre {1}
+Gewicht gespeichert für {*}|Weight saved for {1}|Váha uložená: {1}
 Höchstens {n} eigene Fotos – entferne zuerst eines|At most {1} own photos – remove one first|Najviac {1} vlastných fotiek – najprv jednu odstráň
 Höchstens {n} Schritte|At most {1} steps|Najviac {1} krokov
 In dieser Datei wurden keine Rezepte gefunden|No recipes were found in this file|V tomto súbore sa nenašli žiadne recepty
@@ -5581,7 +5581,7 @@ Kopieren nicht möglich|Copying not possible|Kopírovanie nie je možné
 Nichts zu kopieren|Nothing to copy|Nič na kopírovanie
 Mahlzeit gespeichert|Meal saved|Jedlo uložené
 Mindestens eine Zutat muss bleiben|At least one ingredient must remain|Musí zostať aspoň jedna ingrediencia
-Nächster Vorschlag in {n} Tagen|Next suggestion in {1} days|Ďalší návrh o {1} {1:deň:dni:dní}
+Nächster Vorschlag in {n} Tagen|Next suggestion in {1} {1:day:days}|Ďalší návrh o {1} {1:deň:dni:dní}
 Produkt nicht gefunden|Product not found|Produkt sa nenašiel
 Produkt wird gesucht|Searching for product|Hľadám produkt
 Produktsuche fehlgeschlagen|Product search failed|Vyhľadávanie produktu zlyhalo
@@ -5634,22 +5634,22 @@ Mit einem Gewichtswert rechnet die App schon jetzt einen Bedarf nach Formel.|Wit
 Heute erst {n} von {n} kcal eingetragen – fehlt noch etwas?|Only {1} of {2} kcal logged today – is something missing?|Dnes zapísané len {1} z {2} kcal – niečo chýba?
 Alles erledigt|All done|Všetko hotové
 bei {n} ist die Menge geschätzt|for {1} the amount is estimated|pri {1} je množstvo odhadnuté
-Keine Zutat erkannt|No ingredient recognized|Nerozpoznaná žiadna ingrediencia
-{n} Zutat erkannt|{1} ingredient recognized|Rozpoznaná ingrediencia: {1}
+Keine Zutat erkannt|No ingredient recognised|Nerozpoznaná žiadna ingrediencia
+{n} Zutat erkannt|{1} ingredient recognised|Rozpoznaná ingrediencia: {1}
 Keine Rezepte gefunden.|No recipes found.|Nenašli sa žiadne recepty.
 {n} Zutat auf der Einkaufsliste|{1} ingredient on the shopping list|Ingrediencia v nákupnom zozname: {1}
-{n} Zutat für {n} Essen auf der Liste|{1} ingredient for {2} meals on the list|Zoznam obsahuje {1} ingredienciu pre {2} jedál
+{n} Zutat für {n} Essen auf der Liste|{1} ingredient for {2} {2:meal:meals} on the list|Zoznam obsahuje {1} ingredienciu pre {2} {2:jedlo:jedlá:jedál}
 Fertig gewogen|Finished weight|Hotová hmotnosť
 Summe|Total|Súčet
 Zur Suche|To search|Na vyhľadávanie
 Keines unserer Lebensmittel wurde im Text gefunden. Nutze die Suche für eine gezielte Auswahl oder versuch eine andere Formulierung (z. B. genau den Lebensmittelnamen). Fertige Gerichte wie Pizza oder Burger findest du in der Suche.|None of our foods was found in the text. Use the search for a targeted choice or try a different wording (e.g. the exact food name). Ready-made dishes like pizza or burgers can be found in the search.|V texte sa nenašla žiadna z našich potravín. Použi vyhľadávanie na cielený výber alebo skús inú formuláciu (napr. presný názov potraviny). Hotové jedlá ako pizza alebo burger nájdeš vo vyhľadávaní.
 Menge nicht im Text gefunden – geschätzt|Amount not found in the text – estimated|Množstvo sa v texte nenašlo – odhad
 Bei Zeilen mit gelbem Hinweis ist die Menge geschätzt – bitte prüfen|For rows with a yellow note the amount is estimated – please check|Pri riadkoch so žltou poznámkou je množstvo odhadnuté – skontroluj ho
-Mengen erkannt – bitte prüfen und ggf. anpassen|Amounts recognized – please check and adjust if needed|Množstvá rozpoznané – skontroluj ich a prípadne uprav
-Erkannte Lebensmittel|Recognized foods|Rozpoznané potraviny
+Mengen erkannt – bitte prüfen und ggf. anpassen|Amounts recognised – please check and adjust if needed|Množstvá rozpoznané – skontroluj ich a prípadne uprav
+Erkannte Lebensmittel|Recognised foods|Rozpoznané potraviny
 In dem Text wurden weder Zutaten noch Schritte gefunden. Prüfe, ob „Zutaten“ und „Zubereitung“ mitkopiert wurden, oder erstelle das Rezept von Hand.|Neither ingredients nor steps were found in the text. Check whether “Ingredients” and “Preparation” were copied too, or create the recipe by hand.|V texte sa nenašli ani ingrediencie, ani kroky. Skontroluj, či sa skopírovali aj „Ingrediencie“ a „Príprava“, alebo vytvor recept ručne.
-Nichts erkannt|Nothing recognized|Nič sa nerozpoznalo
-Werte pro 100 g — bei Flüssigkeiten (z. B. Saft, Milch) entspricht das auch 100 ml. Beim späteren Hinzufügen kannst du dann zwischen Gramm, Esslöffel, Teelöffel, Tasse und Milliliter wählen. Ein passendes Symbol wird automatisch gewählt.|Values per 100 g — for liquids (e.g. juice, milk) this also equals 100 ml. When adding later you can then choose between grams, tablespoon, teaspoon, cup and milliliter. A matching icon is chosen automatically.|Hodnoty na 100 g — pri tekutinách (napr. džús, mlieko) to zodpovedá aj 100 ml. Pri neskoršom pridávaní potom môžeš vybrať medzi gramami, polievkovou lyžicou, čajovou lyžičkou, šálkou a mililitrami. Vhodný symbol sa vyberie automaticky.
+Nichts erkannt|Nothing recognised|Nič sa nerozpoznalo
+Werte pro 100 g — bei Flüssigkeiten (z. B. Saft, Milch) entspricht das auch 100 ml. Beim späteren Hinzufügen kannst du dann zwischen Gramm, Esslöffel, Teelöffel, Tasse und Milliliter wählen. Ein passendes Symbol wird automatisch gewählt.|Values per 100 g — for liquids (e.g. juice, milk) this also equals 100 ml. When adding later you can then choose between grams, tablespoon, teaspoon, cup and millilitre. A matching icon is chosen automatically.|Hodnoty na 100 g — pri tekutinách (napr. džús, mlieko) to zodpovedá aj 100 ml. Pri neskoršom pridávaní potom môžeš vybrať medzi gramami, polievkovou lyžicou, čajovou lyžičkou, šálkou a mililitrami. Vhodný symbol sa vyberie automaticky.
 {n} weitere – Suchbegriff genauer eingeben.|{1} more – enter a more specific search term.|Ďalších {1} – zadaj presnejší hľadaný výraz.
 +{n} Treffer von Open Food Facts|+{1} results from Open Food Facts|+{1} nájdených v Open Food Facts
 Keine weiteren Treffer bei Open Food Facts|No more results on Open Food Facts|Žiadne ďalšie nájdené položky v Open Food Facts
@@ -5663,7 +5663,7 @@ Eigenes Lebensmittel|Custom food|Vlastná potravina
 Foto entfernen|Remove photo|Odstrániť fotku
 Ja, Foto entfernen|Yes, remove photo|Áno, odstrániť fotku
 Das Foto dieser Mahlzeit|The photo of this meal|Fotka tohto jedla
-Das eigene Foto von|Your own photo of|Vlastná fotka pre
+Das eigene Foto von|Your own photo of|Vlastná fotka k položke:
 wird gelöscht. Danach erscheint wieder das Symbol.|will be deleted. The icon will appear again afterwards.|bude vymazaná. Potom sa opäť zobrazí symbol.
 Dein Foto|Your photo|Tvoja fotka
 Produktbild (auf dem Gerät gespeichert)|Product image (stored on the device)|Obrázok produktu (uložený v zariadení)
@@ -5681,7 +5681,7 @@ Scheiben|Slices|Plátky
 Tasse|Cup|Šálka
 Esslöffel|Tablespoon|Polievková lyžica
 Teelöffel|Teaspoon|Čajová lyžička
-Milliliter|Milliliter|Mililiter
+Milliliter|Millilitre|Mililiter
 Importiertes Rezept|Imported recipe|Importovaný recept
 schon vorhanden|already exists|už existuje
 Rezepte gesichert|Recipes backed up|Recepty zálohované
@@ -5705,13 +5705,13 @@ Reis|Rice|Ryža
 const I18N_FOOD=/*I18N_FOOD_BEGIN*/`Hähnchenbrust|Chicken breast|Kuracie prsia
 Hähnchenschenkel|Chicken thigh|Kuracie stehno
 Putenbrust|Turkey breast|Morčacie prsia
-Rinderhack mager|Lean ground beef|Chudé mleté hovädzie
-Rinderhack normal|Ground beef|Mleté hovädzie
+Rinderhack mager|Lean minced beef|Chudé mleté hovädzie
+Rinderhack normal|Minced beef|Mleté hovädzie
 Rindersteak|Beef steak|Hovädzí steak
 Schweinefilet|Pork tenderloin|Bravčová panenka
 Lachs|Salmon|Losos
 Thunfisch (Dose, Wasser)|Tuna (canned, in water)|Tuniak (konzerva, vo vode)
-Garnelen|Shrimp|Krevety
+Garnelen|Prawns|Krevety
 Kabeljau|Cod|Treska
 Ei|Egg|Vajce
 Eiklar|Egg white|Vaječný bielok
@@ -5719,8 +5719,8 @@ Tofu|Tofu|Tofu
 Tempeh|Tempeh|Tempeh
 Skyr|Skyr|Skyr
 Magerquark|Low-fat quark|Nízkotučný tvaroh
-Naturjoghurt|Plain yogurt|Biely jogurt
-Griechischer Joghurt|Greek yogurt|Grécky jogurt
+Naturjoghurt|Plain yoghurt|Biely jogurt
+Griechischer Joghurt|Greek yoghurt|Grécky jogurt
 Milch 1,5%|Milk 1.5%|Mlieko 1,5 %
 Milch 3,5%|Milk 3.5%|Mlieko 3,5 %
 Gouda|Gouda|Gouda
@@ -5746,18 +5746,18 @@ Müsli|Muesli|Müsli
 Brokkoli|Broccoli|Brokolica
 Spinat|Spinach|Špenát
 Karotten|Carrots|Mrkva
-Paprika rot|Red bell pepper|Červená paprika
+Paprika rot|Red pepper|Červená paprika
 Tomate|Tomato|Paradajka
 Gurke|Cucumber|Uhorka
 Zwiebel|Onion|Cibuľa
-Zucchini|Zucchini|Cuketa
+Zucchini|Courgette|Cuketa
 Blumenkohl|Cauliflower|Karfiol
 Champignons|Mushrooms|Šampiňóny
 Kopfsalat|Lettuce|Hlávkový šalát
 Mais (Dose)|Sweet corn (canned)|Kukurica (konzerva)
 Grüne Bohnen|Green beans|Zelená fazuľka
 Rosenkohl|Brussels sprouts|Ružičkový kel
-Aubergine|Eggplant|Baklažán
+Aubergine|Aubergine|Baklažán
 Banane|Banana|Banán
 Apfel|Apple|Jablko
 Orange|Orange|Pomaranč
@@ -5789,7 +5789,7 @@ Kokosöl|Coconut oil|Kokosový olej
 Honig|Honey|Med
 Dunkle Schokolade 70%|Dark chocolate 70%|Horká čokoláda 70 %
 Vollkornkekse|Whole-grain biscuits|Celozrnné sušienky
-Apfelmus ungesüßt|Unsweetened applesauce|Nesladené jablkové pyré
+Apfelmus ungesüßt|Unsweetened apple purée|Nesladené jablkové pyré
 Orangensaft|Orange juice|Pomarančový džús
 Cola|Cola|Cola
 Kokosmilch|Coconut milk|Kokosové mlieko
@@ -5800,13 +5800,13 @@ Hähnchenbrust Aufschnitt|Chicken breast cold cuts|Kuracie prsia plátky
 Hähnchenflügel|Chicken wings|Kuracie krídelká
 Hähnchenleber|Chicken liver|Kuracia pečeň
 Putenschnitzel|Turkey cutlet|Morčací rezeň
-Putenhack|Ground turkey|Mleté morčacie
+Putenhack|Minced turkey|Mleté morčacie
 Putenbrust Aufschnitt|Turkey breast cold cuts|Morčacie prsia plátky
 Entenbrust|Duck breast|Kačacie prsia
 Gans|Goose|Hus
 Kaninchen|Rabbit|Králik
 Rinderfilet|Beef tenderloin|Hovädzia sviečkovica
-Rinderhüftsteak|Beef sirloin steak|Hovädzí rumpsteak
+Rinderhüftsteak|Rump steak|Hovädzí rumpsteak
 Rinderbraten|Pot roast beef|Hovädzia pečienka
 Rindergulasch|Beef goulash|Hovädzí guláš
 Rinderleber|Beef liver|Hovädzia pečeň
@@ -5814,8 +5814,8 @@ Rinderzunge|Beef tongue|Hovädzí jazyk
 Rinderwurst|Beef sausage|Hovädzia klobása
 Roastbeef|Roast beef|Roastbeef
 Tatar|Steak tartare|Tatársky biftek
-Schweinehack|Ground pork|Mleté bravčové
-Schweinehack gemischt|Mixed ground meat|Zmiešané mleté mäso
+Schweinehack|Minced pork|Mleté bravčové
+Schweinehack gemischt|Mixed minced meat|Zmiešané mleté mäso
 Schweineschnitzel|Pork schnitzel|Bravčový rezeň
 Schweinebauch|Pork belly|Bravčový bok
 Schweinenacken|Pork neck|Bravčová krkovička
@@ -5826,7 +5826,7 @@ Kassler|Smoked pork loin|Údená krkovička
 Bacon|Bacon|Slanina
 Speck gebraten|Fried bacon|Vyprážaná slanina
 Schinken gekocht|Cooked ham|Varená šunka
-Schinken roher (Serrano)|Cured ham (Serrano)|Surová šunka (Serrano)
+Schinken roher (Serrano)|Cured ham (Serrano)|Sušená šunka (Serrano)
 Lachsschinken|Cured pork loin|Lososová šunka
 Salami|Salami|Saláma
 Mortadella|Mortadella|Mortadela
@@ -5849,7 +5849,7 @@ Sardinen in Öl|Sardines in oil|Sardinky v oleji
 Thunfisch (Dose, Öl)|Tuna (canned, in oil)|Tuniak (konzerva, v oleji)
 Thunfisch Steak|Tuna steak|Tuniakový steak
 Scholle|Plaice|Platesa
-Seelachs|Pollock|Treska merlang
+Seelachs|Pollock|Treska tmavá
 Pangasius|Pangasius|Pangasius
 Rotbarsch|Redfish|Morský ostriež
 Zander|Pikeperch|Zubáč
@@ -5885,11 +5885,11 @@ Schmand|Schmand (sour cream)|Šmand (kyslá smotana)
 Crème fraîche|Crème fraîche|Crème fraîche
 Kaffeesahne|Coffee cream|Smotana do kávy
 Schlagsahne gesüßt|Sweetened whipped cream|Sladká šľahačka
-Joghurt 1,5%|Yogurt 1.5%|Jogurt 1,5 %
-Joghurt 3,5%|Yogurt 3.5%|Jogurt 3,5 %
-Fruchtjoghurt|Fruit yogurt|Ovocný jogurt
-Joghurt fettarm 0,1%|Low-fat yogurt 0.1%|Nízkotučný jogurt 0,1 %
-Proteinjoghurt|Protein yogurt|Proteínový jogurt
+Joghurt 1,5%|Yoghurt 1.5%|Jogurt 1,5 %
+Joghurt 3,5%|Yoghurt 3.5%|Jogurt 3,5 %
+Fruchtjoghurt|Fruit yoghurt|Ovocný jogurt
+Joghurt fettarm 0,1%|Low-fat yoghurt 0.1%|Nízkotučný jogurt 0,1 %
+Proteinjoghurt|Protein yoghurt|Proteínový jogurt
 Proteinpudding|Protein pudding|Proteínový puding
 Pudding Vanille|Vanilla pudding|Vanilkový puding
 Milchreis|Rice pudding|Mliečna ryža
@@ -5938,7 +5938,7 @@ Reiswaffeln|Rice cakes|Ryžové chlebíčky
 Brezel|Pretzel|Praclík
 Croissant|Croissant|Croissant
 Laugenbrezel|Lye pretzel|Slaný praclík
-Fladenbrot|Flatbread|Placka
+Fladenbrot|Flatbread|Plochý chlieb
 Wraps Tortilla|Tortilla wraps|Tortilla wrapy
 Naan|Naan|Naan
 Pita|Pita|Pita
@@ -5954,7 +5954,7 @@ Spätzle gekocht|Cooked spätzle|Varené špecle
 Gnocchi|Gnocchi|Gnocchi
 Maultaschen|Maultaschen (stuffed pasta)|Maultaschen (plnené cestoviny)
 Pierogi|Pierogi|Pirohy
-Dampfnudel|Steamed yeast dumpling|Parený kysnutý knedlík
+Dampfnudel|Steamed yeast dumpling|Parená kysnutá knedľa
 Nudeln roh|Raw pasta|Surové cestoviny
 Vollkornnudeln roh|Raw whole-grain pasta|Surové celozrnné cestoviny
 Spaghetti gekocht|Cooked spaghetti|Varené špagety
@@ -5978,12 +5978,12 @@ Porridge fertig|Ready-made porridge|Hotová ovsená kaša
 Dinkelflocken|Spelt flakes|Špaldové vločky
 Weizenmehl|Wheat flour|Pšeničná múka
 Vollkornmehl|Whole-grain flour|Celozrnná múka
-Maisstärke|Cornstarch|Kukuričný škrob
+Maisstärke|Cornflour|Kukuričný škrob
 Paniermehl|Breadcrumbs|Strúhanka
 Pizzateig|Pizza dough|Cesto na pizzu
 Blätterteig|Puff pastry|Lístkové cesto
 Kartoffeln roh|Raw potatoes|Surové zemiaky
-Pommes frites|French fries|Hranolky
+Pommes frites|Chips|Hranolky
 Bratkartoffeln|Fried potatoes|Opekané zemiaky
 Kartoffelpüree|Mashed potatoes|Zemiaková kaša
 Kartoffelpuffer|Potato pancakes|Zemiakové placky
@@ -6010,11 +6010,11 @@ Chinakohl|Chinese cabbage|Pekinská kapusta
 Spargel grün|Green asparagus|Zelená špargľa
 Spargel weiß|White asparagus|Biela špargľa
 Artischocke|Artichoke|Artičoka
-Paprika gelb|Yellow bell pepper|Žltá paprika
-Paprika grün|Green bell pepper|Zelená paprika
+Paprika gelb|Yellow pepper|Žltá paprika
+Paprika grün|Green pepper|Zelená paprika
 Spitzpaprika|Pointed pepper|Špicatá paprika
-Peperoni|Pepperoni peppers|Feferóny
-Chili|Chili|Čili
+Peperoni|Pepperoncini|Feferóny
+Chili|Chilli|Čili
 Cherrytomaten|Cherry tomatoes|Cherry paradajky
 Tomaten getrocknet|Sun-dried tomatoes|Sušené paradajky
 Tomatenmark|Tomato paste|Paradajkový pretlak
@@ -6022,7 +6022,7 @@ Passierte Tomaten|Passata|Pasírované paradajky
 Dosentomaten|Canned tomatoes|Konzervované paradajky
 Salatgurke|Salad cucumber|Šalátová uhorka
 Eisbergsalat|Iceberg lettuce|Ľadový šalát
-Rucola|Arugula|Rukola
+Rucola|Rocket|Rukola
 Feldsalat|Lamb's lettuce|Poľný šalát
 Romanasalat|Romaine lettuce|Rímsky šalát
 Mangold|Swiss chard|Mangold
@@ -6043,7 +6043,7 @@ Champignons braun|Brown mushrooms|Hnedé šampiňóny
 Pfifferlinge|Chanterelles|Kuriatka
 Austernpilze|Oyster mushrooms|Hliva ustricová
 Shiitake|Shiitake|Šitake
-Zucchini gebraten|Fried zucchini|Opekaná cuketa
+Zucchini gebraten|Fried courgette|Opekaná cuketa
 Brühe|Broth|Vývar
 Salat gemischt|Mixed salad|Miešaný šalát
 Aprikosen|Apricots|Marhule
@@ -6077,7 +6077,7 @@ Litschi|Lychee|Liči
 Passionsfrucht|Passion fruit|Marakuja
 Kaki|Persimmon|Kaki
 Rhabarber|Rhubarb|Rebarbora
-Kokosraspeln|Desiccated coconut|Kokosová múčka
+Kokosraspeln|Desiccated coconut|Strúhaný kokos
 Kokosnuss frisch|Fresh coconut|Čerstvý kokos
 Oliven grün|Green olives|Zelené olivy
 Oliven schwarz|Black olives|Čierne olivy
@@ -6093,7 +6093,7 @@ Sesam|Sesame|Sezam
 Mohn|Poppy seeds|Mak
 Hanfsamen|Hemp seeds|Konopné semienka
 Nussmix|Nut mix|Orechová zmes
-Studentenfutter|Trail mix|Študentský mix
+Studentenfutter|Trail mix|Študentská zmes
 Mandelmus|Almond butter|Mandľové maslo
 Tahini|Tahini|Tahini
 Nutella|Nutella|Nutella
@@ -6103,7 +6103,7 @@ Konfitüre|Jam|Džem
 Ahornsirup|Maple syrup|Javorový sirup
 Agavendicksaft|Agave syrup|Agávový sirup
 Zucker|Sugar|Cukor
-Puderzucker|Powdered sugar|Práškový cukor
+Puderzucker|Icing sugar|Práškový cukor
 Süßstoff|Sweetener|Sladidlo
 Vanillezucker|Vanilla sugar|Vanilkový cukor
 Brauner Zucker|Brown sugar|Hnedý cukor
@@ -6122,14 +6122,14 @@ Pesto|Pesto|Pesto
 Bolognese Sauce|Bolognese sauce|Boloňská omáčka
 Sahnesauce|Cream sauce|Smotanová omáčka
 Currysauce|Curry sauce|Kari omáčka
-Salatdressing Joghurt|Yogurt salad dressing|Jogurtový šalátový dresing
+Salatdressing Joghurt|Yoghurt salad dressing|Jogurtový šalátový dresing
 Essig-Öl Dressing|Vinaigrette|Vinaigrette
 Balsamico|Balsamic vinegar|Balzamikový ocot
 Essig|Vinegar|Ocot
-Sweet Chili Sauce|Sweet chili sauce|Sladká čili omáčka
+Sweet Chili Sauce|Sweet chilli sauce|Sladká čili omáčka
 Sambal Oelek|Sambal oelek|Sambal oelek
 Sriracha|Sriracha|Sriracha
-Worcestersauce|Worcestershire sauce|Worcestrová omáčka
+Worcestersauce|Worcestershire sauce|Worcesterská omáčka
 Fischsauce|Fish sauce|Rybacia omáčka
 Miso Paste|Miso paste|Miso pasta
 Gemüsebrühe Pulver|Vegetable broth powder|Zeleninový vývar v prášku
@@ -6141,7 +6141,7 @@ Zimt|Cinnamon|Škorica
 Kakaopulver|Cocoa powder|Kakaový prášok
 Backpulver|Baking powder|Prášok do pečiva
 Hefe frisch|Fresh yeast|Čerstvé droždie
-Gelatine|Gelatin|Želatína
+Gelatine|Gelatine|Želatína
 Vollmilchschokolade|Milk chocolate|Mliečna čokoláda
 Weiße Schokolade|White chocolate|Biela čokoláda
 Zartbitterschokolade|Dark chocolate|Horká čokoláda
@@ -6151,14 +6151,14 @@ Müsliriegel|Muesli bar|Müsli tyčinka
 Proteinriegel|Protein bar|Proteínová tyčinka
 Energieriegel|Energy bar|Energetická tyčinka
 Gummibärchen|Gummy bears|Gumené medvedíky
-Lakritz|Licorice|Lakrica
-Bonbons|Candies|Cukríky
+Lakritz|Liquorice|Lakrica
+Bonbons|Sweets|Cukríky
 Marshmallows|Marshmallows|Marshmallows
-Kekse Butter|Butter cookies|Maslové sušienky
+Kekse Butter|Butter biscuits|Maslové sušienky
 Butterkeks|Butter biscuit|Maslový keks
-Schokokekse|Chocolate cookies|Čokoládové sušienky
+Schokokekse|Chocolate biscuits|Čokoládové sušienky
 Oreo|Oreo|Oreo
-Lebkuchen|Gingerbread|Medovník
+Lebkuchen|Gingerbread|Perník
 Spekulatius|Speculoos|Špekulácius
 Muffin|Muffin|Muffin
 Brownie|Brownie|Brownie
@@ -6168,22 +6168,22 @@ Apfelkuchen|Apple cake|Jablkový koláč
 Käsekuchen|Cheesecake|Tvarohový koláč
 Schwarzwälder Kirschtorte|Black Forest cake|Schwarzwaldská torta
 Sahnetorte|Cream cake|Smotanová torta
-Streuselkuchen|Crumb cake|Posýpkový koláč
+Streuselkuchen|Crumb cake|Koláč s posýpkou
 Rührkuchen|Pound cake|Piškótový koláč
 Eiscreme Vanille|Vanilla ice cream|Vanilková zmrzlina
 Eiscreme Schoko|Chocolate ice cream|Čokoládová zmrzlina
 Fruchteis Sorbet|Fruit sorbet|Ovocný sorbet
-Wassereis|Ice pop|Ľadová tyčinka
+Wassereis|Ice lolly|Ľadová tyčinka
 Popcorn|Popcorn|Popcorn
-Chips|Chips|Chipsy
-Erdnussflips|Peanut puffs|Arašidové křupky
+Chips|Crisps|Chipsy
+Erdnussflips|Peanut puffs|Arašidové chrumky
 Salzstangen|Pretzel sticks|Slané tyčinky
 Cracker|Crackers|Krekry
 Tortilla Chips|Tortilla chips|Tortilla chipsy
 Nachos|Nachos|Nachos
 Dönerfleisch|Doner meat|Dönerové mäso
-Pellkartoffeln|Jacket potatoes|Zemiaky v šupke
-Eierkuchen|Egg pancakes|Vaječné placky
+Pellkartoffeln|Potatoes boiled in their skins|Zemiaky v šupke
+Eierkuchen|Pancakes|Palacinky
 Kaiserschmarrn|Kaiserschmarrn|Kaiserschmarrn
 Apfelstrudel|Apple strudel|Jablkový závin
 Cola Zero|Cola Zero|Cola Zero
@@ -6224,13 +6224,13 @@ Proteinshake|Protein shake|Proteínový šejk
 Kreatin|Creatine|Kreatín
 Weight Gainer|Weight gainer|Gainer na naberanie hmotnosti
 Maltodextrin|Maltodextrin|Maltodextrín
-Haferdrink Barista|Oat drink barista|Ovsený nápoj barista
+Haferdrink Barista|Barista oat drink|Ovsený nápoj Barista
 Tzatziki|Tzatziki|Tzatziki
 Guacamole|Guacamole|Guacamole
 Hummus light|Hummus light|Hummus light
 Antipasti Gemüse|Antipasti vegetables|Antipasti zelenina
 Sauerkraut|Sauerkraut|Kyslá kapusta
-Gewürzgurken|Pickles|Nakladané uhorky
+Gewürzgurken|Pickled gherkins|Nakladané uhorky
 Cornichons|Cornichons|Kornišóny
 Kapern|Capers|Kapary
 Pesto rosso|Red pesto|Červené pesto
@@ -6250,13 +6250,13 @@ Fleisch|Meat|Mäso
 Gemüse gemischt|Mixed vegetables|Zmiešaná zelenina
 Obst gemischt|Mixed fruit|Zmiešané ovocie
 Nüsse gemischt|Mixed nuts|Zmiešané orechy
-Hähnchenkeule gebraten|Roast chicken drumstick|Pečené kuracie stehno
+Hähnchenkeule gebraten|Roast chicken leg|Pečené kuracie stehno
 Hähnchen Innenfilet|Chicken tenderloin|Kuracie vnútorné filé
-Hähnchenspieß|Chicken skewer|Kuracie špíz
+Hähnchenspieß|Chicken skewer|Kurací špíz
 Hähnchen Gyros|Chicken gyros|Kuracie gyros
 Hähnchen Geschnetzeltes|Sliced chicken strips|Krájané kuracie mäso
-Hähnchenbrust paniert|Breaded chicken breast|Obalované kuracie prsia
-Hähnchenhack|Ground chicken|Mleté kuracie
+Hähnchenbrust paniert|Breaded chicken breast|Obaľované kuracie prsia
+Hähnchenhack|Minced chicken|Mleté kuracie
 Hähnchen Döner Fleisch|Chicken doner meat|Kuracie dönerové mäso
 Putenbrust gebraten|Pan-fried turkey breast|Opekané morčacie prsia
 Putenkeule|Turkey drumstick|Morčacie stehno
@@ -6267,7 +6267,7 @@ Entenkeule|Duck leg|Kačacie stehno
 Ente gebraten|Roast duck|Pečená kačica
 Gänsebrust|Goose breast|Husacie prsia
 Schweinegeschnetzeltes|Sliced pork strips|Krájané bravčové mäso
-Schweinerücken|Pork loin|Bravčová karé
+Schweinerücken|Pork loin|Bravčové karé
 Schweinefilet gebraten|Pan-fried pork tenderloin|Opekaná bravčová panenka
 Schweineschnitzel gebraten|Fried pork schnitzel|Vyprážaný bravčový rezeň
 Eisbein gekocht|Boiled pork knuckle|Varené bravčové koleno
@@ -6275,7 +6275,7 @@ Schweinshaxe|Roast pork knuckle|Pečené bravčové koleno
 Spareribs|Spare ribs|Rebierka
 Pulled Pork|Pulled pork|Pulled pork
 Schweinebauch gebraten|Roast pork belly|Pečený bravčový bok
-Bratenaufschnitt|Roast meat cold cuts|Pečené mäso plátky
+Bratenaufschnitt|Roast meat cold cuts|Plátky pečeného mäsa
 Lyoner|Lyoner sausage|Lyoner
 Jagdwurst|Jagdwurst|Jagdwurst
 Bierschinken|Beer ham|Pivná šunka
@@ -6299,13 +6299,13 @@ Hackbällchen|Meatballs|Mäsové guľky
 Rinderroulade gegart|Cooked beef roulade|Varená hovädzia roláda
 Sauerbraten|Sauerbraten|Sauerbraten
 Tafelspitz gekocht|Boiled beef (Tafelspitz)|Varené hovädzie (Tafelspitz)
-Rinderhack gebraten|Fried ground beef|Opekané mleté hovädzie
+Rinderhack gebraten|Fried minced beef|Opekané mleté hovädzie
 Rindersteak gebraten|Fried beef steak|Opekaný hovädzí steak
 Entrecôte|Entrecôte|Entrecôte
 Rumpsteak|Rump steak|Rumpsteak
 Lammkeule|Leg of lamb|Jahňacie stehno
 Lammkotelett|Lamb chop|Jahňacia kotleta
-Lammhack|Ground lamb|Mleté jahňacie
+Lammhack|Minced lamb|Mleté jahňacie
 Lammfilet|Lamb fillet|Jahňacia sviečkovica
 Kalbsschnitzel|Veal cutlet|Teľací rezeň
 Kalbsleber|Calf's liver|Teľacia pečeň
@@ -6339,7 +6339,7 @@ Hummer|Lobster|Homár
 Languste|Spiny lobster|Langusta
 Jakobsmuscheln|Scallops|Hrebenatky
 Austern|Oysters|Ustrice
-Garnelen gebraten|Fried shrimp|Opekané krevety
+Garnelen gebraten|Fried prawns|Opekané krevety
 Backfisch|Battered fish|Ryba v cestíčku
 Fischfrikadelle|Fish patty|Rybia fašírka
 Lachs Sashimi|Salmon sashimi|Losos sashimi
@@ -6349,7 +6349,7 @@ Kräuterquark|Herb quark|Bylinkový tvaroh
 Fruchtquark|Fruit quark|Ovocný tvaroh
 Vanillequark|Vanilla quark|Vanilkový tvaroh
 Frischkäse Kräuter|Herb cream cheese|Bylinkový smotanový syr
-Frischkäse Doppelrahm|Double-cream cream cheese|Smotanový syr dvojitá smotana
+Frischkäse Doppelrahm|Double-cream cheese|Dvojitý smotanový syr
 Hirtenkäse|Shepherd's cheese|Pastiersky syr
 Mozzarella light|Mozzarella light|Mozzarella light
 Bergkäse|Mountain cheese|Horský syr
@@ -6363,15 +6363,15 @@ Labneh|Labneh|Labneh
 Mozzarella Sticks|Mozzarella sticks|Mozzarella tyčinky
 Ayran|Ayran|Ayran
 Lassi|Lassi|Lassi
-Trinkjoghurt|Drinking yogurt|Pitný jogurt
+Trinkjoghurt|Drinking yoghurt|Pitný jogurt
 Milchshake|Milkshake|Mliečny kokteil
 Kondensmilch|Condensed milk|Kondenzované mlieko
 Milchpulver|Milk powder|Sušené mlieko
-Sahnejoghurt|Cream yogurt|Smotanový jogurt
+Sahnejoghurt|Cream yoghurt|Smotanový jogurt
 Vanillesauce|Vanilla sauce|Vanilková omáčka
-Kokosjoghurt|Coconut yogurt|Kokosový jogurt
-Sojajoghurt|Soy yogurt|Sójový jogurt
-Haferjoghurt|Oat yogurt|Ovsený jogurt
+Kokosjoghurt|Coconut yoghurt|Kokosový jogurt
+Sojajoghurt|Soy yoghurt|Sójový jogurt
+Haferjoghurt|Oat yoghurt|Ovsený jogurt
 Pflanzliche Sahne|Plant-based cream|Rastlinná smotana
 Veganer Käse|Vegan cheese|Vegánsky syr
 Veganer Frischkäse|Vegan cream cheese|Vegánsky smotanový syr
@@ -6410,7 +6410,7 @@ Maistortilla|Corn tortilla|Kukuričná tortilla
 Reiscracker|Rice crackers|Ryžové krekry
 Maiswaffeln|Corn cakes|Kukuričné chlebíčky
 Dinkelwaffeln|Spelt cakes|Špaldové chlebíčky
-Haferkekse|Oat cookies|Ovsené sušienky
+Haferkekse|Oat biscuits|Ovsené sušienky
 Croutons|Croutons|Krutóny
 Penne gekocht|Cooked penne|Varené penne
 Fusilli gekocht|Cooked fusilli|Varené fusilli
@@ -6418,9 +6418,9 @@ Tagliatelle gekocht|Cooked tagliatelle|Varené tagliatelle
 Tortellini|Tortellini|Tortellini
 Ravioli|Ravioli|Ravioli
 Udon gekocht|Cooked udon|Varené udon
-Sobanudeln gekocht|Cooked soba noodles|Varené sobe rezance
-Mie Nudeln gekocht|Cooked mie noodles|Varené mie rezance
-Schupfnudeln|Schupfnudeln (potato noodles)|Halušky (zemiakové rezance)
+Sobanudeln gekocht|Cooked soba noodles|Varené rezance soba
+Mie Nudeln gekocht|Cooked mie noodles|Varené rezance mie
+Schupfnudeln|Schupfnudeln (potato noodles)|Šúľance
 Rösti|Rösti|Rösti
 Kartoffelecken|Potato wedges|Zemiakové kliny
 Ofenkartoffel|Baked potato|Pečený zemiak
@@ -6464,7 +6464,7 @@ Topinambur|Jerusalem artichoke|Topinambur
 Meerrettich frisch|Fresh horseradish|Čerstvý chren
 Butternut Kürbis|Butternut squash|Tekvica butternut
 Spaghettikürbis|Spaghetti squash|Špagetová tekvica
-Rote Bete Glas|Beetroot (jar)|Cvikla (pohár)
+Rote Bete Glas|Beetroot (jar)|Cvikla (v pohári)
 Maiskolben|Corn on the cob|Kukuričný klas
 Babymais|Baby corn|Mini kukurica
 Bambussprossen|Bamboo shoots|Bambusové výhonky
@@ -6488,8 +6488,8 @@ Baked Beans|Baked beans|Pečená fazuľa
 Granny Smith|Granny Smith apple|Jablko Granny Smith
 Mirabellen|Mirabelle plums|Mirabelky
 Cranberries|Cranberries|Brusnice
-Preiselbeeren Glas|Lingonberries (jar)|Brusnice (pohár)
-Holunderbeeren|Elderberries|Baza čierna
+Preiselbeeren Glas|Lingonberries (jar)|Brusnice (v pohári)
+Holunderbeeren|Elderberries|Bazové bobule
 Physalis|Physalis|Physalis
 Drachenfrucht|Dragon fruit|Dračie ovocie
 Karambole|Star fruit|Karambola
@@ -6506,7 +6506,7 @@ Pfirsich Dose|Peaches (canned)|Broskyne (konzerva)
 Ananas Dose|Pineapple (canned)|Ananás (konzerva)
 Mandarinen Dose|Mandarins (canned)|Mandarínky (konzerva)
 Obstsalat|Fruit salad|Ovocný šalát
-Apfelmus gesüßt|Sweetened applesauce|Sladené jablkové pyré
+Apfelmus gesüßt|Sweetened apple purée|Sladené jablkové pyré
 Quetschie Frucht|Fruit pouch|Ovocná kapsička
 Rote Grütze|Red berry compote|Červená ovocná zmes
 Zitronensaft|Lemon juice|Citrónová šťava
@@ -6540,20 +6540,20 @@ Smarties|Smarties|Smarties
 Pralinen|Pralines|Pralinky
 Marzipan|Marzipan|Marcipán
 Nougat|Nougat|Nugát
-Karamell Bonbons|Caramel candies|Karamelové cukríky
+Karamell Bonbons|Caramel sweets|Karamelové cukríky
 Weingummi|Fruit gums|Gumové cukríky
 Lutscher|Lollipop|Lízanka
 Magnum Eis|Magnum ice cream|Magnum zmrzlina
 Cornetto|Cornetto|Cornetto
 Softeis|Soft-serve ice cream|Mäkká zmrzlina
-Joghurteis|Frozen yogurt|Jogurtová zmrzlina
+Joghurteis|Frozen yoghurt|Jogurtová zmrzlina
 Pringles|Pringles|Pringles
 Käsecracker|Cheese crackers|Syrové krekry
 Salzbrezeln|Salted pretzels|Solené praclíky
 Corny Müsliriegel|Corny muesli bar|Corny müsli tyčinka
 Prinzenrolle|Prinzenrolle biscuit|Prinzenrolle sušienky
 Löffelbiskuit|Ladyfingers|Piškóty
-Christstollen|Christmas stollen|Vianočný štolverk
+Christstollen|Christmas stollen|Vianočná štóla
 Zimtsterne|Cinnamon stars|Škoricové hviezdičky
 Vanillekipferl|Vanilla crescents|Vanilkové rožteky
 Baklava|Baklava|Baklava
@@ -6577,7 +6577,7 @@ Cupcake|Cupcake|Cupcake
 Cookie Schoko|Chocolate cookie|Čokoládová sušienka
 Macarons|Macarons|Makrónky
 Churros|Churros|Churros
-Germknödel|Germknödel (yeast dumpling)|Germknödel (kysnutý knedlík)
+Germknödel|Germknödel (yeast dumpling)|Germknödel (kysnutá knedľa)
 Palatschinken|Palatschinken|Palacinky
 Knoblauchbrot|Garlic bread|Cesnakový chlieb
 Sashimi Mix|Sashimi mix|Sashimi mix
@@ -6611,7 +6611,7 @@ Cider|Cider|Cider
 Prosecco|Prosecco|Prosecco
 Glühwein|Mulled wine|Varené víno
 Rosé|Rosé|Ružové víno
-Weinschorle|Wine spritzer|Vínna šorle
+Weinschorle|Wine spritzer|Vínny špricer
 Baileys|Baileys|Baileys
 Eierlikör|Egg liqueur|Vaječný likér
 Jägermeister|Jägermeister|Jägermeister
@@ -6628,14 +6628,14 @@ Vitaminwasser|Vitamin water|Vitamínová voda
 Remoulade|Remoulade|Remoulade
 Cocktailsauce|Cocktail sauce|Kokteilová omáčka
 Knoblauchsauce|Garlic sauce|Cesnaková omáčka
-Joghurtsauce|Yogurt sauce|Jogurtová omáčka
+Joghurtsauce|Yoghurt sauce|Jogurtová omáčka
 Hollandaise|Hollandaise sauce|Holandská omáčka
 Béchamelsauce|Béchamel sauce|Bešamelová omáčka
 Bratensauce|Gravy|Šťava z pečenia
 Pilzrahmsauce|Mushroom cream sauce|Hubová smotanová omáčka
 Jägersauce|Hunter's sauce|Poľovnícka omáčka
 Käsesauce|Cheese sauce|Syrová omáčka
-Zigeunersauce|Paprika sauce (Zigeunersauce)|Paprikovo-paradajková omáčka
+Zigeunersauce|Spicy pepper and tomato sauce|Paprikovo-paradajková omáčka
 Pizzasauce|Pizza sauce|Pizza omáčka
 Teriyaki Sauce|Teriyaki sauce|Teriyaki omáčka
 Hoisinsauce|Hoisin sauce|Hoisin omáčka
@@ -6661,7 +6661,7 @@ Reisprotein|Rice protein|Ryžový proteín
 Sojaprotein|Soy protein|Sójový proteín
 Collagen Pulver|Collagen powder|Kolagénový prášok
 Protein Pancakes|Protein pancakes|Proteínové palacinky
-Protein Chips|Protein chips|Proteínové chipsy
+Protein Chips|Protein crisps|Proteínové chipsy
 Acai Püree|Acai puree|Acai pyré
 Semmel Kaiser|Kaiser roll|Žemľa Kaiser
 Semmel Glocken Bäckerei|Glocken Bäckerei roll|Žemľa Glocken Bäckerei
@@ -6685,11 +6685,11 @@ Schokobrötchen|Chocolate roll|Čokoládová žemľa
 Laugendreieck|Lye pretzel triangle|Slaný trojuholník
 Apfeltörtchen|Apple tartlet|Jablkový koláčik
 Muffin Vanille-Kakao|Vanilla-cocoa muffin|Vanilkovo-kakaový muffin
-Donut Schoko|Chocolate donut|Čokoládový donut
+Donut Schoko|Chocolate doughnut|Čokoládový donut
 Laugencroissant|Lye croissant|Slaný croissant
 Laugenbaguette|Lye baguette|Slaná bageta
 Laugenwecken|Lye roll (Wecken)|Slaná žemľa (Wecken)
-Brioche Brötchen|Brioche roll|Brioškové žemle
+Brioche Brötchen|Brioche roll|Briošková žemľa
 Apfelkuchen Altdeutsch|Old German apple cake|Staronemecký jablkový koláč
 Croissant Butter K-Classic|Butter croissant K-Classic|Maslový croissant K-Classic
 Croissant Butter Beste Wahl|Butter croissant Beste Wahl|Maslový croissant Beste Wahl
@@ -6698,11 +6698,11 @@ Pain au Chocolat|Pain au chocolat|Pain au chocolat
 Croissant Butter Gut & Günstig|Butter croissant Gut & Günstig|Maslový croissant Gut & Günstig
 Laugenbrezel Gut & Günstig|Lye pretzel Gut & Günstig|Slaný praclík Gut & Günstig
 Muffin Stracciatella Gut & Günstig|Stracciatella muffin Gut & Günstig|Stracciatella muffin Gut & Günstig
-Schokostreuselkuchen|Chocolate crumb cake|Čokoládový posýpkový koláč
+Schokostreuselkuchen|Chocolate crumb cake|Čokoládový koláč s posýpkou
 Cremeschnitte|Cream slice|Krémeš
-Zupfstreuselkuchen|Pull-apart crumb cake|Trhaný posýpkový koláč
+Zupfstreuselkuchen|Pull-apart crumb cake|Trhaný koláč s posýpkou
 Marmorkuchen Mini|Mini marble cake|Mini mramorový koláč
-Käse-Streuselkuchen|Cheese crumb cake|Syrový posýpkový koláč
+Käse-Streuselkuchen|Cheese crumb cake|Syrový koláč s posýpkou
 Toast Vollkorn Goldähren|Whole-grain toast Goldähren|Celozrnný toast Goldähren
 Toastbrötchen Protein|Protein toast roll|Proteínová toastová žemľa
 Mini Kuchen|Mini cake|Mini koláč
@@ -6713,7 +6713,7 @@ Käsestange|Cheese stick|Syrová tyčinka
 Schinkencroissant|Ham croissant|Šunkový croissant
 Milchbrötchen|Milk roll|Mliečna žemľa
 Rosinenschnecke|Raisin swirl|Hrozienkový šnek
-Streuselschnecke|Crumb swirl|Posýpkový šnek
+Streuselschnecke|Crumb swirl|Šnek s posýpkou
 Butterkuchen|Butter cake|Maslový koláč
 Gugelhupf|Bundt cake|Bábovka
 Kokosmakronen|Coconut macaroons|Kokosové makrónky
@@ -6723,22 +6723,22 @@ Dinkelvollkornbrot|Whole-grain spelt bread|Celozrnný špaldový chlieb
 Mini Croissant|Mini croissant|Mini croissant
 Schokomuffin|Chocolate muffin|Čokoládový muffin
 Mandelcroissant|Almond croissant|Mandľový croissant
-Printen|Printen (gingerbread)|Printen (medovníky)
+Printen|Printen (gingerbread)|Printen (perníky)
 Zuckerschnecke|Sugar swirl|Cukrový šnek
 Pfeffernüsse|Pfeffernüsse (spice cookies)|Pfeffernüsse (korenené sušienky)
-Mürbeteigkekse|Shortbread cookies|Linecké sušienky
+Mürbeteigkekse|Shortbread biscuits|Linecké sušienky
 Hefeknoten|Yeast knot|Kysnutý uzol
 Mohnstriezel|Poppy seed strudel|Makový závin
 Rhabarberkuchen|Rhubarb cake|Rebarborový koláč
 Frankfurter Kranz|Frankfurt crown cake|Frankfurtský veniec
 Eierschecke|Eierschecke (custard cake)|Eierschecke (krémový koláč)
-Obsttorte|Fruit cake|Ovocná torta
+Obsttorte|Fruit gateau|Ovocná torta
 Sesambrötchen|Sesame roll|Sezamová žemľa
 Roggenbrötchen|Rye roll|Ražná žemľa
 Kürbiskernbrötchen|Pumpkin seed roll|Žemľa s tekvicovými semienkami
 Nusszopf|Nut braid|Orechová pletenka
 Cantuccini|Cantuccini|Cantuccini
-Spritzgebäck|Spritz cookies|Strieckané pečivo
+Spritzgebäck|Spritz cookies|Striekané pečivo
 Waffelröllchen|Waffle rolls|Vaflové rolky
 Dominosteine|Domino stones (chocolate sweets)|Domino kocky (čokoládové sladkosti)
 Bauernbrot|Farmhouse bread|Roľnícky chlieb
@@ -6769,7 +6769,7 @@ Doppelkeks Double Choc|Double biscuit double choc|Dvojitý keks Double Choc
 Cookies Triple Chocolate|Triple chocolate cookies|Cookies Triple Chocolate
 Cookies Chocolate|Chocolate cookies|Čokoládové cookies
 Cookies American Style|American-style cookies|Cookies v americkom štýle
-Haferkekse Schoko|Chocolate oat cookies|Čokoládové ovsené sušienky
+Haferkekse Schoko|Chocolate oat biscuits|Čokoládové ovsené sušienky
 Vollkornbrot Niederrheinisch grob|Coarse Lower Rhine whole-grain bread|Hrubý celozrnný chlieb z Dolného Porýnia
 American Sandwich Toast|American sandwich toast|Americký sendvičový toast
 Weizentoast|Wheat toast|Pšeničný toast
@@ -6783,11 +6783,11 @@ Hafercookies|Oat cookies|Ovsené cookies
 Milchcreme Cookies|Milk cream cookies|Cookies s mliečnym krémom
 Cremewaffeln Vanille|Vanilla cream wafers|Vanilkové krémové oblátky
 Stroopwafels|Stroopwafels|Stroopwafels
-Linzeraugen|Linzer cookies|Linecké očká
+Linzeraugen|Linzer biscuits|Linecké očká
 Muffin Schoko-Stracciatella|Chocolate stracciatella muffin|Čokoládovo-stracciatella muffin
 Muffin Cheesecake Choc Chip|Cheesecake choc chip muffin|Cheesecake muffin s čokoládou
 Rocky Road Cake|Rocky road cake|Rocky road koláč
-Streuselkuchen Café Time|Café Time crumb cake|Posýpkový koláč Café Time
+Streuselkuchen Café Time|Café Time crumb cake|Koláč s posýpkou Café Time
 Protein Bar Stracciatella|Stracciatella protein bar|Stracciatella proteínová tyčinka
 Protein Bar Cookies & Cream|Cookies & cream protein bar|Proteínová tyčinka Cookies & Cream
 Müsliriegel Chocolate|Chocolate muesli bar|Čokoládová müsli tyčinka
@@ -6805,7 +6805,7 @@ Yamswurzel|Yam|Jam
 Taro|Taro|Taro
 Maracuja|Passion fruit|Marakuja
 Paranuss|Brazil nut|Para orech
-Fruchtgummi|Fruit gum|Ovocné gumy
+Fruchtgummi|Fruit gums|Ovocné gumy
 Sushireis gekocht|Cooked sushi rice|Varená ryža na sushi
 Reisnudeln roh|Raw rice noodles|Surové ryžové rezance
 Glasnudeln roh|Raw glass noodles|Surové sklenené rezance
@@ -6819,7 +6819,7 @@ Cheeseburger|Cheeseburger|Cheeseburger
 Big Mac|Big Mac|Big Mac
 McChicken|McChicken|McChicken
 Chicken McNuggets|Chicken McNuggets|Chicken McNuggets
-Pommes klein|Small fries|Malé hranolky
+Pommes klein|Small chips|Malé hranolky
 Hot Dog|Hot dog|Hot dog
 Chicken Wings|Chicken wings|Kuracie krídelká
 Currywurst|Currywurst|Currywurst
@@ -6835,8 +6835,8 @@ Burrito|Burrito|Burrito
 Taco|Taco|Taco
 Quesadilla|Quesadilla|Quesadilla
 Wrap Hähnchen|Chicken wrap|Wrap s kuracím mäsom
-Chili con Carne|Chili con carne|Chili con carne
-Lasagne|Lasagna|Lasagne
+Chili con Carne|Chilli con carne|Chili con carne
+Lasagne|Lasagne|Lasagne
 Spaghetti Bolognese|Spaghetti Bolognese|Špagety Bolognese
 Spaghetti Carbonara|Spaghetti Carbonara|Špagety Carbonara
 Pasta mit Tomatensauce|Pasta with tomato sauce|Cestoviny s paradajkovou omáčkou
@@ -6847,10 +6847,10 @@ Käsespätzle|Cheese spätzle|Syrové špecle
 Instantnudeln|Instant noodles|Instantné rezance
 Sushi Maki|Maki sushi|Sushi maki
 Frühlingsrolle|Spring roll|Jarná závitka
-Gebratene Nudeln|Fried noodles|Vyprážané rezance
+Gebratene Nudeln|Stir-fried noodles|Restované rezance
 Pad Thai|Pad Thai|Pad Thai
 Curry mit Reis|Curry with rice|Kari s ryžou
-Gebratener Reis mit Ei|Egg fried rice|Vyprážaná ryža s vajcom
+Gebratener Reis mit Ei|Egg fried rice|Restovaná ryža s vajcom
 Teriyaki Hähnchen|Teriyaki chicken|Kuracie teriyaki
 Butter Chicken|Butter chicken|Butter chicken
 Poke Bowl Lachs|Salmon poke bowl|Poke bowl s lososom
@@ -6871,7 +6871,7 @@ Thunfisch-Salat|Tuna salad|Tuniakový šalát
 Rindersteak mit Kartoffeln|Beef steak with potatoes|Hovädzí steak so zemiakmi
 Linsen-Curry|Lentil curry|Šošovicové kari
 Apfel mit Erdnussbutter|Apple with peanut butter|Jablko s arašidovým maslom
-Joghurt mit Walnüssen|Yogurt with walnuts|Jogurt s vlašskými orechmi
+Joghurt mit Walnüssen|Yoghurt with walnuts|Jogurt s vlašskými orechmi
 Eier|Eggs|Vajcia
 Hähnchen|Chicken|Kuracie
 Milch|Milk|Mlieko
