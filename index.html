@@ -3865,7 +3865,7 @@ function impSearchQuery(){
  return /rezept/i.test(v)?v:v+" Rezept"
 }
 function impSearchUrls(){
- const q=impSearchQuery(),e=encodeURIComponent,g="https://www.google.com/search?q=";
+ const q=impSearchQuery(),e=encodeURIComponent,g="https://duckduckgo.com/?q=";
  return {g:g+e(q),c:g+e(q+" site:chefkoch.de"),l:g+e(q+" site:lecker.de")}
 }
 function impSearchUpdate(){
@@ -3878,7 +3878,7 @@ function impSearchChip(i){
 }
 function importOpenSearch(){
  const link=(id,label)=>`<a class="secondary lnkbtn" id="${id}" href="#" target="_blank" rel="noopener noreferrer">${label}</a>`;
- modal("Rezept im Netz suchen",`<p class="small">Die App sucht nicht selbst im Internet und sendet nichts von dir. Sie öffnet eine Suche in deinem Browser. Dort wählst du ein Rezept, kopierst es und fügst es hier wieder ein.</p><div class="sectiontitle" style="margin:14px 0 6px"><h2 style="font-size:14px;margin:0">1. Was suchst du?</h2></div><input id="impQ" value="viel Eiweiß" maxlength="100" aria-label="Suchbegriff" oninput="impSearchUpdate()"><div class="chiprow">${IMP_CHIPS.map((c,i)=>`<button class="qchip" onclick="impSearchChip(${i})">${c[0]}</button>`).join("")}</div><div class="sectiontitle" style="margin:16px 0 0"><h2 style="font-size:14px;margin:0">2. Suche öffnen</h2></div>${link("impG","🔎 Google")}${link("impC","🍳 Chefkoch")}${link("impL","🥗 lecker.de")}<div class="sectiontitle" style="margin:16px 0 4px"><h2 style="font-size:14px;margin:0">3. Rezept kopieren</h2></div><p class="small" style="margin:0">Auf der Rezeptseite die <b>Zutaten und die Zubereitung</b> markieren (lange auf ein Wort tippen, Markierung ziehen) und „Kopieren“ wählen. Dann zurück zur App wechseln.</p><div class="sectiontitle" style="margin:16px 0 0"><h2 style="font-size:14px;margin:0">4. Hier einfügen</h2></div><div class="pickbar"><button class="primary" onclick="importFromClipboard()">📋 Kopiertes Rezept einfügen</button></div>`);
+ modal("Rezept im Netz suchen",`<p class="small">Die App sucht nicht selbst im Internet und sendet nichts von dir. Sie öffnet eine Suche in deinem Browser. Dort wählst du ein Rezept, kopierst es und fügst es hier wieder ein.</p><div class="sectiontitle" style="margin:14px 0 6px"><h2 style="font-size:14px;margin:0">1. Was suchst du?</h2></div><input id="impQ" value="viel Eiweiß" maxlength="100" aria-label="Suchbegriff" oninput="impSearchUpdate()"><div class="chiprow">${IMP_CHIPS.map((c,i)=>`<button class="qchip" onclick="impSearchChip(${i})">${c[0]}</button>`).join("")}</div><div class="sectiontitle" style="margin:16px 0 0"><h2 style="font-size:14px;margin:0">2. Suche öffnen</h2></div>${link("impG","🔎 DuckDuckGo")}${link("impC","🍳 Chefkoch")}${link("impL","🥗 lecker.de")}<div class="sectiontitle" style="margin:16px 0 4px"><h2 style="font-size:14px;margin:0">3. Rezept kopieren</h2></div><p class="small" style="margin:0">Auf der Rezeptseite die <b>Zutaten und die Zubereitung</b> markieren (lange auf ein Wort tippen, Markierung ziehen) und „Kopieren“ wählen. Dann zurück zur App wechseln.</p><div class="sectiontitle" style="margin:16px 0 0"><h2 style="font-size:14px;margin:0">4. Hier einfügen</h2></div><div class="pickbar"><button class="primary" onclick="importFromClipboard()">📋 Kopiertes Rezept einfügen</button></div>`);
  impSearchUpdate()
 }
 async function importFromClipboard(){
@@ -4276,11 +4276,7 @@ function add(i){
  let meal={id:Date.now()+Math.random(),date:currentAddDate(),name:currentAddCat(),time:new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}),items:itemsLabel,food_name:f[0],grams:g,k:f[2]*m,p:f[3]*m,c:f[4]*m,f:f[5]*m,e:f[1],img:f[6]||null};
  d.meals.push(meal);if(!d.lastAmt)d.lastAmt={};d.lastAmt[f[0]]={a:amount,u:unit};noteRecent(f[0]);rememberFood(i);save();closeModal();go("home");toast(f[0]+" hinzugefügt");selectedAddDate=null;selectedAddCat=null
 }
-function textLog(){modal("Essen beschreiben",`<textarea id="txt" placeholder="z.B. 150 g Hähnchenbrust und 200 g Reis"></textarea><button class="secondary" id="micBtn" style="display:none" onclick="voiceInput()">🎤 Sprechen</button><button class="primary" onclick="parseText()">Analysieren</button><button class="secondary" onclick="aiFromText()">✨ Mit KI analysieren</button>`);if(window.SpeechRecognition||window.webkitSpeechRecognition)$("micBtn").style.display=""}
-function voiceInput(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
- try{const r=new SR();r.lang=LOC();r.interimResults=false;r.onresult=e=>{const t=Array.from(e.results).map(x=>x[0].transcript).join(" ");$("txt").value=(($("txt").value||"")+" "+t).trim()};r.onerror=()=>toast("Spracheingabe nicht verfügbar");r.start();toast("Sprich jetzt …")}catch(e){toast("Spracheingabe nicht verfügbar")}
-}
+function textLog(){modal("Essen beschreiben",`<textarea id="txt" placeholder="z.B. 150 g Hähnchenbrust und 200 g Reis"></textarea><button class="primary" onclick="parseText()">Analysieren</button><button class="secondary" onclick="aiFromText()">✨ Mit KI analysieren</button>`)}
 function escapeRegex(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 const PIECE_G={ei:60,banane:120,apfel:180,orange:150,birne:170,kiwi:75,tomate:80,mandarine:80,clementine:70,avocado:150,zwiebel:80,paprika:150,brötchen:55,brezel:80,croissant:60,wiener:50,bratwurst:120,frikadelle:100,pfirsich:150,nektarine:140,zitrone:80,kartoffeln:90,möhre:70,karotten:70,muffin:80,donut:60,riegel:45,keks:10,kekse:10,kuchen:100,rührkuchen:100,toast:25,waffel:30,reiswaffeln:9};
 Object.assign(PIECE_G,{snickers:50,mars:51,twix:50,bounty:57,duplo:18,hanuta:18,knoppers:25,raffaello:10,ferrero:12,magnum:72,cornetto:70,macarons:12,cupcake:80,cookie:50,pralinen:12,bonbons:5,marshmallows:5,oreo:11,butterkeks:4,spekulatius:8,lebkuchen:40,zimtsterne:8,vanillekipferl:12,prinzenrolle:14,löffelbiskuit:8,proteinriegel:60,müsliriegel:25,schokoriegel:45,energieriegel:55,bockwurst:100,weißwurst:70,knackwurst:60,landjäger:50,chicken:20,hähnchenflügel:40,hähnchenkeule:150,hähnchenschenkel:140,garnelen:15,sardinen:30,fischstäbchen:28,kartoffelknödel:120,semmelknödel:100,maultaschen:80,pfannkuchen:100,pancakes:50,crêpes:70,waffeln:30,brownie:60,berliner:70,laugenstange:90,laugenbrötchen:70,laugenbrezel:100,mohnbrötchen:55,dinkelbrötchen:55,käsebrötchen:80,franzbrötchen:90,zimtschnecke:100,apfeltasche:100,windbeutel:90,eclair:70,amerikaner:90,bagel:100,pita:60,naan:90,wraps:60,spiegelei:60,wachtelei:12,eigelb:18,eiklar:33,pflaumen:40,aprikosen:45,kirschen:8,erdbeeren:15,weintrauben:6,datteln:20,feigen:50,oliven:4,cherrytomaten:15,radieschen:15,champignons:20,knoblauch:5});
@@ -4949,7 +4945,7 @@ async function barcodeLive(note){
   barcodeLoop(v,id)
  }catch(e){barcodeCamFailed(e)}
 }
-async function barcode(){if(window.AndroidBridge&&window.AndroidBridge.scanBarcode){window.AndroidBridge.scanBarcode();return}barcodeLive()}
+async function barcode(){barcodeLive()}   // eigener Leser, kein Google-Scanner
 function manualBarcode(){modal("Barcode eingeben",`<input id="bc" inputmode="numeric" placeholder="EAN-13 / EAN-8"><button class="primary" onclick="lookupBarcode($('bc').value)">Produkt suchen</button>`)}
 async function lookupBarcode(code){
  code=String(code||"").replace(/\D/g,"");
@@ -5249,7 +5245,6 @@ async function photoRemove(){
 // Rückmeldungen der Android-App
 window.onBackupSaved=ok=>{if(ok){d.lastBackup=todayISO();save();renderRemind()}toast(ok?"Backup gespeichert":"Backup nicht gespeichert")};
 window.onNativeBarcode=code=>lookupBarcode(code);
-window.onNativeBarcodeError=()=>{barcodeLive("Der Google-Scanner ist auf diesem Gerät nicht verfügbar.")};
 let pendingImport=null,pendingPhotos={own:{},meals:{}};
 function importData(e){
  const input=e.target,file=input.files[0];if(!file)return;
