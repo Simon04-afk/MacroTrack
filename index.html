@@ -60,7 +60,7 @@ header button.secondary{min-width:44px}
 
 <section id="add" class="screen"><header><button class="secondary" style="width:auto;margin:0" onclick="go('home')">‹</button><div class="title">Essen hinzufügen</div><span></span></header><main>
 <div class="option" onclick="pickAddDate()"><div class="ico" style="background:#20262b;color:var(--muted)">📅</div><div><strong>Datum & Mahlzeit</strong><small id="addDateLabel">Heute · Frühstück</small></div></div>
-<div class="option" onclick="gptStart()"><div class="ico" style="background:#13302a;color:var(--green)">💬</div><div><strong>Mit ChatGPT (kostenlos)</strong><small>Ohne Schlüssel: Foto in ChatGPT, Antwort hier einfügen</small></div></div>
+
 <div class="option" onclick="textLog()"><div class="ico" style="background:#132a3a;color:var(--blue)">✏️</div><div><strong>Beschreibung</strong><small>Beschreibe dein Essen mit Text</small></div></div>
 <div class="option" onclick="searchFood()"><div class="ico" style="background:#271a3a;color:var(--purple)">🔎</div><div><strong>Suche</strong><small>Lebensmittel aus unserer Datenbank suchen</small></div></div>
 <div class="option" onclick="barcode()"><div class="ico" style="background:#3a2a12;color:var(--orange)">▥</div><div><strong>Barcode scannen</strong><small>Verpackung scannen und hinzufügen</small></div></div>
@@ -714,7 +714,7 @@ function normalizeData(x){
   const cutoff=isoAdd(todayISO(),-120),pl=Array.isArray(x.mealPlan)?x.mealPlan:[],seenP=new Set();x.mealPlan=[];
   pl.forEach(e=>{if(!e||typeof e!=="object"||typeof e.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(e.date)||e.date<cutoff||!ids.has(String(e.rid))||x.mealPlan.length>=500)return;const p=Number(e.p);if(!(p>=0.1&&p<=100))return;const r=x.recipes.find(z=>z&&String(z.id)===String(e.rid)),cat=CATS.includes(e.cat)?e.cat:CATS.includes(r.category)?r.category:"Mittagessen",id=okId(e.id)&&!seenP.has(e.id)?e.id:shopId();seenP.add(id);x.mealPlan.push({id,date:e.date,rid:r.id,p:Math.round(p*100)/100,cat,done:e.done===true})})}
  if(!x.settings||typeof x.settings!=="object"||Array.isArray(x.settings))x.settings={};
- if(typeof x.settings.aiHints==="string"&&x.settings.aiHints)x.settings.aiHints=x.settings.aiHints.slice(0,1500);else delete x.settings.aiHints;if(x.settings.aiNames!==false)delete x.settings.aiNames;   // KI-Erkennung: eigene Hinweise, „häufige Lebensmittel mitsenden“ (nur gespeichert, wenn vom Standard abweichend)
+ delete x.settings.aiHints;delete x.settings.aiNames;   // Reste der entfernten KI-Erkennung
  x.settings.remind=x.settings.remind!==false;   // Erinnerungs-Hinweis auf „Heute“
  {const m=x.settings.meal,ok=m&&typeof m==="object"&&[m.b,m.l,m.d].every(v=>Number.isInteger(v)&&v>=1&&v<=23)&&m.b<m.l&&m.l<m.d;x.settings.meal=ok?{b:m.b,l:m.l,d:m.d}:{b:11,l:16,d:22}}   // Mahlzeiten-Zeiten (Stunden): Frühstück bis b, Mittag bis l, Abend bis d, danach Snack
  x.settings.notif=x.settings.notif===true;   // Android-Benachrichtigung (nur in der App)
@@ -4275,7 +4275,7 @@ function add(i){
  let meal={id:Date.now()+Math.random(),date:currentAddDate(),name:currentAddCat(),time:new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}),items:itemsLabel,food_name:f[0],grams:g,k:f[2]*m,p:f[3]*m,c:f[4]*m,f:f[5]*m,e:f[1],img:f[6]||null};
  d.meals.push(meal);if(!d.lastAmt)d.lastAmt={};d.lastAmt[f[0]]={a:amount,u:unit};noteRecent(f[0]);rememberFood(i);save();closeModal();go("home");toast(f[0]+" hinzugefügt");selectedAddDate=null;selectedAddCat=null
 }
-function textLog(){modal("Essen beschreiben",`<textarea id="txt" placeholder="z.B. 150 g Hähnchenbrust und 200 g Reis"></textarea><button class="primary" onclick="parseText()">Analysieren</button>`)}
+function textLog(){modal("Essen beschreiben",`<textarea id="txt" placeholder="z.B. 150 g Hähnchenbrust und 200 g Reis" oninput="textPreview()"></textarea><div id="txtPrev" aria-live="polite"></div><button class="primary" onclick="parseText()">Analysieren</button>`)}
 function escapeRegex(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 const PIECE_G={ei:60,banane:120,apfel:180,orange:150,birne:170,kiwi:75,tomate:80,mandarine:80,clementine:70,avocado:150,zwiebel:80,paprika:150,brötchen:55,brezel:80,croissant:60,wiener:50,bratwurst:120,frikadelle:100,pfirsich:150,nektarine:140,zitrone:80,kartoffeln:90,möhre:70,karotten:70,muffin:80,donut:60,riegel:45,keks:10,kekse:10,kuchen:100,rührkuchen:100,toast:25,waffel:30,reiswaffeln:9};
 Object.assign(PIECE_G,{snickers:50,mars:51,twix:50,bounty:57,duplo:18,hanuta:18,knoppers:25,raffaello:10,ferrero:12,magnum:72,cornetto:70,macarons:12,cupcake:80,cookie:50,pralinen:12,bonbons:5,marshmallows:5,oreo:11,butterkeks:4,spekulatius:8,lebkuchen:40,zimtsterne:8,vanillekipferl:12,prinzenrolle:14,löffelbiskuit:8,proteinriegel:60,müsliriegel:25,schokoriegel:45,energieriegel:55,bockwurst:100,weißwurst:70,knackwurst:60,landjäger:50,chicken:20,hähnchenflügel:40,hähnchenkeule:150,hähnchenschenkel:140,garnelen:15,sardinen:30,fischstäbchen:28,kartoffelknödel:120,semmelknödel:100,maultaschen:80,pfannkuchen:100,pancakes:50,crêpes:70,waffeln:30,brownie:60,berliner:70,laugenstange:90,laugenbrötchen:70,laugenbrezel:100,mohnbrötchen:55,dinkelbrötchen:55,käsebrötchen:80,franzbrötchen:90,zimtschnecke:100,apfeltasche:100,windbeutel:90,eclair:70,amerikaner:90,bagel:100,pita:60,naan:90,wraps:60,spiegelei:60,wachtelei:12,eigelb:18,eiklar:33,pflaumen:40,aprikosen:45,kirschen:8,erdbeeren:15,weintrauben:6,datteln:20,feigen:50,oliven:4,cherrytomaten:15,radieschen:15,champignons:20,knoblauch:5});
@@ -4284,8 +4284,8 @@ const SLICE_G={brot:45,toast:25,vollkornbrot:50,mischbrot:50,weißbrot:30,käse:
 const STUECK_G={kuchen:100,rührkuchen:100,torte:100,käse:25,schokolade:5,brot:45,wurst:60};
 const SERVING_G={reis:180,nudeln:250,spaghetti:250,pasta:250,penne:250,pommes:150,kartoffeln:200,hähnchenbrust:150,lachs:150,steak:200,salat:100,müsli:60,haferflocken:50,joghurt:150,quark:150,skyr:150,hüttenkäse:150,pudding:150,eis:100,eiscreme:100,kuchen:100,rührkuchen:100,schokolade:25,chips:50,mandeln:30,walnüsse:30,erdnüsse:30,nüsse:30,kaffee:200,tee:200,milch:200,saft:200,cola:330,bier:330,wein:150,sekt:100,wasser:250,rührei:150};
 const NUM_WORDS={ein:1,eine:1,einen:1,einem:1,einer:1,eines:1,eins:1,zwei:2,zwo:2,drei:3,vier:4,fünf:5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,zwölf:12};
-const TXT_UNIT_RE="kilogramm|kilo|kg|gramm|gr|g|milliliter|ml|cl|dl|liter|l|esslöffel|el|teelöffel|tl|tassen|tasse|gläser|glas|becher|schalen|schale|portionen|portion|scheiben|scheibe|stücke|stück|stk|handvoll";
-const TXT_UNIT_G={kilogramm:1000,kilo:1000,kg:1000,gramm:1,gr:1,g:1,milliliter:1,ml:1,cl:10,dl:100,liter:1000,l:1000,esslöffel:15,el:15,teelöffel:5,tl:5,tassen:240,tasse:240,gläser:200,glas:200,becher:150,schalen:150,schale:150,handvoll:30};
+const TXT_UNIT_RE="kilogramm|kilo|kg|gramm|gr|g|milliliter|ml|cl|dl|liter|l|esslöffel|el|teelöffel|tl|tassen|tasse|gläser|glas|becher|schalen|schale|portionen|portion|scheiben|scheibe|stücke|stück|stk|handvoll|löffel|teller|schüsseln|schüssel|dosen|dose";
+const TXT_UNIT_G={kilogramm:1000,kilo:1000,kg:1000,gramm:1,gr:1,g:1,milliliter:1,ml:1,cl:10,dl:100,liter:1000,l:1000,esslöffel:15,el:15,teelöffel:5,tl:5,tassen:240,tasse:240,gläser:200,glas:200,becher:150,schalen:150,schale:150,handvoll:30,löffel:15};
 const TXT_FILLER=new Set(["und","mit","oder","dazu","plus","sowie","von","aus","ohne","zum","zur","dann","danach","noch","auch","bei","als","etwa","circa","für","nach","vor"]);
 const TXT_BEFORE_RE=new RegExp("(\\d+(?:[.,]\\d+)?)\\s*(?:("+TXT_UNIT_RE+")(?![a-zäöüß]))?\\s*(?:x|mal)?\\s*(?:([a-zäöüß]{3,14})\\s+)?$");
 const TXT_AFTER_RE=new RegExp("^\\s*[:,\\-(]?\\s*(\\d+(?:[.,]\\d+)?)\\s*("+TXT_UNIT_RE+")(?![a-zäöüß])");
@@ -4328,13 +4328,46 @@ function qtyGrams(n,unit,key){
  let p;
  if(unit&&/^scheibe/.test(unit))return (p=unitG(SLICE_G,key))?{g:n*p}:{g:n*30,est:true};
  if(unit&&/^(stück|stücke|stk)$/.test(unit))return (p=unitG(STUECK_G,key)||unitG(PIECE_G,key)||unitG(SERVING_G,key))?{g:n*p}:{g:n*100,est:true};
- if(unit&&/^portion/.test(unit))return (p=unitG(SERVING_G,key)||unitG(PIECE_G,key))?{g:n*p}:{g:n*150,est:true};
+ if(unit&&/^dose/.test(unit))return {g:n*150,est:true};
+ if(unit&&/^(portion|teller|schüssel)/.test(unit))return (p=unitG(SERVING_G,key)||unitG(PIECE_G,key))?{g:n*p}:{g:n*150,est:true};
  if(n>=20)return {g:n};                       // "250 Reis" = 250 g
+ if(!unit&&(p=DEF_G[key]))return {g:n*p,est:true};
  return (p=unitG(PIECE_G,key)||unitG(SERVING_G,key))?{g:n*p}:{g:n*100,est:true}
+}
+// Übliche Menge, wenn keine genannt ist (sonst wäre z. B. „Brot mit Butter“ = 100 g Butter)
+const DEF_G={butter:10,margarine:10,honig:20,marmelade:20,nutella:20,zucker:5,frischkäse:30,speck:30,mayonnaise:20,ketchup:20,senf:10,olivenöl:10,rapsöl:10,brokkoli:150,gurke:100,feta:50,parmesan:10,sahne:30};
+PIECE_G.rührei=60;PIECE_G.spiegelei=60;
+// Kurzwort → Gericht aus der Liste
+const DISH_ALIAS={"döner":"Döner Kebab","dürüm":"Dürüm Döner","pizza":"Pizza Margherita","salami pizza":"Pizza Salami","burger":"Cheeseburger","schnitzel":"Schnitzel paniert","sushi":"Sushi Maki","carbonara":"Spaghetti Carbonara","bolognese":"Spaghetti Bolognese"};
+const TXT_IGNORE=new Set("ich habe hab hatte heute gestern gegessen getrunken gehabt mal etwas bisschen wenig viel große großen großer großes kleine kleinen kleiner kleines gekocht gekochte gekochten gebraten gebratene gebratenen frisch frische frischen zum zur frühstück mittag mittagessen abend abendessen morgens mittags abends snack der die das den dem des ein eine einen einem einer und mit oder dazu plus sowie von aus ohne dann danach noch auch bei als etwa circa für nach vor paar stück stücke portion".split(" "));
+function editDist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+let _vocab=null,_vocabN=0;
+function foodVocab(){   // alle Wörter der Lebensmittelnamen: erste Wörter als Korrektur-Ziele, alle als „bekannt“
+ if(_vocab&&_vocabN===foods.length)return _vocab;
+ const keys=new Set(),known=new Set();
+ [...foods.map(f=>f[0]),...DISHES.map(g=>g.name)].forEach(n=>{const w=n.toLowerCase().replace(/[(),]/g," ").split(/\s+/).filter(Boolean);if(w[0]&&w[0].length>=5)keys.add(w[0]);w.forEach(x=>wordForms(x).forEach(y=>known.add(y)))});
+ _vocabN=foods.length;return _vocab={keys:[...keys],known}
+}
+function fixTypos(t,fixed){   // „Bananne“ → „banane“; nur bei genau einem nahen Treffer
+ const v=foodVocab();
+ return t.replace(/[a-zäöüß]{6,}/g,w=>{
+  if(TXT_IGNORE.has(w)||v.known.has(w)||DISH_ALIAS[w]||TXT_UNIT_G[w])return w;
+  const max=w.length>=10?2:1;let best=max+1,hits=[];
+  for(const k of v.keys){if(k[0]!==w[0]||Math.abs(k.length-w.length)>max)continue;const x=editDist(w,k);if(x<best){best=x;hits=[k]}else if(x===best)hits.push(k)}
+  if(best<=max&&hits.length===1){fixed[hits[0]]=w;return hits[0]}
+  return w
+ })
+}
+function dishAsFood(g){
+ const grams=g.items.reduce((a,it)=>a+it.grams,0),x=dishTotals(g),m=100/grams;
+ return {f:[g.name,g.emoji,x.k*m,x.p*m,x.c*m,x.f*m],portion:grams}
+}
+function unknownParts(q){
+ return q.split(/[,;+\n!?]|\.(?!\d)|(?:^|\s)(?:und|mit|dazu|sowie|oder)(?=\s|$)/).map(p=>p.split(/[^a-zäöüß-]+/).filter(w=>w.length>=3&&!TXT_IGNORE.has(w)&&!TXT_UNIT_G[w]&&!/^(scheibe|tasse|gläs|glas|becher|schale|teller|schüssel|dose)/.test(w)).join(" ")).filter(Boolean).slice(0,6)
 }
 // Gibt [{f,grams,est}] in Textreihenfolge zurück; est=true: Menge nicht im Text gefunden/geschätzt
 function parseFoodText(raw){
- const t0=normalizeFoodText(deText(raw));
+ const fixed={},t0=fixTypos(normalizeFoodText(deText(raw)).replace(/(^|[^a-zäöüß])(?:protein|eiweiß)[ -]?shake/g,"$1proteinshake").replace(/(^|[^a-zäöüß])(?<!(?:weiße|dunkle) )schokolade(?![a-zäöüß])/g,"$1vollmilchschokolade"),fixed);
  let t=t0;const cands=[],usedKeys=new Set();
  const hit=phrase=>{const m=foodWordRe(phrase).exec(t);return m?{idx:m.index+m[1].length,len:m[2].length}:null};
  // 1) vollständiger Name (z. B. "Pizza Salami", "Reis gekocht"), längste Namen zuerst
@@ -4344,6 +4377,15 @@ function parseFoodText(raw){
   const h=hit(name);if(!h)return;
   const key=name.split(" ")[0];
   usedKeys.add(key);cands.push({f,key,idx:h.idx,len:h.len});
+  t=t.slice(0,h.idx)+" ".repeat(h.len)+t.slice(h.idx+h.len)
+ });
+ // Gerichte aus der Liste (ganzer Name oder Kurzwort) als ein Eintrag
+ const names=dishList().map(g=>[g.name.toLowerCase(),g]).concat(Object.entries(DISH_ALIAS).map(([a,n])=>[a,dishByName(n)]).filter(x=>x[1])).sort((a,b)=>b[0].length-a[0].length);
+ names.forEach(([name,g])=>{
+  const h=hit(name);if(!h)return;
+  // Kurzwort nur, wenn nichts Unbekanntes folgt („Pizza Hawaii“ ist keine Margherita)
+  if(DISH_ALIAS[name]&&!/^\s*(?:$|[,;+.!?\n\d]|(?:und|mit|dazu|oder|sowie|gegessen)(?![a-zäöüß]))/.test(t.slice(h.idx+h.len)))return;
+  const x=dishAsFood(g);cands.push({f:x.f,key:name,idx:h.idx,len:h.len,dish:x.portion});
   t=t.slice(0,h.idx)+" ".repeat(h.len)+t.slice(h.idx+h.len)
  });
  // 2) erstes Wort des Namens, falls dafür noch nichts Genaueres gefunden wurde
@@ -4359,28 +4401,40 @@ function parseFoodText(raw){
  for(const c of cands){
   let from=c.idx,to=c.idx+c.len,g=null,est=false;
   const bm=q.slice(Math.max(0,c.idx-40),c.idx).match(TXT_BEFORE_RE);
+  const amount=(n,unit)=>c.dish?(unit&&TXT_UNIT_G[unit]!=null?{g:n*TXT_UNIT_G[unit]}:!unit&&n>=20?{g:n}:{g:n*c.dish}):qtyGrams(n,unit,c.key);
   if(bm&&!(bm[3]&&TXT_FILLER.has(bm[3]))&&parseFloat(bm[1].replace(",","."))>0){
-   const r=qtyGrams(parseFloat(bm[1].replace(",",".")),bm[2],c.key);g=r.g;est=!!r.est;from=c.idx-bm[0].length
+   const r=amount(parseFloat(bm[1].replace(",",".")),bm[2]);g=r.g;est=!!r.est;from=c.idx-bm[0].length
   }else{
-   const am=q.slice(to).match(TXT_AFTER_RE);
-   if(am&&parseFloat(am[1].replace(",","."))>0){const r=qtyGrams(parseFloat(am[1].replace(",",".")),am[2],c.key);g=r.g;est=!!r.est;to+=am[0].length}
+   const am=q.slice(to).match(TXT_AFTER_RE),bare=q.slice(to).match(/^\s*(\d{2,4})(?=\s*(?:$|[,;+\n]|und\s))/);
+   if(am&&parseFloat(am[1].replace(",","."))>0){const r=amount(parseFloat(am[1].replace(",",".")),am[2]);g=r.g;est=!!r.est;to+=am[0].length}
+   else if(bare&&+bare[1]>=20){g=+bare[1];to+=bare[0].length}   // „Reis 200“
   }
-  if(g==null){g=unitG(PIECE_G,c.key)||100;est=true}
+  if(g==null){g=c.dish||DEF_G[c.key]||unitG(PIECE_G,c.key)||100;est=!c.dish}
   q=q.slice(0,from)+" ".repeat(to-from)+q.slice(to);
-  out.push({f:c.f,grams:Math.min(20000,Math.max(1,Math.round(g))),est})
+  out.push({f:c.f,grams:Math.min(20000,Math.max(1,Math.round(g))),est,dish:!!c.dish,fixed:fixed[c.key]||null})
  }
+ out.unknown=unknownParts(q);
  return out
 }
+let textTimer=null;
+function textPreview(){
+ clearTimeout(textTimer);
+ textTimer=setTimeout(()=>{
+  const o=$("txtPrev");if(!o)return;
+  const found=$("txt").value.trim()?parseFoodText($("txt").value):[];
+  o.innerHTML=found.map(x=>`<div class="row"><span>${x.f[1]} ${esc(x.f[0])}</span><span class="small">${x.est?"ca. ":""}${x.grams} g · ${fmt(x.f[2]*x.grams/100)} kcal</span></div>`).join("")+unknownHtml(found.unknown)
+ },250)
+}
+function unknownHtml(u){return u&&u.length?`<p class="small" style="color:var(--red)">Nicht erkannt:</p><p class="small" translate="no" style="overflow-wrap:anywhere">${u.map(esc).join(" · ")}</p>`:""}
 function parseText(){
  const found=parseFoodText($("txt").value);
- if(!found.length){modal("Nichts erkannt",`<p class="small">Keines unserer Lebensmittel wurde im Text gefunden. Nutze die Suche für eine gezielte Auswahl oder versuch eine andere Formulierung (z. B. genau den Lebensmittelnamen). Fertige Gerichte wie Pizza oder Burger findest du in der Suche.</p><button class="secondary" onclick="searchFood()">Zur Suche</button>`);return}
- window.found=found;window.foundAI=null;
+ if(!found.length){modal("Nichts erkannt",`<p class="small">Keines unserer Lebensmittel wurde im Text gefunden. Nutze die Suche für eine gezielte Auswahl oder versuch eine andere Formulierung (z. B. genau den Lebensmittelnamen). Fertige Gerichte wie Pizza oder Burger findest du in der Suche.</p>${unknownHtml(found.unknown)}<button class="secondary" onclick="searchFood()">Zur Suche</button>`);return}
+ window.found=found;window.foundUnknown=found.unknown;
  showParsedItems()
 }
-function aiNote(a){return (a.src==="ai"?`<div class="estnote">✨ Nährwerte von der KI geschätzt</div>`:"")+(a.conf==="low"?`<div class="estnote">Unsicher – bitte prüfen</div>`:"")+(a.note?`<div class="small" translate="no" style="overflow-wrap:anywhere">${esc(a.note)}</div>`:"")}
 function showParsedItems(){
- let found=window.found||[],anyEst=found.some(x=>x.est),ai=window.foundAI;
- modal("Erkannte Lebensmittel",`${ai?`<span class="badge warn">KI-Schätzung – bitte prüfen und bei Bedarf anpassen</span>${ai.skipped&&ai.skipped.length?`<p class="small" style="color:var(--red)">Nicht gelesen – bitte selbst hinzufügen:</p><p class="small" translate="no" style="overflow-wrap:anywhere">${ai.skipped.map(esc).join("<br>")}</p>`:""}${ai.summary?`<p class="small" translate="no" style="overflow-wrap:anywhere">${esc(ai.summary)}</p>`:""}`:`<span class="badge${anyEst?" warn":""}">${anyEst?"Bei Zeilen mit gelbem Hinweis ist die Menge geschätzt – bitte prüfen":"Mengen erkannt – bitte prüfen und ggf. anpassen"}</span>`}${found.map((item,i)=>`<div class="row"><span style="min-width:0;overflow-wrap:anywhere">${item.f[1]} ${esc(item.f[0])}${item.est?`<div class="estnote">Menge nicht im Text gefunden – geschätzt</div>`:item.ai?aiNote(item.ai):""}<div class="small" id="pk${i}">${fmt(item.f[2]*item.grams/100)} kcal</div></span><div style="display:flex;align-items:center;gap:6px"><button class="plus" onclick="adjustParsedItem(${i},-10)">−</button><input class="amt" type="text" inputmode="decimal" value="${Math.round(item.grams)}" aria-label="Menge in Gramm" onchange="setParsedGrams(${i},this.value)"><span class="small">g</span><button class="plus" onclick="adjustParsedItem(${i},10)">+</button>${ai?`<button class="plus" aria-label="Entfernen" onclick="removeParsed(${i})">✕</button>`:""}</div></div>`).join("")}<div class="pprev" id="pkT"></div>${ai&&ai.photo?`<label class="pickrow"><input type="checkbox"${ai.keep!==false?" checked":""} onchange="window.foundAI.keep=this.checked"><span>Foto zur Mahlzeit speichern</span></label>`:""}<button class="primary" onclick="acceptText()">Übernehmen</button>`);updateParsedK()
+ let found=window.found||[],anyEst=found.some(x=>x.est);
+ modal("Erkannte Lebensmittel",`<span class="badge${anyEst?" warn":""}">${anyEst?"Bei Zeilen mit gelbem Hinweis ist die Menge geschätzt – bitte prüfen":"Mengen erkannt – bitte prüfen und ggf. anpassen"}</span>${found.map((item,i)=>`<div class="row"><span style="min-width:0;overflow-wrap:anywhere">${item.f[1]} ${esc(item.f[0])}${item.est?`<div class="estnote">Menge nicht im Text gefunden – geschätzt</div>`:""}${item.fixed?`<div class="estnote">Schreibweise korrigiert:</div><div class="small" translate="no">${esc(item.fixed)}</div>`:""}<div class="small" id="pk${i}">${fmt(item.f[2]*item.grams/100)} kcal</div></span><div style="display:flex;align-items:center;gap:6px"><button class="plus" onclick="adjustParsedItem(${i},-10)">−</button><input class="amt" type="text" inputmode="decimal" value="${Math.round(item.grams)}" aria-label="Menge in Gramm" onchange="setParsedGrams(${i},this.value)"><span class="small">g</span><button class="plus" onclick="adjustParsedItem(${i},10)">+</button></div></div>`).join("")}${unknownHtml(window.foundUnknown)}<div class="pprev" id="pkT"></div><button class="primary" onclick="acceptText()">Übernehmen</button>`);updateParsedK()
 }
 function updateParsedK(){const fo=window.found||[];fo.forEach((it,i)=>{const e=$("pk"+i);if(e)e.textContent=fmt(it.f[2]*it.grams/100)+" kcal"});const t=$("pkT");if(t){const k=fo.reduce((a,it)=>a+it.f[2]*it.grams/100,0),p=fo.reduce((a,it)=>a+it.f[3]*it.grams/100,0),c=fo.reduce((a,it)=>a+it.f[4]*it.grams/100,0),fa=fo.reduce((a,it)=>a+it.f[5]*it.grams/100,0);t.innerHTML=`<b>Summe ${fmt(k)} kcal</b><span>P ${Math.round(p)} g · KH ${Math.round(c)} g · F ${Math.round(fa)} g</span>`}}
 function adjustParsedItem(i,delta){if(!window.found||!window.found[i])return;window.found[i].grams=Math.max(1,window.found[i].grams+delta);window.found[i].est=false;showParsedItems()}
@@ -4396,209 +4450,16 @@ function acceptText(){
   dishBuilderActive=false;modalStack=[];renderDishBuilder();return
  }
  const cat=currentAddCat(),time=new Date().toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"}),dateNow=currentAddDate();
- const keepPhoto=window.foundAI&&window.foundAI.photo&&window.foundAI.keep!==false?window.foundAI.photo:null;
- (window.found||[]).forEach(item=>{let f=item.f,m=item.grams/100;if(!(item.ai&&item.ai.src==="ai"))noteRecent(f[0]);d.meals.push({id:Date.now()+Math.random(),date:dateNow,name:cat,time,items:`${f[0]} · ${Math.round(item.grams)} g`,food_name:f[0],grams:item.grams,k:f[2]*m,p:f[3]*m,c:f[4]*m,f:f[5]*m,e:f[1]})});
- save();closeModal();go("home");toast("Mahlzeit gespeichert");selectedAddDate=null;selectedAddCat=null;window.foundAI=null;
- if(keepPhoto)aiAttachPhoto(dateNow,cat,keepPhoto).then(ok=>{if(ok)render();else toast("Foto nicht gespeichert (Speicher voll?)")})
-}
-// ---------- Foto, Hinweise und Namen für ChatGPT ----------
-let aiCtx={image:null,text:"",stack:0};
-function aiHints(){const h=d.settings&&d.settings.aiHints;return typeof h==="string"?h.slice(0,1500):""}
-function aiKnownNames(){
- if(d.settings&&d.settings.aiNames===false)return [];
- const out=[],seen=new Set(),add=n=>{if(typeof n!=="string")return;n=n.replace(/\s+/g," ").trim().slice(0,40);const k=n.toLowerCase();if(!n||seen.has(k)||out.length>=40)return;seen.add(k);out.push(n)};
- (d.favs||[]).forEach(add);(d.recent||[]).forEach(add);(d.customFoods||[]).forEach(c=>add(Array.isArray(c)?c[0]:null));
- return out
+ (window.found||[]).forEach(item=>{let f=item.f,m=item.grams/100;if(!item.dish)noteRecent(f[0]);d.meals.push({id:Date.now()+Math.random(),date:dateNow,name:cat,time,items:`${f[0]} · ${Math.round(item.grams)} g`,food_name:f[0],grams:item.grams,k:f[2]*m,p:f[3]*m,c:f[4]*m,f:f[5]*m,e:f[1]})});
+ save();closeModal();go("home");toast("Mahlzeit gespeichert");selectedAddDate=null;selectedAddCat=null;
 }
 // Früher gespeicherten API-Schlüssel (v32–v37) vom Gerät löschen
 try{localStorage.removeItem("napp_ai")}catch(e){}
-function aiNewPhoto(){aiCtx.image=null;modalNoPush=true;gptPhotoMenu()}
-function aiSetImage(url){
- if(!/^data:image\/jpeg;base64,/.test(url||"")){toast("Bild nicht verwendbar");return}
- aiCtx.image=url;if(aiCtx.auto){gptShare();return}
- modalStack.length=Math.min(modalStack.length,aiCtx.stack||0);modalNoPush=true;gptPhotoMenu()
-}
-function aiFromFile(e){
- const file=e.target.files&&e.target.files[0];e.target.value="";if(!file)return;
- imageToDataURL(file,1280,0.82).then(aiSetImage).catch(()=>toast("Diese Datei ist kein lesbares Bild"))
-}
-async function aiCamera(){
- if(nativeCam()){takePhoto(aiFromFile);return}
- modal("Foto aufnehmen",`<video id="aiCam" class="preview" autoplay playsinline muted></video><div class="small" id="aiCamStatus">Kamera wird gestartet…</div><button class="primary" id="aiShot" onclick="aiShot()" disabled>📸 Aufnehmen</button><button class="secondary" onclick="modalBack()">Abbrechen</button>`);
- try{
-  const v=$("aiCam");
-  if(!(await startCamStream(v)))return;
-  v.onloadedmetadata=()=>{if($("aiShot"))$("aiShot").disabled=false;if($("aiCamStatus"))$("aiCamStatus").textContent="Mittig zeigen und aufnehmen"}
- }catch(e){
-  const v=$("aiCam"),st=$("aiCamStatus"),b=$("aiShot"),apk=!!window.AndroidBridge;
-  if(v)v.style.display="none";
-  if(st)st.innerHTML=cameraHelpHtml(e,apk?"Foto wählen":"Mit der Kamera-App aufnehmen")+`<input type="file" id="aiFile2" accept="image/*"${apk?"":' capture="environment"'} style="display:none" onchange="aiFromFile(event)">`;
-  if(b){b.textContent=apk?"🖼️ Foto wählen":"📷 Mit der Kamera-App aufnehmen";b.disabled=false;b.onclick=()=>$("aiFile2").click()}
- }
-}
-function aiShot(){const v=$("aiCam");if(!v||!v.videoWidth)return;imageToDataURL(v,1280,0.82).then(aiSetImage).catch(()=>toast("Aufnahme fehlgeschlagen"))}
-// ----- Ergebnis aufbereiten -----
-const aiNum=(v,lo,hi)=>{v=Number(v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):null};
-const aiNorm=s=>String(s).toLowerCase().replace(/\s*\(.*?\)/g," ").replace(/[^a-zäöüß0-9 ]+/g," ").replace(/\s+/g," ").trim();
-// ---------- ChatGPT kostenlos (v33): Auftrag kopieren, ChatGPT öffnen, Antwort einfügen ----------
-function gptPrompt(){
- const hints=aiHints(),names=aiKnownNames();
- let t="Ich schicke dir Fotos oder Beschreibungen von meinem Essen. Schätze jede Zutat einzeln und antworte NUR mit einem Codeblock, eine Zeile pro Zutat, genau so:\nName; Gramm; kcal; Eiweiß; Kohlenhydrate; Fett\nName = einfacher deutscher Name (z. B. Reis gekocht). Gramm = gegessene Menge. kcal, Eiweiß, Kohlenhydrate und Fett immer pro 100 g. Zahlen ohne Einheit, keine Überschrift, keine Summe.\nBeispiel:\nReis gekocht; 150; 130; 2,7; 28; 0,3";
- if(hints)t+="\n\nMeine Hinweise:\n"+hints;
- if(names.length)t+="\n\nDiese Namen bevorzugen, wenn sie passen: "+names.join(", ");
- return t+"\n\nGilt für alle weiteren Fotos in diesem Chat. Ist noch weder ein Foto noch eine Beschreibung da, antworte nur: Schick mir das Foto oder die Beschreibung."
-}
-var gptPhoto=null;   // zuletzt gesendetes Foto {url,at} (für „Foto zur Mahlzeit speichern“), verfällt nach 30 Minuten
-function gptPhotoUrl(){if(gptPhoto&&Date.now()-gptPhoto.at>18e5)gptPhoto=null;return gptPhoto?gptPhoto.url:null}
-function gptDropPhoto(){gptPhoto=null;modalNoPush=true;gptStart()}
-function gptStart(){
- const thumb=gptPhotoUrl();
- modal("Mit ChatGPT (kostenlos)",`<button class="primary" onclick="gptShot()">📷 Foto aufnehmen</button><input type="file" id="gptFile" accept="image/*" style="display:none" onchange="aiFromFile(event)"><button class="secondary" onclick="gptGallery()">🖼️ Aus der Galerie wählen</button>${thumb?`<div class="row"><img src="${thumb}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px"><span class="small">Dieses Foto wird zur nächsten Antwort gespeichert</span><button class="plus" aria-label="Foto verwerfen" onclick="gptDropPhoto()">✕</button></div>`:""}<p class="small">Danach in ChatGPT abschicken, die Antwort kopieren und hier einfügen.</p><button class="primary" onclick="gptPaste()">📥 Antwort einfügen &amp; auswerten</button><details id="gptMore" style="margin-top:14px"><summary>Mehr</summary><a class="secondary lnkbtn" id="gptOpen" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" onclick="gptOpen(event)">✏️ Nur mit Text (ohne Foto)</a><textarea id="gptTxt" placeholder="Oder Antwort hier einfügen"></textarea><button class="secondary" onclick="gptRead()">Auswerten</button><label for="gptHints" class="small">Meine Hinweise für ChatGPT (optional)</label><textarea id="gptHints" maxlength="1500" placeholder="z.B. Ich koche mit wenig Öl" onchange="gptSaveHints()">${esc(aiHints())}</textarea></details>`)
-}
-// In der App geht das Foto ohne Zwischenschritt an ChatGPT; im Browser braucht das Teilen einen eigenen Tipp (Vorschau)
-function gptAuto(){const br=window.AndroidBridge;gptSaveHints();aiCtx={auto:!!(br&&typeof br.shareToChatGpt==="function"),image:null,text:"",stack:0}}
-function gptShot(){gptAuto();if(nativeCam())takePhoto(aiFromFile);else gptPhotoStart()}
-function gptGallery(){gptAuto();$("gptFile").click()}
-function gptPhotoStart(){gptSaveHints();aiCtx={image:null,text:"",stack:0};gptPhotoMenu()}
-function gptPhotoMenu(){
- const c=aiCtx;
- modal("Foto für ChatGPT",`${c.image?`<div class="detailpic"><img src="${c.image}" alt=""></div><button class="primary" onclick="gptShare()">📤 An ChatGPT senden</button><p class="small">Fehlt in ChatGPT der Text: ins Eingabefeld lange drücken und „Einfügen“ wählen.</p><button class="secondary" onclick="aiNewPhoto()">Anderes Foto</button>`:`<button class="primary" onclick="aiCamera()">📷 Mit der Kamera aufnehmen</button><input type="file" id="aiFile" accept="image/*" style="display:none" onchange="aiFromFile(event)"><button class="secondary" onclick="$('aiFile').click()">🖼️ Aus der Galerie wählen</button>`}`);
- aiCtx.stack=modalStack.length
-}
-function gptShare(){
- const url=aiCtx&&aiCtx.image;if(!url)return;
- gptPhoto={url,at:Date.now()};
- const t=gptPrompt();
- copyFallback(t);toast("Auftrag kopiert");
- const back=()=>{if(aiCtx.auto){modalNoPush=true;gptStart();return}modalStack.length=Math.min(modalStack.length,Math.max(0,(aiCtx.stack||1)-1));modalNoPush=true;gptStart()};
- const br=window.AndroidBridge;
- if(br&&typeof br.shareToChatGpt==="function"){
-  if(br.shareToChatGpt(url,t)){back()}else{toast("Senden nicht möglich");if(aiCtx.auto){aiCtx.auto=false;gptPhotoMenu()}}
-  return
- }
- try{
-  const bin=atob(url.split(",")[1]),arr=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-  const data={files:[new File([arr],"essen.jpg",{type:"image/jpeg"})],text:t};
-  if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){
-   navigator.share(data).then(back,e=>{if(!e||e.name!=="AbortError")toast("Senden nicht möglich")});return
-  }
- }catch(e){}
- toast("Senden nicht möglich")
-}
-async function gptPaste(){
- let t="";
- try{
-  if(window.AndroidBridge&&typeof window.AndroidBridge.readClipboard==="function")t=window.AndroidBridge.readClipboard();
-  else t=await navigator.clipboard.readText()
- }catch(e){t=""}
- t=String(t||"").trim();
- if(!t){if($("gptMore"))$("gptMore").open=true;toast("Bitte die Antwort ins Feld einfügen");return}
- if($("gptTxt"))$("gptTxt").value=t;
- gptRead()
-}
-function gptSaveHints(){
- const e=$("gptHints");if(!e)return;
- const v=String(e.value||"").trim().slice(0,1500);
- d.settings=d.settings||{};if(v)d.settings.aiHints=v;else delete d.settings.aiHints;
- save()
-}
-function gptOpen(ev){
- gptSaveHints();gptPhoto=null;const t=gptPrompt();
- copyFallback(t);toast("Auftrag kopiert");
- try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
- if(window.AndroidBridge&&typeof window.AndroidBridge.openChatGpt==="function"){
-  if(ev&&ev.preventDefault)ev.preventDefault();
-  window.AndroidBridge.openChatGpt()
- }
-}
-function gptNum(x){   // „1.200“ = 1200, „2,7“, „150-200“ = Mitte
- const t=String(x).replace(/(\d)\.(\d{3})(?!\d)/g,(m,a,b)=>a==="0"?m:a+b).replace(/,/g,".");
- const m=t.match(/(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?/);
- return m?(m[2]?(Number(m[1])+Number(m[2]))/2:Number(m[1])):null
-}
-function gptParse(text){   // Ergebnis: Liste; .skipped = Zeilen, die nicht gelesen werden konnten; .table = Antwort war eine Tabelle
- const out=[],skipped=[];let table=false;
- String(text||"").split(/\r?\n/).forEach(line=>{
-  const l=line.replace(/^\s*(?:[-*•]|\d+[.)])\s+/,"").replace(/^\s*\|/,"").replace(/\|\s*$/,"").trim();
-  let c=l.split(/\s*[;|\t]\s*/);
-  if(c.length<2){const k=l.split(/,\s+/);if(k.length>=5&&k.slice(1).every(x=>/^(?:ca\.\s*)?\d/.test(x)))c=k}
-  if(c.length<2||!/\d/.test(c.slice(1).join(" ")))return;   // Überschrift, Zaun, Fließtext
-  table=true;
-  const name=c[0].replace(/[*_`]/g,"").trim();
-  const n=c.slice(1,6).map(gptNum);
-  const it=name&&n.length===5&&n.every(x=>x!=null)?aiItem({name,grams:n[0],kcal_100g:n[1],protein_100g:n[2],carbs_100g:n[3],fat_100g:n[4]}):null;
-  if(/^(summe|gesamt|total)/i.test(name))return;
-  if(it&&out.length<40)out.push(it);else skipped.push(l.slice(0,80))
- });
- out.skipped=skipped;out.table=table;
- return out
-}
-function gptRead(){
- gptSaveHints();
- const text=String(($("gptTxt")||{}).value||"").trim();
- if(!text){toast("Erst die Antwort einfügen");return}
- if(text.includes("Ich schicke dir Fotos oder Beschreibungen")){if($("gptTxt"))$("gptTxt").value="";toast("Erst in ChatGPT die Antwort kopieren");return}
- const items=gptParse(text);
- if(items.length){window.found=items;window.foundAI={summary:"",photo:gptPhotoUrl(),keep:true,skipped:items.skipped};gptPhoto=null;showParsedItems();return}
- if(items.table){toast("Format nicht lesbar – bitte ChatGPT um „Name; Gramm; kcal; …“ bitten");return}
- const found=parseFoodText(text);
- if(!found.length){toast("Kein Essen erkannt");return}
- window.found=found;window.foundAI=null;showParsedItems()
-}
-function aiEmoji(e){const m=typeof e==="string"?e.match(/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/u):null;return m?m[0].slice(0,12):"🍽️"}
-function aiMatchFood(name,k){   // Treffer in der eigenen Lebensmittelliste: gleicher Name oder „Reis“ → „Reis gekocht“; die Kalorien müssen zur KI-Schätzung passen
- const n=aiNorm(name);if(!n)return null;
- let best=null,bs=0;
- for(let i=0;i<foods.length;i++){
-  const f=foods[i],m=aiNorm(f[0]);if(!m)continue;
-  let s=0;
-  if(m===n)s=100;else if(m.startsWith(n+" "))s=80-Math.min(20,m.length-n.length);else if(n.startsWith(m+" "))s=70-Math.min(20,n.length-m.length);
-  if(!s)continue;
-  if(k!=null)s+=Math.max(0,10-Math.abs(f[2]-k)/15);
-  if(s>bs){best=f;bs=s}
- }
- if(!best)return null;
- if(k!=null&&Math.abs(best[2]-k)>Math.max(30,0.35*Math.max(best[2],k)))return null;
- return best
-}
-function aiItem(it){
- if(!it||typeof it!=="object")return null;
- const name=typeof it.name==="string"?it.name.replace(/\s+/g," ").trim().slice(0,60):"";
- if(!name)return null;
- const g=aiNum(it.grams,1,5000);if(g==null)return null;
- const k=aiNum(it.kcal_100g,0,900),p=aiNum(it.protein_100g,0,100),c=aiNum(it.carbs_100g,0,100),f=aiNum(it.fat_100g,0,100),
-  conf=it.confidence==="high"||it.confidence==="low"?it.confidence:"medium",note=typeof it.note==="string"?it.note.replace(/\s+/g," ").trim().slice(0,160):"";
- const db=aiMatchFood(name,k);
- if(db)return {f:db,grams:Math.round(g),ai:{src:"db",conf,note}};
- if(k==null||p==null||c==null||f==null)return null;
- const ge=guessEmoji(name),em=ge&&ge!=="📦"?ge:aiEmoji(it.emoji);
- return {f:[name,em,Math.round(k*10)/10,Math.round(p*10)/10,Math.round(c*10)/10,Math.round(f*10)/10],grams:Math.round(g),ai:{src:"ai",conf,note}}
-}
-function aiShowResult(res,image){
- const items=(res.items||[]).slice(0,15).map(aiItem).filter(Boolean);
- modalNoPush=true;
- if(!items.length){
-  modal("Nichts erkannt",`<p class="small">Die KI konnte kein Essen erkennen.</p>${res.summary?`<p class="small" translate="no" style="overflow-wrap:anywhere">${esc(res.summary)}</p>`:""}<button class="primary" onclick="modalBack()">Zurück</button>`);return
- }
- window.found=items;window.foundAI={summary:res.summary,photo:image||null,keep:true};
- showParsedItems()
-}
-function removeParsed(i){
- if(!window.found||!window.found[i])return;
- window.found.splice(i,1);
- if(!window.found.length){window.foundAI=null;modalBack();return}
- showParsedItems()
-}
-function aiThumb(url){   // Foto für die Mahlzeit auf die Listengröße verkleinern
- return new Promise((ok,no)=>{const im=new Image();im.onload=()=>imageToDataURL(im,MEAL_PX,0.72).then(ok,no);im.onerror=no;im.src=url})
-}
-async function aiAttachPhoto(date,cat,url){
- try{const t=await aiThumb(url);if(!cleanPhotoMap({x:t}).x)return false;return await setMealPhoto(date,cat,t)}catch(e){return false}
-}
 // Kamera starten; ist das Fenster inzwischen geschlossen oder gewechselt, den Stream sofort beenden (sonst bliebe die Kamera an)
 // Android-App: Fotos macht die Kamera-App des Handys (die Live-Kamera in der WebView ist nicht zuverlässig)
 function nativeCam(){return !!(window.AndroidBridge&&typeof window.AndroidBridge.hasCamera==="function")}
+// Am Handy (App oder Browser) immer die Kamera-App, am Computer die Live-Kamera
+function phoneCam(){return nativeCam()||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||"")}
 function takePhoto(handler){
  const old=$("camInput");if(old&&old.remove)old.remove();
  const i=document.createElement("input");i.type="file";i.id="camInput";i.accept="image/*";i.setAttribute("capture","environment");i.style.display="none";i.onchange=handler;
@@ -5019,7 +4880,7 @@ function photoMenu(){
  photoCtx.menuStack=modalStack.length
 }
 async function photoCamera(){
- if(nativeCam()){takePhoto(photoFromFile);return}
+ if(phoneCam()){takePhoto(photoFromFile);return}
  modal("Foto aufnehmen",`<video id="photoCam" class="preview" autoplay playsinline muted></video><div class="small" id="photoCamStatus">Kamera wird gestartet…</div><button class="primary" id="photoShot" onclick="photoShot()" disabled>📸 Aufnehmen</button><button class="secondary" onclick="modalBack()">Abbrechen</button>`);
  try{
   const v=$("photoCam");
@@ -5938,8 +5799,6 @@ Reis|Rice|Ryža
 {n}. Alles verrühren.|{1}. Mix everything.|{1}. Všetko zmiešaj.
 {n}. In der Pfanne backen.|{1}. Fry in the pan.|{1}. Opeč na panvici.
 KI-Erkennung|AI recognition|Rozpoznávanie AI
-Foto oder Text von ChatGPT analysieren lassen|Have ChatGPT analyse a photo or text|Nechaj ChatGPT analyzovať fotku alebo text
-KI-Erkennung (ChatGPT)|AI recognition (ChatGPT)|Rozpoznávanie AI (ChatGPT)
 Aus – Schlüssel fehlt|Off – key missing|Vypnuté – chýba kľúč
 KI-Erkennung einrichten|Set up AI recognition|Nastaviť rozpoznávanie AI
 Jetzt einrichten|Set up now|Nastaviť teraz
@@ -5963,16 +5822,13 @@ Schlüssel von diesem Gerät entfernen|Remove key from this device|Odstrániť k
 Der Schlüssel sieht ungültig aus|The key looks invalid|Kľúč vyzerá neplatne
 Der Modellname sieht ungültig aus|The model name looks invalid|Názov modelu vyzerá neplatne
 KI-Einstellungen gespeichert|AI settings saved|Nastavenia AI uložené
-Fotografiere dein Essen oder beschreibe es – ChatGPT schätzt Lebensmittel, Mengen und Nährwerte. Danach kannst du alles prüfen und ändern.|Photograph your food or describe it – ChatGPT estimates foods, amounts and nutrition values. Afterwards you can check and change everything.|Odfoť svoje jedlo alebo ho opíš – ChatGPT odhadne potraviny, množstvá a nutričné hodnoty. Potom môžeš všetko skontrolovať a zmeniť.
 Zusatzinfo (optional)|Extra info (optional)|Doplňujúce info (voliteľné)
 z. B. 200 g Reis, die Soße ist Joghurt|e.g. 200 g rice, the sauce is yoghurt|napr. 200 g ryže, omáčka je jogurt
 Mit KI analysieren|Analyse with AI|Analyzovať pomocou AI
 KI-Einstellungen|AI settings|Nastavenia AI
 Bitte ein Foto aufnehmen oder etwas eintippen|Please take a photo or type something|Odfoť jedlo alebo niečo napíš
 Bitte erst etwas eintippen|Please type something first|Najprv niečo napíš
-Anderes Foto|Another photo|Iná fotka
 KI analysiert …|AI is analysing …|AI analyzuje …
-ChatGPT schaut sich dein Essen an. Das dauert meist 5 bis 20 Sekunden.|ChatGPT is looking at your food. This usually takes 5 to 20 seconds.|ChatGPT sa pozerá na tvoje jedlo. Zvyčajne to trvá 5 až 20 sekúnd.
 KI-Schätzung – bitte prüfen und bei Bedarf anpassen|AI estimate – please check and adjust if needed|Odhad AI – skontroluj a v prípade potreby uprav
 Entfernen|Remove|Odstrániť
 Nährwerte von der KI geschätzt|Nutrition values estimated by the AI|Nutričné hodnoty odhadla AI
@@ -5991,45 +5847,28 @@ Die Antwort wurde abgeschnitten. Versuche es mit einem kleineren Bild oder wenig
 Die KI hat die Anfrage abgelehnt.|The AI refused the request.|AI požiadavku odmietla.
 Die Anfrage hat zu lange gedauert. Prüfe deine Verbindung und versuche es noch einmal.|The request took too long. Check your connection and try again.|Požiadavka trvala príliš dlho. Skontroluj pripojenie a skús to znova.
 Die KI konnte kein Essen erkennen.|The AI could not recognise any food.|AI nedokázala rozpoznať žiadne jedlo.
-Mit ChatGPT (kostenlos)|With ChatGPT (free)|S ChatGPT (zadarmo)
-Ohne Schlüssel: Foto in ChatGPT, Antwort hier einfügen|No key needed: photo in ChatGPT, paste the answer here|Bez kľúča: fotka v ChatGPT, odpoveď vložte sem
-1. Auftrag kopieren und ChatGPT öffnen. Dort einfügen, Foto anhängen und senden.|1. Copy the instruction and open ChatGPT. Paste it there, attach the photo and send.|1. Skopírujte zadanie a otvorte ChatGPT. Tam ho vložte, priložte fotku a odošlite.
-Kopieren & ChatGPT öffnen|Copy & open ChatGPT|Kopírovať a otvoriť ChatGPT
-2. Die Antwort in ChatGPT kopieren, hier einfügen und auswerten.|2. Copy the answer in ChatGPT, paste it here and analyse it.|2. Skopírujte odpoveď v ChatGPT, vložte ju sem a vyhodnoťte.
 Antwort hier einfügen|Paste the answer here|Vložte odpoveď sem
-Auswerten|Analyse|Vyhodnotiť
-Meine Hinweise für ChatGPT (optional)|My notes for ChatGPT (optional)|Moje pokyny pre ChatGPT (voliteľné)
 z.B. Ich koche mit wenig Öl|e.g. I cook with little oil|napr. Varím s málom oleja
 Erst die Antwort einfügen|Paste the answer first|Najprv vložte odpoveď
 Kein Essen erkannt|No food recognised|Nerozpoznalo sa žiadne jedlo
-Auftrag kopiert|Instruction copied|Zadanie skopírované
 Summe {n} kcal|Total {n} kcal|Spolu {n} kcal
-1. Foto machen und an ChatGPT senden, dort abschicken.|1. Take a photo, send it to ChatGPT and submit it there.|1. Odfoťte jedlo, pošlite ho do ChatGPT a tam ho odošlite.
-Foto an ChatGPT senden|Send photo to ChatGPT|Poslať fotku do ChatGPT
 Ohne Foto: kopieren & öffnen|Without photo: copy & open|Bez fotky: kopírovať a otvoriť
-2. Antwort in ChatGPT kopieren und zurück in die App.|2. Copy the answer in ChatGPT and return to the app.|2. Skopírujte odpoveď v ChatGPT a vráťte sa do aplikácie.
 Antwort einfügen & auswerten|Paste answer & analyse|Vložiť odpoveď a vyhodnotiť
 Oder Antwort hier einfügen|Or paste the answer here|Alebo vložte odpoveď sem
-Foto für ChatGPT|Photo for ChatGPT|Fotka pre ChatGPT
-An ChatGPT senden|Send to ChatGPT|Poslať do ChatGPT
-Fehlt in ChatGPT der Text: ins Eingabefeld lange drücken und „Einfügen“ wählen.|If the text is missing in ChatGPT: long-press the input field and choose “Paste”.|Ak v ChatGPT chýba text: podržte vstupné pole a vyberte „Prilepiť“.
 Senden nicht möglich|Sending not possible|Odoslanie nie je možné
 Bitte die Antwort ins Feld einfügen|Please paste the answer into the field|Vložte odpoveď do poľa
-Erst in ChatGPT die Antwort kopieren|Copy the answer in ChatGPT first|Najprv skopírujte odpoveď v ChatGPT
 Speichern fehlgeschlagen: Der Speicher ist voll. Bitte sichere deine Daten.|Saving failed: storage is full. Please back up your data.|Uloženie zlyhalo: úložisko je plné. Zálohujte si údaje.
 Deine gespeicherten Daten waren beschädigt. Eine Kopie wurde aufbewahrt.|Your saved data was damaged. A copy has been kept.|Uložené údaje boli poškodené. Kópia bola zachovaná.
 Kopie kopieren|Copy the copy|Kopírovať kópiu
 Kopie in der Zwischenablage|Copy is in the clipboard|Kópia je v schránke
 Bitte ein Gewicht zwischen 20 und 400 kg eingeben|Please enter a weight between 20 and 400 kg|Zadajte hmotnosť od 20 do 400 kg
 Dieses Foto wird zur nächsten Antwort gespeichert|This photo will be saved with the next answer|Táto fotka sa uloží k ďalšej odpovedi
-Foto verwerfen|Discard photo|Zahodiť fotku
 Nicht gelesen – bitte selbst hinzufügen:|Not read – please add these yourself:|Neprečítané – pridajte ich sami:
-Format nicht lesbar – bitte ChatGPT um „Name; Gramm; kcal; …“ bitten|Format not readable – ask ChatGPT for “Name; Gramm; kcal; …”|Formát sa nedá prečítať – požiadajte ChatGPT o „Name; Gramm; kcal; …“
 Bitte erlaube der App die Kamera in den App-Einstellungen|Please allow the app to use the camera in the app settings|Povoľte aplikácii kameru v nastaveniach aplikácie
 📷 Foto aufnehmen|📷 Take photo|📷 Odfotiť
-Danach in ChatGPT abschicken, die Antwort kopieren und hier einfügen.|Then send it in ChatGPT, copy the answer and paste it here.|Potom to v ChatGPT odošlite, skopírujte odpoveď a vložte ju sem.
-✏️ Nur mit Text (ohne Foto)|✏️ Text only (no photo)|✏️ Len text (bez fotky)
-Mehr|More|Viac`/*I18N_UI_END*/;
+Mehr|More|Viac
+Nicht erkannt:|Not recognised:|Nerozpoznané:
+Schreibweise korrigiert:|Spelling corrected:|Opravený pravopis:`/*I18N_UI_END*/;
 const I18N_FOOD=/*I18N_FOOD_BEGIN*/`Hähnchenbrust|Chicken breast|Kuracie prsia
 Hähnchenschenkel|Chicken thigh|Kuracie stehno
 Putenbrust|Turkey breast|Morčacie prsia
