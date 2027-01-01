@@ -728,7 +728,7 @@ function detailExtra(f){
   if(v!=null&&!(v===0&&offNames.has(n)))line(MICRO_LABELS[k].replace(" (max.)",""),(k==="om3"||k==="om6"?String(Math.round(v*100)/100).replace(".",","):num1(v))+" "+MICRO_UNITS[k])
  });
  if(info.salt!=null)line("Salz",num1(info.salt)+" g");
- if(info.nova)line("Nutri-Score",info.nova);
+ if(info.nova)line("Nutri-Score",esc(info.nova));
  const block=(t,v)=>v?`<p class="small" style="margin:10px 0 2px"><b>${t}</b></p><p class="small" style="margin:0">${esc(v)}</p>`:"";
  return (rows.length?`<details open style="margin:8px 0"><summary>Weitere Nährwerte pro 100 g</summary>${rows.join("")}</details>`:"")+block("Zutaten",info.ing)+block("Allergene",info.all)+block("Zusatzstoffe",info.add)+(info.ing?"":`<p class="small">Eine Zutatenliste gibt es nur bei Produkten von Open Food Facts (per Barcode oder Suche), sofern dort eingetragen.</p>`)
 }
@@ -6069,7 +6069,13 @@ Prüfe deine Internetverbindung und versuche es noch einmal.|Check your internet
 Erneut suchen|Search again|Hľadať znova
 Neu scannen|Scan again|Skenovať znova
 🎥 Live scannen|🎥 Live scan|🎥 Živé skenovanie
-Fotografiere den ganzen Strichcode groß und scharf.|Take a large, sharp photo of the whole barcode.|Odfoť celý čiarový kód zväčšený a ostro.`/*I18N_UI_END*/;
+Fotografiere den ganzen Strichcode groß und scharf.|Take a large, sharp photo of the whole barcode.|Odfoť celý čiarový kód zväčšený a ostro.
+Scheiben (≈{n} g)|Slices (≈{1} g)|Plátky (≈{1} g)
+Stück (≈{n} g)|Pieces (≈{1} g)|Kusy (≈{1} g)
+Nährstoffe: {*}|Nutrients: {1}|Živiny: {1}
+Omega-3 und Omega-6 sind für {n} von {n} Einträgen bekannt.|Omega-3 and omega-6 are known for {1} of {2} entries.|Omega-3 a omega-6 sú známe pre {1} z {2} záznamov.
+Für {n} von {n} Einträgen liegen Mikronährstoff-Daten vor.|Micronutrient data is available for {1} of {2} entries.|Údaje o mikroživinách sú pre {1} z {2} záznamov.
+Noch keine Mahlzeiten an diesem Tag.|No meals on this day yet.|V tento deň ešte žiadne jedlá.`/*I18N_UI_END*/;
 const I18N_FOOD=/*I18N_FOOD_BEGIN*/`Hähnchenbrust|Chicken breast|Kuracie prsia
 Hähnchenschenkel|Chicken thigh|Kuracie stehno
 Putenbrust|Turkey breast|Morčacie prsia
